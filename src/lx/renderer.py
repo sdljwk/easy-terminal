@@ -121,13 +121,16 @@ def render_command_card(
     bar_w = term_bar_width()
     ety = info.get("etymology", cmd_name)
     zh = info.get("zh", "")
-    badge_str = f"  {MAGENTA(source_badge)}" if source_badge else ""
-    alias_str = f"  {DIM('(' + alias_note + ')')}" if alias_note else ""
+    badge_str = f"   {DIM(source_badge)}" if source_badge else ""
 
     print()
     print(f" {CYAN('╭' + '─' * bar_w + '╮')}")
-    header = f"  {BOLD(CYAN(cmd_name))}  →  {highlight_etymology(ety)}  {DIM('—')}  {GREEN(zh)}{alias_str}{badge_str}"
-    print(header)
+    print(f"  {GREEN('●')} {BOLD(CYAN(cmd_name))}  {DIM('—')}  {highlight_etymology(ety)}{badge_str}")
+    if zh:
+        for ln in wrap_cjk(zh, bar_w - 4, indent="    "):
+            print(f"    {YELLOW(ln)}")
+    if alias_note:
+        print(f"    {MAGENTA('↳ 别名真身:')} {BOLD(alias_note)}")
 
     if danger_alerts:
         print(f" {RED('├' + '─' * bar_w + '┤')}")
@@ -136,10 +139,11 @@ def render_command_card(
                 print(f"  {RED_BG(' 高危预警 ')} {RED(ln)}")
 
     if subcmds:
-        print(f"  {DIM('子命令/参数:')} {BLUE(' '.join(subcmds))}")
+        print(f"    {DIM('子命令/参数:')} {BLUE(' '.join(subcmds))}")
 
     if flag_items:
         print(f" {DIM('├' + '─' * bar_w + '┤')}")
+        print(f"  {CYAN('🔤 参数词根逐个拆解')}")
         for raw, ety_f, zh_f, kind in flag_items:
             tag = ""
             if kind == "help":
@@ -148,36 +152,54 @@ def render_command_card(
                 tag = f" {YELLOW('[权限]')}"
             elif kind == "unknown":
                 tag = f" {DIM('[未知]')}"
-            left = f"  {YELLOW(raw):<18}" if USE_COLOR else f"  {raw:<10}"
-            line_text = f"{ety_f} — {zh_f}"
-            wrapped = wrap_cjk(line_text, max(bar_w - 22, 28), indent=" " * 20)
-            print(f"{left} {WHITE(wrapped[0])}{tag}")
+            left_pad = max(12 - display_width(raw), 1)
+            line_text = f"{highlight_etymology(ety_f)} {DIM('—')} {zh_f}"
+            wrapped = wrap_cjk(line_text, max(bar_w - 18, 28), indent=" " * 16)
+            print(f"    {GREEN(raw)}{' ' * left_pad}{wrapped[0]}{tag}")
             for extra in wrapped[1:]:
-                print(f"  {WHITE(extra)}")
+                print(f"    {extra}")
+    elif not compact and info.get("flags"):
+        top_flags = list(info["flags"].items())[:5]
+        print(f" {DIM('├' + '─' * bar_w + '┤')}")
+        print(f"  {CYAN('📘 高频必背参数词根')} {DIM(f'（敲 lx {cmd_name} -参数 可逐字母精准拆解）')}")
+        for fk, fv in top_flags:
+            if not (isinstance(fv, (list, tuple)) and len(fv) >= 2):
+                continue
+            ety_f, zh_f = str(fv[0]), str(fv[1])
+            left_pad = max(10 - display_width(fk), 1)
+            line_text = f"{highlight_etymology(ety_f)} {DIM('—')} {zh_f}"
+            wrapped = wrap_cjk(line_text, max(bar_w - 16, 28), indent=" " * 14)
+            print(f"    {GREEN(fk)}{' ' * left_pad}{wrapped[0]}")
+            for extra in wrapped[1:]:
+                print(f"    {extra}")
 
     case_tip = info.get("case_tip") or info.get("case_rule")
     if case_tip:
         if case_rules and case_tip in case_rules:
             case_tip = case_rules[case_tip]
         print(f" {DIM('├' + '─' * bar_w + '┤')}")
-        for ln in wrap_cjk(f"大小写规律: {case_tip}", bar_w - 2, indent="     "):
-            print(f"  {DIM(ln)}")
-
-    examples = info.get("examples") or []
-    if examples and not compact:
-        print(f" {DIM('├' + '─' * bar_w + '┤')}")
-        for ex in examples[:3]:
-            if isinstance(ex, (list, tuple)) and len(ex) >= 2:
-                print(f"  {GREEN('▸')} {BOLD(str(ex[0]))}")
-                print(f"    {DIM(str(ex[1]))}")
-            else:
-                print(f"  {GREEN('▸')} {BOLD(str(ex))}")
+        print(f"  {YELLOW('⚖️  大小写规律')}")
+        for ln in wrap_cjk(str(case_tip), bar_w - 6, indent="    "):
+            print(f"    {DIM(ln)}")
 
     history = info.get("history")
     if history:
         print(f" {DIM('├' + '─' * bar_w + '┤')}")
-        for ln in wrap_cjk(f"助记/冷知识: {history}", bar_w - 2, indent="     "):
-            print(f"  {MAGENTA(ln)}")
+        print(f"  {YELLOW('💡 词源冷知识 / 助记口诀')}")
+        for ln in wrap_cjk(str(history), bar_w - 6, indent="    "):
+            print(f"    {WHITE(ln)}")
+
+    examples = info.get("examples") or []
+    if examples and not compact:
+        print(f" {DIM('├' + '─' * bar_w + '┤')}")
+        print(f"  {MAGENTA('🚀 实战高频示例')}")
+        for ex in examples[:3]:
+            if isinstance(ex, (list, tuple)) and len(ex) >= 2:
+                print(f"    {GREEN('$')} {BOLD(GREEN(str(ex[0])))}")
+                for ln in wrap_cjk(str(ex[1]), bar_w - 8, indent="      "):
+                    print(f"      {WHITE(ln)}")
+            else:
+                print(f"    {GREEN('$')} {BOLD(GREEN(str(ex)))}")
 
     print(f" {CYAN('╰' + '─' * bar_w + '╯')}")
 

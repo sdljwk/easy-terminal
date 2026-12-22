@@ -9,6 +9,7 @@ description = "简单终端 (easy-terminal / lx) — 纯终端内联 Linux & 云
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
+authors = [{ name = "米第海文", email = "sdljwk@gmail.com" }]
 dependencies = []
 
 [project.scripts]

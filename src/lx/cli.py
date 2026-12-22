@@ -518,17 +518,17 @@ def explain_command_line(
             break
 
         # AI fallback only when interactive/full lookup (skip slow AI on inline single-prefix)
-        source_badge = ""
+        source_badge = "[离线词库 · 0ms]"
         if resolved_name in project_keys:
             source_badge = "[项目词库]"
         elif resolved_name in custom_keys:
-            source_badge = "[自定义]"
+            source_badge = "[自定义词库]"
 
         if info is None and not inline:
             ai_entry = P.ai_fetch_command_entry(cmd_name, bundle["cache"])
             if ai_entry:
                 info = ai_entry
-                source_badge = "[AI缓存]"
+                source_badge = "[AI 缓存]"
 
         if info is None:
             bar_w = R.term_bar_width()
@@ -546,7 +546,7 @@ def explain_command_line(
             subcmds=subcmds,
             danger_alerts=danger_alerts if not rendered_any else None,
             source_badge=source_badge,
-            compact=inline or len(segments) > 1,
+            compact=len(segments) > 1,
             alias_note=alias_note,
             case_rules=bundle.get("case_rules"),
         )
