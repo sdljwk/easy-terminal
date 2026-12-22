@@ -1,0 +1,3713 @@
+{
+  "name": "core",
+  "description": "Linux 核心命令与通用参数词源词库",
+  "version": "2.0.0",
+  "common_flags": {
+    "-a": [
+      "[A]ll",
+      "显示全部内容（包含隐藏项或所有对象）"
+    ],
+    "-A": [
+      "[A]lmost-all / [A]fter",
+      "几乎全部（不含 . 和 ..）或匹配行之后（After）"
+    ],
+    "-b": [
+      "[B]ytes / [B]ackup / [B]efore",
+      "按字节处理、备份，或匹配行之前（Before）"
+    ],
+    "-c": [
+      "[C]ount / [C]reate / [C]ommand",
+      "计数、创建新归档，或传入单条命令字符串"
+    ],
+    "-C": [
+      "[C]hange-dir / [C]ontext",
+      "先切换工作目录，或显示上下文行（Context）"
+    ],
+    "-d": [
+      "[D]irectory / [D]elete / [D]elimiter",
+      "仅针对目录本身、删除，或指定分隔符"
+    ],
+    "-e": [
+      "[E]xpression / [E]very",
+      "指定表达式/脚本，或所有对象（Every）"
+    ],
+    "-E": [
+      "[E]xtended-regexp / preserve-[E]nv",
+      "扩展正则表达式，或保留当前环境变量"
+    ],
+    "-f": [
+      "[F]orce / [F]ile / [F]ollow / [F]ull",
+      "强制执行不询问、指定文件、持续追踪或完整格式"
+    ],
+    "-g": [
+      "[G]roup / [G]lobal",
+      "按用户组操作或全局范围"
+    ],
+    "-h": [
+      "[H]uman-readable / [H]elp / no-dereference",
+      "人类易读单位（K/M/G）、帮助，或仅操作软链接本身"
+    ],
+    "-i": [
+      "[I]nteractive / [I]gnore-case / [I]n-place",
+      "交互确认（防误删）、忽略大小写，或原地修改文件"
+    ],
+    "-k": [
+      "[K]ilobytes / [K]ey",
+      "以 KB 为单位，或指定排序列（Key）"
+    ],
+    "-l": [
+      "[L]ong / [L]ist / [L]ines",
+      "长列表详情格式、仅列出名称，或按行统计"
+    ],
+    "-L": [
+      "dereference-[L]ink / [L]evel",
+      "跟随符号链接指向的真实文件，或限制目录层级"
+    ],
+    "-m": [
+      "[M]ode / [M]essage / [M]egabytes",
+      "设置权限模式、附带说明信息，或以 MB 为单位"
+    ],
+    "-n": [
+      "[N]umber / [N]umeric / dry-ru[N]",
+      "显示行号、直接显示数字 ID/IP（不解析名称），或空跑测试"
+    ],
+    "-o": [
+      "[O]utput / [O]ptions / [O]nly-matching",
+      "指定输出文件路径、挂载选项，或仅输出匹配片段"
+    ],
+    "-p": [
+      "[P]arents / [P]reserve / [P]id / [P]ort",
+      "连同父目录一起创建、保留属性，或指定进程/端口"
+    ],
+    "-P": [
+      "[P]hysical / [P]ort",
+      "使用物理真实路径（不跟随软链接），或指定大写端口参数（如 scp -P）"
+    ],
+    "-q": [
+      "[Q]uiet",
+      "安静模式，屏蔽普通提示输出"
+    ],
+    "-r": [
+      "[R]ecursive / [R]everse",
+      "递归处理子目录，或逆序排列（Reverse）"
+    ],
+    "-R": [
+      "[R]ecursive",
+      "递归处理所有子目录及其内部文件（POSIX 大写标准）"
+    ],
+    "-s": [
+      "[S]ilent / [S]ymbolic / [S]ummary / [S]ize",
+      "静默模式、创建软链接（Symbolic），或仅显示汇总大小"
+    ],
+    "-t": [
+      "[T]ime / [T]ype / [T]cp",
+      "按时间排序、指定类型（Type），或筛选 TCP 协议"
+    ],
+    "-u": [
+      "[U]ser / [U]pdate / [U]dp",
+      "指定用户、仅更新较新文件，或筛选 UDP 协议"
+    ],
+    "-v": [
+      "[V]erbose / in[V]ert",
+      "详细输出每一步过程（Verbose），或反向排除匹配（grep -v）"
+    ],
+    "-V": [
+      "[V]ersion",
+      "显示软件版本号（因为小写 -v 常被 Verbose 占用，版本号多用大写 -V）"
+    ],
+    "-w": [
+      "[W]ord / [W]rite",
+      "全词精确匹配（Word），或写入权限"
+    ],
+    "-x": [
+      "e[X]tract / e[X]ecute / one-file-system",
+      "提取文件、可执行权限，或限制在单个文件系统内"
+    ],
+    "-y": [
+      "[Y]es",
+      "对所有交互提问自动回答 Yes"
+    ],
+    "-z": [
+      "g[Z]ip / [Z]ero-terminated",
+      "使用 gzip 压缩，或以空字符 NUL 分隔文件名"
+    ],
+    "--help": [
+      "[H]elp",
+      "打印内置帮助说明"
+    ],
+    "--version": [
+      "[V]ersion",
+      "打印程序版本信息"
+    ],
+    "--recursive": [
+      "[R]ecursive",
+      "递归遍历子目录"
+    ],
+    "--verbose": [
+      "[V]erbose",
+      "打印详细执行过程"
+    ],
+    "--force": [
+      "[F]orce",
+      "强制执行，忽略警告或覆盖提示"
+    ],
+    "--all": [
+      "[A]ll",
+      "包含全部项目"
+    ],
+    "--human-readable": [
+      "[H]uman-readable",
+      "转换为 K / M / G 等人类易读单位"
+    ],
+    "--dry-run": [
+      "[D]ry-[R]un",
+      "演练模式：只打印将要做什么，不真正修改磁盘"
+    ]
+  },
+  "case_rules": {
+    "r_vs_R": "为什么递归有时是 -r 有时必须大写 -R？当小写 -r 被『reverse(逆序，如 ls -r)』或『read(读权限，如 chmod -r)』占用时，POSIX 统一用大写 -R 代表 Recursive（递归）。小窍门：cp/rm 大小写都认，但 chmod/chown/ls 递归一律用大写 -R！",
+    "p_vs_P": "端口参数大小写规律：ssh -p 用小写 [p]ort；而 scp -P 必须大写，因为 scp 借鉴了 cp，小写 -p 已经被 [p]reserve（保留文件时间与权限）占用了！",
+    "v_vs_V": "绝大多数命令里，小写 -v 是 [v]erbose（啰嗦/详细过程），大写 -V 才是 [V]ersion（版本号）；唯独 grep 里小写 -v 是 in[v]ert-match（反向排除）。",
+    "a_vs_A": "在 ls 中，小写 -a 是 [a]ll（连 . 当前目录和 .. 上级目录都列出来），大写 -A 是 [A]lmost-all（只看真正的隐藏文件，去掉烦人的 . 和 ..）。",
+    "z_j_J": "tar 压缩三兄弟按发明年代排大小写：最早的 gzip 用小写 -z；后来的 bzip2 用 -j；最新压缩率最高的 xz 用大写 -J（现代 tar 其实直接 tar -xf 就能自动识别格式，连字母都不用记）。",
+    "l_vs_L": "小写 -l 通常是 [l]ong（长列表）或 [l]ist；大写 -L 在 Linux 工具链（ls/cp/find/curl/stat）里几乎清一色代表『跟随跳转/软链接（Follow [L]ink / [L]ocation）』。"
+  },
+  "danger_patterns": [
+    [
+      "\\brm\\b.*(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r|--recursive.*--force)",
+      "rm -rf 属于无回收站、无二次确认的递归强删！执行前务必先去掉 -rf 换成 ls 确认路径，尤其警惕变量为空导致变成 rm -rf / ！"
+    ],
+    [
+      "\\bchmod\\b.*\\b777\\b",
+      "chmod 777 会赋予系统上任何用户『读+写+执行』满权限（rwxrwxrwx），严重破坏安全性！目录通常用 755，普通文件用 644，脚本加可执行用 chmod +x。"
+    ],
+    [
+      "\\bchmod\\b.*-R\\s+.*(\\s+/\\s*$|\\s+/\\*)",
+      "对根目录递归修改权限（chmod -R /）会瞬间摧毁 sudo、ssh 等系统核心组件的权限校验，导致系统报废无法登录！"
+    ],
+    [
+      "\\bchown\\b.*-R\\s+.*(\\s+/\\s*$|\\s+/\\*)",
+      "对根目录递归变更所有者（chown -R /）会导致系统服务全部因权限不匹配崩溃！"
+    ],
+    [
+      "\\bdd\\b.*\\bof=/dev/",
+      "dd 写入块设备（of=/dev/...）会按字节直接覆写物理磁盘或分区表，写错一个字母（如把 sdb 写成 sda）数据立刻灰飞烟灭！执行前请用 lsblk 反复核对目标盘符。"
+    ],
+    [
+      "\\bmkfs(\\.[a-z0-9]+)?\\b",
+      "mkfs 会直接格式化目标分区并清空文件系统元数据，执行前请用 lsblk -f 确认设备路径无误！"
+    ],
+    [
+      "\\bkill\\b.*-9\\b|\\bkill\\b.*-KILL\\b",
+      "kill -9 (SIGKILL) 由内核直接强杀进程，进程来不及保存内存数据或清理临时锁文件。建议先试普通 kill (默认 -15 SIGTERM 优雅退出)，卡死无效再用 -9。"
+    ],
+    [
+      ">\\s*/dev/sd[a-z]|>\\s*/dev/nvme",
+      "重定向输出到物理块设备会直接覆写磁盘底层扇区，极度危险！"
+    ]
+  ],
+  "commands": {
+    "ls": {
+      "etymology": "[L]i[s]t directory contents",
+      "zh": "列出目录中的文件与子目录信息",
+      "tags": [
+        "列出文件",
+        "查看目录",
+        "文件大小",
+        "隐藏文件",
+        "排序"
+      ],
+      "case_rule": "a_vs_A",
+      "history": "源自 1960 年代 Multics 系统的 listf 命令，Unix 诞生时为了在每秒仅 10 个字符的电传打字机上省敲击，砍成了两个辅音字母 ls。",
+      "flags": {
+        "-a": [
+          "[A]ll",
+          "显示所有文件，包括以 . 开头的隐藏文件及 . 和 .."
+        ],
+        "-A": [
+          "[A]lmost-all",
+          "显示隐藏文件，但过滤掉无意义的 . 和 .."
+        ],
+        "-l": [
+          "[L]ong",
+          "长格式详情：显示权限、硬链接数、所有者、大小、修改时间"
+        ],
+        "-h": [
+          "[H]uman-readable",
+          "配合 -l 把字节数换算成 K / M / G 人类易读单位"
+        ],
+        "-F": [
+          "classi[F]y",
+          "在文件名末尾追加类型符号（如 / 代表目录，* 代表可执行，@ 代表软链接）"
+        ],
+        "-t": [
+          "[T]ime",
+          "按修改时间从新到旧排序（找刚生成的文件超好用）"
+        ],
+        "-r": [
+          "[R]everse",
+          "逆序排列（常作 ls -ltr，让最新修改的文件排在终端最底部紧贴视线）"
+        ],
+        "-S": [
+          "[S]ize",
+          "按文件体积从大到小排序（大写 -S，因为小写 -s 是显示块大小）"
+        ],
+        "-R": [
+          "[R]ecursive",
+          "递归列出所有子目录内容（小写 -r 已被 Reverse 占用，所以用大写 -R）"
+        ],
+        "-d": [
+          "[D]irectory",
+          "只看目录本身属性而不展开里面的文件（常作 ls -ld 目录名）"
+        ]
+      },
+      "examples": [
+        [
+          "ls -alFh",
+          "最经典的组合：看隐藏文件 + 详细权限 + K/M/G大小 + 类型标记"
+        ],
+        [
+          "ls -ltr",
+          "按修改时间升序排，刚改动的文件直接出现在屏幕最下方"
+        ],
+        [
+          "ls -lhS",
+          "按文件从大到小排列，一眼揪出当前目录谁最占空间"
+        ]
+      ]
+    },
+    "cd": {
+      "etymology": "[C]hange [D]irectory",
+      "zh": "切换当前工作目录",
+      "tags": [
+        "切换目录",
+        "进入文件夹",
+        "返回上一级",
+        "主目录"
+      ],
+      "history": "为什么 cd 不能做成外部可执行程序 /bin/cd？因为子进程改完目录退出后父 Shell 还在原地，所以 cd 必须是每个 Shell 内置（Builtin）的指令。",
+      "flags": {
+        "-": [
+          "previous ($OLDPWD)",
+          "像电视遥控器的『回看键』，在刚才的目录和当前目录之间一键横跳"
+        ],
+        "~": [
+          "home ($HOME)",
+          "直接回到当前用户的家目录"
+        ],
+        "..": [
+          "parent directory",
+          "返回上一级父目录"
+        ],
+        "-P": [
+          "[P]hysical",
+          "若目标是软链接，直接跳进它指向的真实物理路径"
+        ]
+      },
+      "examples": [
+        [
+          "cd -",
+          "一键切回上一次所在的目录（开发时在两个工程目录间来回切极爽）"
+        ],
+        [
+          "cd ~/Projects",
+          "进入家目录下的 Projects 文件夹"
+        ],
+        [
+          "cd ../..",
+          "向上连退两级目录"
+        ]
+      ]
+    },
+    "pwd": {
+      "etymology": "[P]rint [W]orking [D]irectory",
+      "zh": "打印当前所在工作目录的绝对路径",
+      "tags": [
+        "当前路径",
+        "我在哪",
+        "当前目录",
+        "绝对路径"
+      ],
+      "history": "早期电传打字机没有屏幕状态栏，迷路时只能敲 pwd 让打字机在纸带上把当前完整路径『印（Print）』出来。",
+      "flags": {
+        "-L": [
+          "[L]ogical",
+          "默认：显示包含软链接名字的逻辑路径"
+        ],
+        "-P": [
+          "[P]hysical",
+          "解开所有软链接，显示磁盘上真正的物理绝对路径"
+        ]
+      },
+      "examples": [
+        [
+          "pwd",
+          "查看当前处于哪个绝对路径"
+        ],
+        [
+          "pwd -P",
+          "穿过软链接，看当前目录真实的物理位置"
+        ]
+      ]
+    },
+    "mkdir": {
+      "etymology": "[M]a[k]e [Dir]ectory",
+      "zh": "创建新目录（文件夹）",
+      "tags": [
+        "新建文件夹",
+        "创建目录",
+        "多级目录"
+      ],
+      "history": "Unix 命名美学之一：动词取头尾辅音（MaKe -> mk，ReMove -> rm，MoVe -> mv，CoPy -> cp）+ 宾语取前三个字母（DIRectory -> dir）。",
+      "flags": {
+        "-p": [
+          "[P]arents",
+          "自动创建路径上所有尚不存在的父级目录，且目录已存在时不会报错！"
+        ],
+        "-v": [
+          "[V]erbose",
+          "每建好一层目录就打印一条确认提示"
+        ],
+        "-m": [
+          "[M]ode",
+          "创建目录的同时直接指定权限（如 -m 700）"
+        ]
+      },
+      "examples": [
+        [
+          "mkdir -p src/net/proto",
+          "一口气建好多层嵌套目录（即使 src 已存在也安全不报错）"
+        ],
+        [
+          "mkdir -pv build/{debug,release}",
+          "用花括号展开一次创建两个并列子目录并打印过程"
+        ]
+      ]
+    },
+    "rmdir": {
+      "etymology": "[R]e[m]ove [Dir]ectory",
+      "zh": "安全删除『空』目录",
+      "tags": [
+        "删除空文件夹",
+        "移除空目录"
+      ],
+      "history": "故意设计成『目录里只要有一根针都删不掉』，就是为了给你提供一把绝对不会误伤文件的安全手术刀。",
+      "flags": {
+        "-p": [
+          "[P]arents",
+          "删完子目录后，如果父目录也变空了就顺手一路往上删掉"
+        ],
+        "-v": [
+          "[V]erbose",
+          "打印被移除的每个空目录"
+        ]
+      },
+      "examples": [
+        [
+          "rmdir empty_folder",
+          "安全删除目录（若里面还有文件会直接拒绝并保护数据）"
+        ]
+      ]
+    },
+    "cp": {
+      "etymology": "[C]o[p]y files and directories",
+      "zh": "复制文件或目录",
+      "tags": [
+        "复制",
+        "拷贝",
+        "备份文件",
+        "拷贝文件夹"
+      ],
+      "case_rule": "r_vs_R",
+      "history": "cp 默认只拷文件不拷目录，就是怕你不小心把整个巨型目录树拷进另一个地方撑爆早期只有几 MB 的硬盘。",
+      "flags": {
+        "-r": [
+          "[R]ecursive",
+          "递归复制整个目录及其内部所有子文件（与 -R 等效）"
+        ],
+        "-a": [
+          "[A]rchive",
+          "归档级克隆（等价于 -dR --preserve=all）：递归复制并完美保留软链接、权限、时间戳"
+        ],
+        "-i": [
+          "[I]nteractive",
+          "若目标文件已存在，覆盖前先询问确认"
+        ],
+        "-u": [
+          "[U]pdate",
+          "增量复制：只有源文件比目标文件更新（或目标不存在）时才复制"
+        ],
+        "-v": [
+          "[V]erbose",
+          "逐行显示正在复制的文件路径"
+        ],
+        "-p": [
+          "[P]reserve",
+          "保留原文件的修改时间、所有者和权限模式"
+        ]
+      },
+      "examples": [
+        [
+          "cp config.yaml config.yaml.bak",
+          "修改配置前顺手拷一份备份（或简写为 cp config.yaml{,.bak}）"
+        ],
+        [
+          "cp -av src_dir/ backup_dir/",
+          "原汁原味克隆整个文件夹，保留所有权限、软链接与时间戳"
+        ]
+      ]
+    },
+    "mv": {
+      "etymology": "[M]o[v]e (or rename) files",
+      "zh": "移动文件/目录，或原地重命名",
+      "tags": [
+        "移动",
+        "剪切",
+        "重命名",
+        "改名"
+      ],
+      "history": "为什么 Linux 没有专门的 rename 基础命令？因为在文件系统眼里，『重命名』本质上就是在同一个目录下把文件『移动（mv）』到一个新名字的目录项上，连磁盘数据块都不用挪动，瞬间完成！",
+      "flags": {
+        "-i": [
+          "[I]nteractive",
+          "若目标位置已有同名文件，覆盖前先询问确认"
+        ],
+        "-n": [
+          "[N]o-clobber",
+          "绝不覆盖已存在的文件（安全合并时很有用）"
+        ],
+        "-v": [
+          "[V]erbose",
+          "打印每一个移动或改名的动作"
+        ],
+        "-b": [
+          "[B]ackup",
+          "覆盖同名目标文件前，自动给旧文件加 ~ 后缀留份备份"
+        ]
+      },
+      "examples": [
+        [
+          "mv old_name.txt new_name.txt",
+          "原地给文件或目录重命名"
+        ],
+        [
+          "mv -iv *.apk ~/Downloads/",
+          "把所有 apk 移到下载目录，遇重名先询问并打印过程"
+        ]
+      ]
+    },
+    "rm": {
+      "etymology": "[R]e[m]ove files or directories",
+      "zh": "删除文件或目录（直接解除磁盘链接，不进图形界面回收站）",
+      "tags": [
+        "删除",
+        "强删",
+        "移除文件",
+        "删除文件夹"
+      ],
+      "case_rule": "r_vs_R",
+      "history": "rm 在底层调用的是 unlink() 系统调用——它只是摘掉文件名指向 inode 的门牌号。只要没有进程占着，磁盘空间立刻标记为可覆盖，所以终端里 rm 没有后悔药！",
+      "flags": {
+        "-r": [
+          "[R]ecursive",
+          "递归删除目录及其内部所有子目录和文件"
+        ],
+        "-f": [
+          "[F]orce",
+          "强制删除：忽略不存在的文件，且不弹出任何确认提示"
+        ],
+        "-i": [
+          "[I]nteractive",
+          "每删一个文件前都逐一询问确认（最安全）"
+        ],
+        "-I": [
+          "[I]nteractive-once",
+          "大写 -I 更聪明：删超过 3 个文件或递归删目录时才问一次，兼顾安全与效率"
+        ],
+        "-v": [
+          "[V]erbose",
+          "打印每一个被删掉的文件名"
+        ],
+        "-d": [
+          "[D]irectory",
+          "仅删除空目录（等同于 rmdir）"
+        ]
+      },
+      "examples": [
+        [
+          "rm -Iv build_temp/*",
+          "删除多个临时文件前只贴心确认一次，并列出删除明细"
+        ],
+        [
+          "rm -i important.conf",
+          "删除单个敏感文件前交互确认"
+        ]
+      ]
+    },
+    "touch": {
+      "etymology": "[Touch] file timestamps",
+      "zh": "更新文件时间戳；若文件不存在则顺便创建一个 0 字节空文件",
+      "tags": [
+        "新建空文件",
+        "创建文件",
+        "修改时间戳"
+      ],
+      "history": "它的本职工作其实不是『新建文件』，而是给 Makefile 编译系统用的——『碰（touch）一下』源码文件把修改时间刷到最新，好触发重新编译；文件不存在时顺手建个空的只是副业，结果副业火成了主业。",
+      "flags": {
+        "-c": [
+          "no-[C]reate",
+          "只刷新已有文件的时间戳，若文件不存在也不要新建"
+        ],
+        "-m": [
+          "[M]odification-time",
+          "仅更新文件的修改时间（mtime）"
+        ],
+        "-t": [
+          "[T]ime",
+          "指定改成某个精确的历史时间"
+        ]
+      },
+      "examples": [
+        [
+          "touch README.md .env",
+          "一口气创建多个空文件"
+        ],
+        [
+          "touch -c main.cpp",
+          "刷新源码修改时间以触发增量编译"
+        ]
+      ]
+    },
+    "cat": {
+      "etymology": "con[CAT]enate and print files",
+      "zh": "连接文件并打印到终端屏幕（常用于查看短文本文件）",
+      "tags": [
+        "查看文件内容",
+        "打印文本",
+        "合并文件",
+        "显示行号"
+      ],
+      "history": "90% 的人以为 cat 是小猫，其实它是单词 concatenate（串联、拼接）中间截出来的三个字母！原本设计来把几个碎片文件头尾拼接成一个输出流，顺便成了看小文件最顺手的工具。",
+      "flags": {
+        "-n": [
+          "[N]umber",
+          "给输出的每一行都标上行号（含空行）"
+        ],
+        "-b": [
+          "number-non[B]lank",
+          "只给非空行标行号"
+        ],
+        "-s": [
+          "[S]queeze-blank",
+          "把连续多行空白行挤压成单行空行，阅读更紧凑"
+        ],
+        "-A": [
+          "show-[A]ll",
+          "把隐藏的换行符($)、制表符(^I)、Windows 回车符(^M)全照出来（排查脚本报错神器）"
+        ]
+      },
+      "examples": [
+        [
+          "cat -n ~/.zshrc",
+          "带行号查看配置文件全文"
+        ],
+        [
+          "cat -A script.sh",
+          "揪出脚本里肉眼看不见的 Windows ^M 回车符或 Tab 混用"
+        ],
+        [
+          "cat part1.bin part2.bin > full.bin",
+          "本职技能：把多个分段文件按顺序拼接成一个完整文件"
+        ]
+      ]
+    },
+    "less": {
+      "etymology": "[Less] is more (opposite of 'more' pager)",
+      "zh": "支持上下翻页、搜索与跳转的终端文本阅读器",
+      "tags": [
+        "分页查看",
+        "大文件阅读",
+        "日志翻页",
+        "长文本"
+      ],
+      "history": "早期 Unix 只有分页器 more，但它只能往下翻不能往上回退！1983 年 Mark Nudelman 气不过写了个能双向滚动的升级版，幽默地取名 less，梗出俗语『Less is more（少即是多）』。",
+      "flags": {
+        "-N": [
+          "[N]umber",
+          "在左侧显示每行行号（大写 -N）"
+        ],
+        "-S": [
+          "chop-long-lines ([S]ingle-line)",
+          "超长行不自动折行，改用左右方向键平移查看（看宽表格/日志极清爽）"
+        ],
+        "-i": [
+          "[I]gnore-case",
+          "在 less 内按 / 搜索关键词时忽略大小写"
+        ],
+        "-R": [
+          "[R]aw-control-chars",
+          "正确渲染终端 ANSI 颜色转义码而不是显示乱码"
+        ],
+        "+F": [
+          "[F]ollow",
+          "启动后直接进入类似 tail -f 的实时追踪末尾模式（按 Ctrl+C 随时切回自由上下翻页）"
+        ]
+      },
+      "examples": [
+        [
+          "less -NSR app.log",
+          "带行号、保留颜色、不折行阅读大日志文件（按 / 搜索，按 q 退出）"
+        ],
+        [
+          "ps -ef | less -S",
+          "把超长命令输出塞进分页器从容上下翻看"
+        ]
+      ]
+    },
+    "head": {
+      "etymology": "[Head] (first part of files)",
+      "zh": "查看文件开头前几行（默认前 10 行）",
+      "tags": [
+        "看文件开头",
+        "前几行",
+        "预览表头"
+      ],
+      "history": "与 tail（尾巴）成对设计，像看一本书先瞄一眼『头部』目录和表头字段，不用把几 GB 的大文件全读进内存。",
+      "flags": {
+        "-n": [
+          "[N]umber of lines",
+          "指定显示开头前 N 行（也可直接简写为 -20）"
+        ],
+        "-c": [
+          "[C]haracters / bytes",
+          "只读取开头前 N 个字节"
+        ]
+      },
+      "examples": [
+        [
+          "head -n 20 data.csv",
+          "快速瞄一眼大表格的前 20 行和列名结构"
+        ]
+      ]
+    },
+    "tail": {
+      "etymology": "[Tail] (last part of files)",
+      "zh": "查看文件末尾几行，或实时追踪日志新增输出",
+      "tags": [
+        "看文件结尾",
+        "实时日志",
+        "最后几行",
+        "追踪日志"
+      ],
+      "history": "运维查线上 Bug 的第一反应肌肉记忆就是 tail -f——盯着日志文件的『尾巴』看最新蹦出来的报错。",
+      "flags": {
+        "-n": [
+          "[N]umber of lines",
+          "显示末尾最后 N 行（默认 10 行）"
+        ],
+        "-f": [
+          "[F]ollow",
+          "持续追踪：不退出，文件一有新内容写入就实时刷到屏幕上"
+        ],
+        "-F": [
+          "[F]ollow name + retry",
+          "大写 -F 更强：就算日志文件被切割轮转重建（logrotate），也会自动追着新同名文件读"
+        ]
+      },
+      "examples": [
+        [
+          "tail -n 50 -f server.log",
+          "先看最后 50 行历史，紧接着实时盯住新打印的日志"
+        ]
+      ]
+    },
+    "ln": {
+      "etymology": "[L]i[n]k files",
+      "zh": "为文件或目录创建链接（快捷方式 / 软硬链接）",
+      "tags": [
+        "软链接",
+        "硬链接",
+        "快捷方式",
+        "符号链接"
+      ],
+      "history": "不带 -s 默认建的是『硬链接』（同一个文件数据的第二个真名，删原名数据还在）；加了 -s 才是日常 99% 场景要用的『软链接/快捷方式』！顺序永远和 cp 一样：先写『真身』，后写『快捷方式名』。",
+      "flags": {
+        "-s": [
+          "[S]ymbolic",
+          "创建符号链接（软链接），可跨分区、可指向目录"
+        ],
+        "-f": [
+          "[F]orce",
+          "若目标快捷方式已存在，直接覆盖替换"
+        ],
+        "-n": [
+          "[N]o-dereference",
+          "覆盖指向目录的旧软链接时，配合 -sfn 防止误把新链接建到旧目录肚子里"
+        ],
+        "-v": [
+          "[V]erbose",
+          "直观打印出『快捷方式 -> 真身』的指向箭头，一眼看出顺序没写反"
+        ]
+      },
+      "examples": [
+        [
+          "ln -sv /opt/app-v2.1/bin/app ~/.local/bin/app",
+          "给可执行程序建软链接放进 PATH，并用 -v 确认指向箭头"
+        ],
+        [
+          "ln -sfnv /opt/releases/v2 /opt/current",
+          "安全原子切换指向目录的软链接版本"
+        ]
+      ]
+    },
+    "tree": {
+      "etymology": "[Tree]-like directory listing",
+      "zh": "以树状分支图直观展示目录层级结构",
+      "tags": [
+        "目录树",
+        "文件夹结构",
+        "层级图"
+      ],
+      "history": "起源于早期目录树展示工具，移植到 Linux 后成了看项目工程结构最直观的命令。",
+      "flags": {
+        "-L": [
+          "[L]evel",
+          "限制向下展开的最大层数（如 -L 2 只看两层，防 node_modules 刷屏）"
+        ],
+        "-a": [
+          "[A]ll",
+          "连隐藏文件/目录一起画出来"
+        ],
+        "-d": [
+          "[D]irectories-only",
+          "只画文件夹骨架，不列具体文件"
+        ],
+        "-I": [
+          "[I]gnore pattern",
+          "按通配符排除不想看的目录（如 -I 'node_modules|.git|target'）"
+        ]
+      },
+      "examples": [
+        [
+          "tree -L 2 -I 'node_modules|.git'",
+          "清爽查看项目前 2 层工程结构，自动屏蔽依赖目录"
+        ],
+        [
+          "tree -d -L 3",
+          "只看前 3 层目录骨架图"
+        ]
+      ]
+    },
+    "file": {
+      "etymology": "determine [File] type",
+      "zh": "通过文件头魔数（Magic Bytes）鉴定文件的真实格式，不看后缀名",
+      "tags": [
+        "文件类型",
+        "鉴定格式",
+        "查看编码",
+        "架构检查"
+      ],
+      "history": "Linux 不靠扩展名认文件——就算把一张 PNG 图片改名叫 a.mp4，file 命令读前几个字节的 Magic Number 也能一眼拆穿它是 PNG，还能看二进制是 x86_64 还是 ARM64！",
+      "flags": {
+        "-i": [
+          "m[I]me",
+          "输出标准的 MIME 类型与字符集编码（如 text/plain; charset=utf-8）"
+        ],
+        "-L": [
+          "dereference-[L]ink",
+          "若目标是软链接，直接鉴定它指向的真实文件是什么格式"
+        ]
+      },
+      "examples": [
+        [
+          "file ./unknown_bin",
+          "查看二进制程序是 x86_64 还是 aarch64、动态还是静态链接"
+        ],
+        [
+          "file -i README.md",
+          "查看文本文件的真实字符编码（UTF-8 还是 GBK）"
+        ]
+      ]
+    },
+    "stat": {
+      "etymology": "file [Stat]us",
+      "zh": "显示文件的底层元数据（精确权限数字、inode、访问/修改/状态变更三时间戳）",
+      "tags": [
+        "文件属性",
+        "元数据",
+        "查看权限数字",
+        "inode",
+        "创建修改时间"
+      ],
+      "history": "直接对应 Unix 内核最核心的系统调用 stat(2)，比 ls -l 能看到更底层的三个时间戳（atime / mtime / ctime）和八进制权限码（如 0755）。",
+      "flags": {
+        "-c": [
+          "[C]ustom format",
+          "按指定格式只打印特定字段（如 %a 打八进制权限，%s 打精确字节数）"
+        ],
+        "-L": [
+          "dereference-[L]ink",
+          "查看软链接指向的目标文件本身的状态"
+        ]
+      },
+      "examples": [
+        [
+          "stat script.sh",
+          "查看文件的八进制权限（如 0755）、inode 号和精确修改时间"
+        ]
+      ]
+    },
+    "grep": {
+      "etymology": "[G]lobal / [R]egular [E]xpression / [P]rint",
+      "zh": "在文本或代码库中按关键词/正则表达式高速搜索匹配行",
+      "tags": [
+        "搜索文本",
+        "查找字符串",
+        "搜代码",
+        "过滤日志",
+        "正则搜索"
+      ],
+      "case_rule": "v_vs_V",
+      "history": "Unix 传奇历史名场面：早年在行编辑器 ed 里，想全局查找正则并打印所有匹配行要敲指令『g/re/p』（Global / Regular Expression / Print）。大家天天敲这串指令，Ken Thompson 干脆一晚上把它独立抽出成了一个工具，直接就叫 grep！",
+      "flags": {
+        "-i": [
+          "[I]gnore-case",
+          "忽略大小写匹配"
+        ],
+        "-r": [
+          "[R]ecursive",
+          "递归搜索整个目录下的所有文件"
+        ],
+        "-n": [
+          "line-[N]umber",
+          "显示匹配内容所在的行号（搜代码必加！）"
+        ],
+        "-I": [
+          "[I]gnore-binary",
+          "递归搜目录时自动跳过二进制文件，防止终端刷出乱码"
+        ],
+        "-v": [
+          "in[V]ert-match",
+          "反向过滤：只打印『不包含』该关键词的行（如过滤掉烦人的噪声日志）"
+        ],
+        "-E": [
+          "[E]xtended-regexp",
+          "启用现代扩展正则（支持 | 或、+、? 等，无需加反斜杠转义，等同 egrep）"
+        ],
+        "-F": [
+          "[F]ixed-strings",
+          "按纯字面字符串搜索，不把 . * [ 当正则解析（等同 fgrep）"
+        ],
+        "-w": [
+          "[W]ord-regexp",
+          "全词边界匹配（搜 port 时不会误把 export、support 搜出来）"
+        ],
+        "-l": [
+          "files-with-matches ([L]ist)",
+          "只列出『哪些文件名』里包含该词，不打印具体行内容"
+        ],
+        "-C": [
+          "[C]ontext",
+          "顺便把匹配行上下各 N 行上下文一起打印出来（还有 -B Before 前几行、-A After 后几行）"
+        ]
+      },
+      "examples": [
+        [
+          "grep -rnI 'rollback' src/",
+          "在 src 目录下递归搜代码并带行号，自动跳过二进制编译产物"
+        ],
+        [
+          "grep -i -C 3 'error' server.log",
+          "在日志里不分大小写搜 error，并连带打印前后各 3 行上下文"
+        ],
+        [
+          "ps -ef | grep -v grep | grep nginx",
+          "结合管道过滤进程，并用 -v 排除掉 grep 进程自己"
+        ]
+      ]
+    },
+    "rg": {
+      "etymology": "[R]ip[g]rep",
+      "zh": "现代极速代码搜索工具（默认递归、带行号、自动跳过 .gitignore 与二进制文件）",
+      "tags": [
+        "搜代码",
+        "极速搜索",
+        "ripgrep",
+        "搜索文本"
+      ],
+      "history": "Rust 编写的新一代 grep 替代品，名字取自 Rip（飞快撕开）+ grep，敲 `rg foo` 一个词就等价于传统 `grep -rnI --exclude-dir=.git foo .`。",
+      "flags": {
+        "-i": [
+          "[I]gnore-case",
+          "忽略大小写"
+        ],
+        "-w": [
+          "[W]ord-regexp",
+          "全词精确匹配"
+        ],
+        "-t": [
+          "[T]ype",
+          "仅搜索指定语言类型文件（如 -t py, -t cpp, -t rust）"
+        ],
+        "-F": [
+          "[F]ixed-strings",
+          "关闭正则，按字面字符串精确查找"
+        ],
+        "-l": [
+          "files-with-matches ([L]ist)",
+          "仅列出匹配的文件路径"
+        ]
+      },
+      "examples": [
+        [
+          "rg -w 'tick_rate' -t cpp",
+          "只在 C++ 源码文件里全词极速搜索 tick_rate"
+        ]
+      ]
+    },
+    "find": {
+      "etymology": "[Find] files in a directory hierarchy",
+      "zh": "在目录树中按文件名、大小、修改时间、类型等条件精准查找文件",
+      "tags": [
+        "查找文件",
+        "搜文件名",
+        "找大文件",
+        "按时间找文件"
+      ],
+      "history": "与 grep 的分工口诀：『find 找的是文件本身（按名字/大小/时间），grep 找的是文件肚子里的文字』！注意 find 的条件选项大多是单横杠长单词（如 -name、-size、-mtime），这是比 GNU 双横杠更古老的早期 Unix 风格。",
+      "flags": {
+        "-name": [
+          "file [Name]",
+          "按文件名通配符匹配（区分大小写，记得给 '*.log' 加引号防 Shell 提前展开）"
+        ],
+        "-iname": [
+          "[I]gnore-case [Name]",
+          "按文件名通配符匹配（忽略大小写）"
+        ],
+        "-type": [
+          "file [Type]",
+          "按文件类型筛选：f 代表普通文件（File），d 代表目录（Directory），l 代表软链接（Link）"
+        ],
+        "-size": [
+          "file [Size]",
+          "按体积筛选（如 +100M 找大于 100MB 的大文件）"
+        ],
+        "-mtime": [
+          "[M]odification [Time]",
+          "按修改天数筛选（-7 代表最近 7 天内改过，+30 代表 30 天前）"
+        ],
+        "-maxdepth": [
+          "[Max]imum [Depth]",
+          "限制向下搜索的最大目录层数"
+        ],
+        "-delete": [
+          "[Delete]",
+          "直接删除前面条件匹配到的文件（务必先不加 -delete 跑一遍看准列表再加！）"
+        ]
+      },
+      "examples": [
+        [
+          "find . -iname '*sifu*' -type f",
+          "在当前目录树下不分大小写找文件名含 sifu 的所有文件"
+        ],
+        [
+          "find ~ -type f -size +500M",
+          "在家目录下揪出所有大于 500MB 的超大文件"
+        ],
+        [
+          "find ./logs -name '*.log' -mtime +7",
+          "找出 logs 目录下超过 7 天未修改的旧日志"
+        ]
+      ]
+    },
+    "which": {
+      "etymology": "[Which] executable in $PATH",
+      "zh": "查看敲某个命令时，实际执行的是 $PATH 里的哪一个二进制文件路径",
+      "tags": [
+        "命令路径",
+        "可执行文件在哪",
+        "查找程序位置"
+      ],
+      "history": "起源于 BSD csh，专门回答一个灵魂发问：『我装了三个版本的 python，现在敲 python 到底跑的是哪一个（Which one）？』",
+      "flags": {
+        "-a": [
+          "[A]ll",
+          "把 $PATH 里所有同名的可执行文件路径按优先级全列出来"
+        ]
+      },
+      "examples": [
+        [
+          "which -a python3",
+          "列出环境变量 PATH 中所有能找到的 python3 路径及先后优先级"
+        ]
+      ]
+    },
+    "whereis": {
+      "etymology": "[Where] [is] binary, source, and manual",
+      "zh": "同时定位某个命令的二进制程序、源码和 man 手册页位置",
+      "tags": [
+        "程序位置",
+        "手册位置",
+        "查找安装路径"
+      ],
+      "history": "比 which 搜的范围更广（包含标准系统目录与 man 目录），名字就是一句直白英语：Where is it?",
+      "flags": {
+        "-b": [
+          "[B]inaries",
+          "只找可执行二进制文件"
+        ],
+        "-m": [
+          "[M]anuals",
+          "只找帮助手册页位置"
+        ]
+      },
+      "examples": [
+        [
+          "whereis gcc",
+          "一眼看清 gcc 的可执行文件和 man 手册都在哪"
+        ]
+      ]
+    },
+    "awk": {
+      "etymology": "[A]ho, [W]einberger, and [K]ernighan",
+      "zh": "按列切片、提取与统计格式化文本数据的微型脚本语言",
+      "tags": [
+        "提取列",
+        "按列切分",
+        "文本统计",
+        "处理表格"
+      ],
+      "history": "Linux 界最著名的『人名缩写命令』！1977 年由贝尔实验室三位大神 Alfred Aho、Peter Weinberger 和 Brian Kernighan（也是 C 语言红宝书作者）联手写成，直接取了三人姓氏首字母 AWK。",
+      "flags": {
+        "-F": [
+          "[F]ield-separator",
+          "指定列分隔符（默认自动按任意数量空格或 Tab 分列；如处理 CSV 可用 -F ','，处理 /etc/passwd 用 -F ':'）"
+        ],
+        "-v": [
+          "[V]ariable",
+          "从外部向 awk 脚本里传入变量值"
+        ]
+      },
+      "examples": [
+        [
+          "ps aux | awk '{print $2, $11}'",
+          "从进程表里精准抽出第 2 列（PID）和第 11 列（命令名）"
+        ],
+        [
+          "awk -F ':' '{print $1, $7}' /etc/passwd",
+          "按冒号分列，打印系统所有用户名及默认登录 Shell"
+        ]
+      ]
+    },
+    "sed": {
+      "etymology": "[S]tream [Ed]itor",
+      "zh": "流式文本编辑器（无需打开文件即可批量正则替换、删除或提取特定行）",
+      "tags": [
+        "批量替换",
+        "文本替换",
+        "流编辑器",
+        "修改配置"
+      ],
+      "history": "同样脱胎于行编辑器 ed：如果要改一个 2GB 的日志文件，用图形编辑器打开内存直接炸了，而 Stream Editor 让文本像水流过管道一样边流边替换，内存占用几乎为零。",
+      "flags": {
+        "-i": [
+          "[I]n-place",
+          "直接原地修改保存文件（不加 -i 默认只把替换结果打印到屏幕预览，不改原文件！也可写 -i.bak 改前自动留备份）"
+        ],
+        "-n": [
+          "[N]o-auto-print (quiet)",
+          "取消默认每行都打印，通常配合末尾的 p 只打印指定行"
+        ],
+        "-E": [
+          "[E]xtended-regexp",
+          "使用现代扩展正则表达式语法"
+        ],
+        "-e": [
+          "[E]xpression",
+          "串联执行多条编辑指令"
+        ]
+      },
+      "examples": [
+        [
+          "sed 's/old_host/new_host/g' app.conf",
+          "先在屏幕上预览把所有 old_host 替换成 new_host 的效果（s=substitute, g=global）"
+        ],
+        [
+          "sed -i.bak 's/8080/9090/g' app.conf",
+          "原地修改端口为 9090，同时自动生成 app.conf.bak 备份防翻车"
+        ]
+      ]
+    },
+    "wc": {
+      "etymology": "[W]ord [C]ount",
+      "zh": "统计文本的行数、单词数或字节数",
+      "tags": [
+        "统计行数",
+        "字数统计",
+        "计数"
+      ],
+      "history": "名字虽然叫『单词计数（Word Count）』，但在日常 Linux 管道里，大家 95% 的时候都是用 `| wc -l` 来数『一共有多少行结果』！",
+      "flags": {
+        "-l": [
+          "[L]ines",
+          "仅统计总行数（配合管道数文件数、进程数、连接数最常用）"
+        ],
+        "-w": [
+          "[W]ords",
+          "仅统计单词个数"
+        ],
+        "-c": [
+          "[C]har-bytes",
+          "统计总字节数"
+        ],
+        "-m": [
+          "chars ([M]ultibyte)",
+          "统计字符个数（正确处理中文等多字节 UTF-8 字符）"
+        ]
+      },
+      "examples": [
+        [
+          "find src/ -name '*.cpp' | wc -l",
+          "数一数项目里一共有多少个 C++ 源文件"
+        ],
+        [
+          "wc -l src/*.cpp",
+          "统计每个源码文件各自有多少行代码及总行数"
+        ]
+      ]
+    },
+    "sort": {
+      "etymology": "[Sort] lines of text",
+      "zh": "对文本行按字典序、数值或人类可读容量大小进行排序",
+      "tags": [
+        "排序",
+        "按数字排",
+        "去重排序"
+      ],
+      "history": "新手最常踩的坑：默认 sort 按字符串字典序排，结果『10』会排在『2』前面！按数字排一定要加 `-n`（Numeric），排 `du -h` 的 K/M/G 容量直接加 `-h`！",
+      "flags": {
+        "-n": [
+          "[N]umeric-sort",
+          "按真正的数值大小排序（而不是按首字符 ASCII 排）"
+        ],
+        "-h": [
+          "[H]uman-numeric-sort",
+          "直接识别 2K、50M、1.2G 这种带单位的容量排序（配 du -sh * 神仙搭档！）"
+        ],
+        "-r": [
+          "[R]everse",
+          "倒序（从大到小降序）"
+        ],
+        "-u": [
+          "[U]nique",
+          "排序的同时顺便去掉重复行"
+        ],
+        "-k": [
+          "[K]ey",
+          "指定按第几列排序（如 -k 2 按第 2 列排）"
+        ]
+      },
+      "examples": [
+        [
+          "du -sh * | sort -hr",
+          "把当前目录下所有文件夹按实际占用空间从 GB 到 KB 降序排好！"
+        ]
+      ]
+    },
+    "uniq": {
+      "etymology": "[Uniq]ue lines filter",
+      "zh": "合并或统计『相邻』的重复文本行（通常紧跟在 sort 管道后面使用）",
+      "tags": [
+        "去重",
+        "统计重复次数",
+        "排重"
+      ],
+      "history": "为什么要先 sort 再 uniq？因为早期内存极小，uniq 只保存上一行做对比，不相邻的重复行它认不出来；而 `sort | uniq -c | sort -nr` 至今仍是日志频次排行榜的黄金三连招。",
+      "flags": {
+        "-c": [
+          "[C]ount",
+          "在每行前面标出该行一共重复出现了多少次"
+        ],
+        "-d": [
+          "[D]uplicated",
+          "只挑出出现过不止一次的重复行"
+        ],
+        "-i": [
+          "[I]gnore-case",
+          "比较时忽略大小写"
+        ]
+      },
+      "examples": [
+        [
+          "sort access_ips.txt | uniq -c | sort -nr | head -10",
+          "统计访问次数最高的前 10 条记录排行榜"
+        ]
+      ]
+    },
+    "xargs": {
+      "etymology": "e[X]tended [Arg]ument[s]",
+      "zh": "把标准输入流里的一行行文字，转换成后面命令的命令行参数",
+      "tags": [
+        "管道转参数",
+        "批量执行",
+        "参数传递"
+      ],
+      "history": "有些命令（如 rm、cp、kill）只认命令行参数、不读标准输入管道，xargs 就是专门架在中间的『管道转参数转换插头』；而且它能自动分批执行，防止几万个文件名触发内核 Argument list too long 报错。",
+      "flags": {
+        "-I": [
+          "replace-str ([I]nsert)",
+          "定义占位符（通常写 `xargs -I {} cp {} backup/`），想把参数插到命令哪个位置都行"
+        ],
+        "-0": [
+          "null ([0]-byte)",
+          "配合 `find -print0` 以 NUL 分隔，完美处理文件名里带空格的情况"
+        ],
+        "-p": [
+          "[P]rompt",
+          "真正执行前先把拼好的命令打印出来问你 y/n"
+        ],
+        "-P": [
+          "max-[P]rocs",
+          "开启多进程并行加速执行（如 -P 8 八核并行压缩/转换！）"
+        ]
+      },
+      "examples": [
+        [
+          "find . -name '*.tmp' -print0 | xargs -0 rm -v",
+          "安全批量删除文件名可能含空格的所有 .tmp 文件"
+        ]
+      ]
+    },
+    "tee": {
+      "etymology": "[T]ee pipe fitting (T-splitter)",
+      "zh": "像水管『T 型三通接头』一样：把输出一边正常显示在屏幕，一边同步保存进文件",
+      "tags": [
+        "同时输出屏幕和文件",
+        "保存日志",
+        "sudo写入文件"
+      ],
+      "history": "如果只用重定向写文件，屏幕上就一片漆黑看不到进度了；管道工里的 T 字形三通管英文就叫 Tee，水流进去分两路：一路流向屏幕让你盯进度，一路流进日志文件存档！",
+      "flags": {
+        "-a": [
+          "[A]ppend",
+          "以追加模式写入文件末尾（不加 -a 会覆盖原文件内容）"
+        ]
+      },
+      "examples": [
+        [
+          "./build.sh 2>&1 | tee build.log",
+          "编译时既能在屏幕实时盯进度报错，又完整把日志存进 build.log"
+        ],
+        [
+          "echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf",
+          "解决提权追加写入系统配置文件的经典技巧"
+        ]
+      ]
+    },
+    "jq": {
+      "etymology": "[J]SON [Q]uery / processor",
+      "zh": "命令行 JSON 格式化高亮、查询与切片神器（相当于 JSON 界的 sed/awk）",
+      "tags": [
+        "格式化JSON",
+        "解析JSON",
+        "美化JSON"
+      ],
+      "history": "作者 Stephen Dolan 想造一个像 sed/awk 处理纯文本那样优雅处理 JSON 数据的工具，取名 JSON Query -> jq。",
+      "flags": {
+        "-r": [
+          "[R]aw-output",
+          "输出纯字符串时去掉外层的双引号（方便传给后续 Shell 脚本）"
+        ],
+        "-C": [
+          "[C]olor-output",
+          "即使接了管道（如 | less -R）也强制保留彩色语法高亮"
+        ],
+        "-c": [
+          "[C]ompact-output",
+          "压缩成单行紧凑 JSON"
+        ]
+      },
+      "examples": [
+        [
+          "cat package.json | jq .dependencies",
+          "从 JSON 文件中精准提取并高亮打印 dependencies 字段"
+        ]
+      ]
+    },
+    "tar": {
+      "etymology": "[T]ape [Ar]chive",
+      "zh": "Linux 最核心的打包与解包工具（常结合 gzip/xz 处理 .tar.gz / .tar.xz）",
+      "tags": [
+        "解压",
+        "压缩",
+        "打包",
+        "解包",
+        "tar.gz",
+        "tgz"
+      ],
+      "case_rule": "z_j_J",
+      "history": "上世纪 70 年代备份数据真的要写进一盘盘磁带机（Magnetic Tape），磁带只能顺序读写一个大流，所以必须先把零散目录树捆成一个归档包（Tape ARchive）。助记口诀：『打包 -cvf（Create），拆包 -xvf（eXtract），压缩算法现代 tar 会自动认，加个 -z 代表 gzip』，注意 -f (File) 后面必须紧贴包名！",
+      "flags": {
+        "-x": [
+          "e[X]tract",
+          "解包 / 从归档包中提取文件（拆包必选）"
+        ],
+        "-c": [
+          "[C]reate",
+          "创建新的归档打包文件（打包必选）"
+        ],
+        "-t": [
+          "lis[T]",
+          "只偷看一眼包里有哪些文件目录，不真正解压出来"
+        ],
+        "-v": [
+          "[V]erbose",
+          "详细模式：逐行打印正在打包或解压的文件名"
+        ],
+        "-f": [
+          "[F]ile",
+          "指定归档包文件名（⚠️ 必须放在连写参数的最后一位，后面紧跟 xxx.tar.gz！）"
+        ],
+        "-z": [
+          "g[Z]ip",
+          "通过 gzip 过滤压缩或解压（针对 .tar.gz / .tgz）"
+        ],
+        "-j": [
+          "bzip2 (-j)",
+          "通过 bzip2 过滤压缩或解压（针对 .tar.bz2）"
+        ],
+        "-J": [
+          "xz (-J)",
+          "通过高压缩比 xz 算法处理（针对 .tar.xz，大写 -J）"
+        ],
+        "-C": [
+          "[C]hange-directory",
+          "解压到指定的目标文件夹（大写 -C，相当于先 cd 过去再解包）"
+        ]
+      },
+      "examples": [
+        [
+          "tar -xzvf app.tar.gz",
+          "解压 .tar.gz 包并打印详细文件列表（eXtract + gZip + Verbose + File）"
+        ],
+        [
+          "tar -xf archive.tar.xz -C ~/Apps/",
+          "现代省心写法：自动识别任意压缩格式，直接解压到 ~/Apps/ 目录"
+        ],
+        [
+          "tar -czvf backup.tar.gz ./project",
+          "把 project 目录打包并用 gzip 压缩成 backup.tar.gz"
+        ]
+      ]
+    },
+    "zip": {
+      "etymology": "[Zip] (fast compression archive)",
+      "zh": "将文件或目录打包压缩为跨平台通用的 .zip 格式",
+      "tags": [
+        "压缩zip",
+        "打包zip"
+      ],
+      "history": "1989 年 Phil Katz 发明 PKZIP 时，朋友建议取名 zip（英语象声词『嗖——』代表极速，也双关拉链把文件拉紧合拢）。⚠️ 注意 zip 和 tar 顺序一致：都是『先写生成的压缩包名，再写要压的源目录』，而且压文件夹必须加 -r！",
+      "flags": {
+        "-r": [
+          "[R]ecursive",
+          "递归把整个目录及所有子文件一起压进去（压文件夹必加！）"
+        ],
+        "-q": [
+          "[Q]uiet",
+          "安静模式，不刷屏打印每个文件名"
+        ],
+        "-9": [
+          "level [9] (best)",
+          "使用最高压缩率（-1 最快，-9 体积最小）"
+        ],
+        "-x": [
+          "e[X]clude",
+          "排除不需要打进包的目录或文件"
+        ]
+      },
+      "examples": [
+        [
+          "zip -r release.zip ./dist -x '*.DS_Store'",
+          "把 dist 目录递归打包成 release.zip，排除多余杂项文件"
+        ]
+      ]
+    },
+    "unzip": {
+      "etymology": "[Un][zip] archive extractor",
+      "zh": "解压缩 .zip 格式压缩包",
+      "tags": [
+        "解压zip",
+        "解开zip包"
+      ],
+      "history": "和 tar 用大写 `-C` 指定解压目录不同，unzip 用的是 `-d`（Destination directory 目标目录）。",
+      "flags": {
+        "-d": [
+          "[D]estination directory",
+          "指定把文件解压到哪个目标目录（目录不存在会自动创建）"
+        ],
+        "-l": [
+          "[L]ist",
+          "只列出 zip 包里包含的文件清单与大小，不实际解压"
+        ],
+        "-o": [
+          "[O]verwrite",
+          "遇到已存在的同名文件直接覆盖，不逐个停下来询问"
+        ],
+        "-q": [
+          "[Q]uiet",
+          "安静解压，不打印冗长文件列表"
+        ]
+      },
+      "examples": [
+        [
+          "unzip -l package.zip",
+          "解压前先看一眼 zip 包里有没有套一层根目录（防散落一地）"
+        ],
+        [
+          "unzip package.zip -d ./target_dir",
+          "干净地把 zip 包解压进指定的 target_dir 文件夹"
+        ]
+      ]
+    },
+    "gzip": {
+      "etymology": "[G]NU [zip]",
+      "zh": "使用 DEFLATE 算法压缩单个文件为 .gz（通常配合 tar 使用）",
+      "tags": [
+        "压缩gz",
+        "gzip压缩"
+      ],
+      "history": "1992 年为替代存在专利限制的早期 Unix compress 命令而生，取名 GNU zip。注意默认 gzip 压完会把原文件删掉换成 .gz，想保留原文件记得加 `-k`（Keep）！",
+      "flags": {
+        "-d": [
+          "[D]ecompress",
+          "解压缩 .gz 文件（等同于 gunzip）"
+        ],
+        "-k": [
+          "[K]eep",
+          "压缩或解压后保留原文件不删除"
+        ],
+        "-9": [
+          "level [9]",
+          "最高压缩比"
+        ]
+      },
+      "examples": [
+        [
+          "gzip -k huge.log",
+          "把大日志压缩成 huge.log.gz，同时保留原文件"
+        ]
+      ]
+    },
+    "chmod": {
+      "etymology": "[Ch]ange [Mod]e (file permissions)",
+      "zh": "修改文件或目录的读(r=4)、写(w=2)、执行(x=1)访问权限",
+      "tags": [
+        "修改权限",
+        "添加可执行权限",
+        "chmod",
+        "755",
+        "权限不足",
+        "Permission denied"
+      ],
+      "case_rule": "r_vs_R",
+      "history": "为什么叫 Change Mode 而不是 chperm？因为在 Unix 内核的 inode 结构体里，记录文件类型与权限的那个 16 位整数字段一直就叫 `st_mode`！数字口诀：『读 r=4，写 w=2，执行 x=1』，三个数字依次对应 [U]ser自己、[G]roup同组、[O]thers其他人（7=4+2+1全有，5=4+1可读可执行，6=4+2可读可写）。",
+      "flags": {
+        "-R": [
+          "[R]ecursive",
+          "递归修改整个目录下所有子文件与目录权限（因为 -r 会被误认成去掉读权限，必须大写 -R！）"
+        ],
+        "-v": [
+          "[V]erbose",
+          "打印每个文件的权限变更详情"
+        ],
+        "+x": [
+          "add e[X]ecute",
+          "给所有人加上可执行权限（刚写完 .sh 脚本或下载二进制程序遇到 Permission denied 必敲！）"
+        ],
+        "755": [
+          "rwxr-xr-x (7=4+2+1, 5=4+1)",
+          "可执行程序与目录的标准权限：自己可读可写可执行，别人只读可执行"
+        ],
+        "644": [
+          "rw-r--r-- (6=4+2, 4=read)",
+          "普通文本与配置文件的标准权限：自己可读写，别人只读"
+        ],
+        "600": [
+          "rw------- (private)",
+          "SSH 私钥等高机密文件专属权限：只有你自己能读写，别人连看都不行"
+        ],
+        "777": [
+          "rwxrwxrwx (ALL OPEN)",
+          "⚠️ 所有人皆可读写执行，极不安全，排障也尽量别用！"
+        ]
+      },
+      "examples": [
+        [
+          "chmod +x build.sh",
+          "给刚写的脚本加上可执行权限，直接就能 ./build.sh 运行"
+        ],
+        [
+          "chmod 600 ~/.ssh/id_ed25519",
+          "修复 SSH 私钥权限过宽被拒绝登录的问题"
+        ],
+        [
+          "chmod -R 755 ./public_bin",
+          "递归将目录下程序设为标准 755 权限"
+        ]
+      ]
+    },
+    "chown": {
+      "etymology": "[Ch]ange [Own]er (and group)",
+      "zh": "修改文件或目录的所属用户与所属用户组",
+      "tags": [
+        "修改所有者",
+        "改文件归属",
+        "root权限文件改回自己"
+      ],
+      "case_rule": "r_vs_R",
+      "history": "用 sudo 编译或解压出来的文件经常归属于 root，导致普通用户改不动，一条 `sudo chown -R $USER:$USER 目录` 就能把产权完璧归赵。",
+      "flags": {
+        "-R": [
+          "[R]ecursive",
+          "递归变更整个目录树下所有文件与子目录的归属（必须大写 -R）"
+        ],
+        "-v": [
+          "[V]erbose",
+          "详细显示所有权变更过程"
+        ],
+        "-h": [
+          "no-dereference ([H]old link)",
+          "只改软链接本身的所有者，不改它指向的目标文件"
+        ]
+      },
+      "examples": [
+        [
+          "sudo chown -R $USER:$USER ./project",
+          "把误用 root 创建的项目目录所有权递归改回当前登录用户"
+        ]
+      ]
+    },
+    "sudo": {
+      "etymology": "[S]uper[u]ser [Do] -> [S]ubstitute [U]ser [Do]",
+      "zh": "以管理员（root）或其他指定用户身份执行单条特权命令",
+      "tags": [
+        "管理员权限",
+        "提权",
+        "root执行"
+      ],
+      "history": "1980 年 SUNY Buffalo 大学学生写它时本意是『Superuser Do（让超级用户干这件事）』；后来支持用 `-u` 切换成任意普通用户执行，官方全称便升级成了更准确的『Substitute User Do（代用身份执行）』。",
+      "flags": {
+        "-i": [
+          "[I]nitial-login",
+          "直接模拟 root 完整登录开启交互式 Shell（加载 root 的环境变量）"
+        ],
+        "-s": [
+          "[S]hell",
+          "在当前目录下启动一个提权后的 Shell"
+        ],
+        "-u": [
+          "[U]ser",
+          "不切 root，而是指定以某个特定用户身份执行（如 sudo -u postgres psql）"
+        ],
+        "-E": [
+          "preserve-[E]nvironment",
+          "提权执行时保留你当前用户的环境变量"
+        ],
+        "-k": [
+          "[K]ill timestamp",
+          "立即清除刚才缓存的免密时间窗口，下次 sudo 必须重输密码"
+        ]
+      },
+      "examples": [
+        [
+          "sudo apt update",
+          "以 root 权限更新软件源索引"
+        ],
+        [
+          "sudo -E python3 setup.py",
+          "保留当前用户的环境变量并以管理员权限运行脚本"
+        ],
+        [
+          "sudo !!",
+          "Bash/Zsh 救命技巧：刚才敲长命令忘加 sudo 报错？敲 `sudo !!` 自动把上一条命令补上 sudo 重跑！"
+        ]
+      ]
+    },
+    "su": {
+      "etymology": "[S]ubstitute [U]ser (often called Switch User)",
+      "zh": "切换当前终端会话的用户身份（不填用户名时默认切为 root）",
+      "tags": [
+        "切换用户",
+        "登录root"
+      ],
+      "history": "很多人以为是 Switch User，但在 Unix 官方 man 手册里它的真名一直是 Substitute User。注意 `su root` 和中间带根横杠的 `su - root` 差很多：带 `-`（等同 `-l` Login）才会把工作目录和环境变量彻底切过去。",
+      "flags": {
+        "-": [
+          "[L]ogin shell (-l)",
+          "以完整登录会话切换用户，干净加载目标用户的家目录与环境变量"
+        ],
+        "-c": [
+          "[C]ommand",
+          "以目标用户跑完这一条命令就退回来"
+        ]
+      },
+      "examples": [
+        [
+          "su - alice",
+          "彻底切换到 alice 用户及其登录环境"
+        ]
+      ]
+    },
+    "whoami": {
+      "etymology": "[Who] [am] [I]",
+      "zh": "打印当前生效的用户名",
+      "tags": [
+        "当前用户是谁",
+        "查看用户名"
+      ],
+      "history": "在多台服务器和 sudo / su 嵌套切换迷失自我时，一句直白的三词连写灵魂发问：Who am I?",
+      "flags": {},
+      "examples": [
+        [
+          "whoami",
+          "确认当前终端会话究竟是普通用户还是 root"
+        ]
+      ]
+    },
+    "id": {
+      "etymology": "user and group [Id]entity",
+      "zh": "查看当前或指定用户的 UID、GID 以及所属的全部附加用户组（如 docker、sudo）",
+      "tags": [
+        "查看用户组",
+        "UID",
+        "GID",
+        "是否在docker组"
+      ],
+      "history": "比 whoami 信息量更足，排查『为什么我没权限连 Docker / 串口设备』时敲一下 id，看列表里有没有 docker 或 dialout 组就全明白了。",
+      "flags": {
+        "-u": [
+          "[U]ser ID",
+          "只打印数字 UID（root 永远是 0，主普通用户通常是 1000）"
+        ],
+        "-Gn": [
+          "[G]roups [N]ames",
+          "只打印该用户加入的所有用户组名称"
+        ]
+      },
+      "examples": [
+        [
+          "id",
+          "查看自己的 UID 和已加入的全部权限组（如 sudo, docker）"
+        ]
+      ]
+    },
+    "ps": {
+      "etymology": "[P]rocess [S]tatus",
+      "zh": "拍摄当前系统运行中进程的静态快照（查 PID、CPU/内存占用与启动命令）",
+      "tags": [
+        "查看进程",
+        "查PID",
+        "进程列表",
+        "查找运行程序"
+      ],
+      "history": "为什么 `ps aux` 不写横杠，而 `ps -ef` 带横杠？这是 Unix 历史上两大流派合并的活化石：`aux` 是 BSD 风格（不加 `-`），`-ef` 是 System V 风格（加 `-`），GNU ps 把两派全兼容了！注意不要敲 `ps -aux`（在严格 POSIX 下 `-u x` 会被当成查名叫 x 的用户）。",
+      "flags": {
+        "a": [
+          "[A]ll with tty (BSD)",
+          "显示所有终端关联的进程（配合 x 则包含无终端后台守护进程）"
+        ],
+        "u": [
+          "[U]ser-oriented (BSD)",
+          "以用户为中心格式显示：额外列出 USER、%CPU、%MEM、启动时间"
+        ],
+        "x": [
+          "without controlling tt[Y]/x (BSD)",
+          "连后台没有挂载终端的守护进程/服务也一并显示"
+        ],
+        "-e": [
+          "[E]very process (UNIX)",
+          "显示系统内的每一个进程（等同 -A）"
+        ],
+        "-f": [
+          "[F]ull-format (UNIX)",
+          "完整格式：比 aux 多出一个极重要的 PPID（父进程 ID，方便顺藤摸瓜看是谁拉起的）"
+        ],
+        "--sort": [
+          "[Sort] by column",
+          "按指定指标排序（如 `--sort=-%mem` 按内存占用从高到低排）"
+        ]
+      },
+      "examples": [
+        [
+          "ps aux --sort=-%mem | head -15",
+          "列出当前吃内存最多的前 15 个进程及完整启动参数"
+        ],
+        [
+          "ps -ef | grep sifu",
+          "查看目标程序的 PID 与父进程 PPID"
+        ]
+      ]
+    },
+    "top": {
+      "etymology": "[Top] CPU-consuming processes",
+      "zh": "在终端实时动态刷新显示系统负载与资源占用最高的进程榜",
+      "tags": [
+        "任务管理器",
+        "CPU占用",
+        "内存监控",
+        "动态进程"
+      ],
+      "history": "名字就源于『排行榜榜首（Top processes）』。进去后记住三个单键：`M` 按内存排、`P` 按 CPU 排、`q` 退出（装了彩色增强版 `htop` 体验更直观）。",
+      "flags": {
+        "-p": [
+          "[P]id",
+          "只盯着指定的某一个或几个 PID 监控（如 top -p 1234）"
+        ],
+        "-u": [
+          "[U]ser",
+          "只看某个用户名下的进程"
+        ],
+        "-b": [
+          "[B]atch-mode",
+          "批处理非交互输出（方便写进脚本抓快照存档）"
+        ]
+      },
+      "examples": [
+        [
+          "top -p $(pgrep -d',' python3)",
+          "只实时监控所有 python3 进程的 CPU 与内存波动"
+        ]
+      ]
+    },
+    "htop": {
+      "etymology": "[H]isham's [top]",
+      "zh": "支持彩色进度条、鼠标点击、树状视图与直接杀进程的增强版交互任务管理器",
+      "tags": [
+        "任务管理器",
+        "彩色监控",
+        "系统资源",
+        "杀进程"
+      ],
+      "history": "作者名叫 Hisham Muhammad——就像 Linus 给自己的内核取名 Linux 一样，他给改进版 top 直接冠上了名字首字母 htop（按 F5 看进程父子树，按 F9 发信号杀进程）。",
+      "flags": {
+        "-t": [
+          "[T]ree",
+          "启动即默认展开父子进程树视图"
+        ],
+        "-u": [
+          "[U]ser",
+          "只过滤显示指定用户的进程"
+        ]
+      },
+      "examples": [
+        [
+          "htop -t",
+          "以彩色树状结构实时查看系统每核 CPU、内存与进程树"
+        ]
+      ]
+    },
+    "kill": {
+      "etymology": "[Kill] (send signal to a process)",
+      "zh": "按 PID 向进程发送控制信号（默认优雅请求退出，-9 为内核强杀）",
+      "tags": [
+        "杀进程",
+        "结束进程",
+        "强制关闭",
+        "卡死退出"
+      ],
+      "history": "其实 kill 的底层系统调用是『发信号（send signal）』，并不全是杀人——比如发 `-STOP` 是暂停冻结进程，发 `-CONT` 是解冻继续，发 `-HUP` 往往是让服务平滑重载配置文件！",
+      "flags": {
+        "-15": [
+          "SIG[TERM] (default)",
+          "默认信号（不写参数就是它）：礼貌通知进程『请保存好数据自己退出』"
+        ],
+        "-9": [
+          "SIG[KILL]",
+          "⚠️ 终极强杀：直接由操作系统内核拔电源，无视进程任何拦截，仅在进程彻底卡死时用"
+        ],
+        "-l": [
+          "[L]ist signals",
+          "列出系统全部 64 种信号编号与英文名对照表"
+        ]
+      },
+      "examples": [
+        [
+          "kill 28401",
+          "礼貌通知 PID 28401 保存状态并正常退出（首选！）"
+        ],
+        [
+          "kill -9 28401",
+          "当普通 kill 无响应彻底假死时，强制终结该进程"
+        ]
+      ]
+    },
+    "pkill": {
+      "etymology": "[P]rocess [Kill] by name/pattern",
+      "zh": "不用先查 PID，直接按进程名字或命令行关键词匹配发送退出信号",
+      "tags": [
+        "按名字杀进程",
+        "关闭程序",
+        "结束同名进程"
+      ],
+      "history": "省去了先 `ps | grep` 找 PID 再复制粘贴 `kill PID` 的两步繁琐操作；动手前可以先用同胞兄弟 `pgrep -a 名字` 看一眼会匹配到谁，绝对不误杀。",
+      "flags": {
+        "-f": [
+          "[F]ull command line",
+          "匹配完整的启动命令行参数（比如杀掉 `python3 server.py` 而不误杀别的 python 脚本）"
+        ],
+        "-9": [
+          "SIG[KILL]",
+          "按名字直接强杀卡死进程"
+        ],
+        "-u": [
+          "[U]ser",
+          "只结束属于指定用户的匹配进程"
+        ]
+      },
+      "examples": [
+        [
+          "pgrep -af 'sifu_server'",
+          "动手杀之前先安全看一眼匹配到了哪个 PID 和完整命令行"
+        ],
+        [
+          "pkill -f 'python3 mock_server.py'",
+          "精准结束跑着 mock_server.py 的那个 Python 进程"
+        ]
+      ]
+    },
+    "nohup": {
+      "etymology": "[No] [H]ang [Up]",
+      "zh": "让程序忽略终端关闭挂断信号（SIGHUP），关掉 SSH 或终端窗口后依然在后台继续跑",
+      "tags": [
+        "后台运行",
+        "不挂断",
+        "关终端继续跑",
+        "挂机运行"
+      ],
+      "history": "超级有画面感的历史词源：70 年代程序员是通过电话线拨号调制解调器连大型机的，当你把物理电话听筒往座机上一扣——英文就叫『Hang Up（挂断电话）』，系统会立刻发 SIGHUP 信号杀掉你名下所有程序！`nohup` 就是告诉程序：『就算我挂了电话（No Hang Up），你也接着干活别停！』",
+      "flags": {},
+      "examples": [
+        [
+          "nohup ./train_server > server.log 2>&1 &",
+          "后台脱机持续运行程序，标准输出与报错全记入 server.log（末尾 & 代表放后台）"
+        ]
+      ]
+    },
+    "lsof": {
+      "etymology": "[L]i[s]t [O]pen [F]iles",
+      "zh": "列出当前系统被进程打开的一切文件、目录或网络端口（Linux 里『一切皆文件』！）",
+      "tags": [
+        "查端口占用",
+        "端口被谁占了",
+        "文件被谁占用",
+        "卸载设备忙"
+      ],
+      "history": "为什么查网络端口占用要用『列出打开的文件（List Open Files）』？因为 Unix 的最高哲学就是 Everything is a file——网络连接 Socket 在内核眼里也是一个打开的文件描述符！",
+      "flags": {
+        "-i": [
+          "[I]nternet address",
+          "按网络协议或端口号查占用进程（如 `-i :8080` 或 `-i tcp:3000`，注意冒号紧贴端口号！）"
+        ],
+        "-p": [
+          "[P]id",
+          "反过来查某个 PID 进程当前一共打开了哪些文件、动态库和连接"
+        ],
+        "-u": [
+          "[U]ser",
+          "查看某个用户打开的所有文件"
+        ],
+        "-P": [
+          "no-[P]ort-names",
+          "直接显示数字端口号 80/443，别翻译成服务别名"
+        ],
+        "-n": [
+          "no-host-[N]ames",
+          "直接显示数字 IP，不做反向 DNS 解析（查询速度瞬间快十倍）"
+        ]
+      },
+      "examples": [
+        [
+          "sudo lsof -i :8080 -Pn",
+          "秒查 8080 端口究竟被哪个程序（及 PID）占用了（加 sudo 防止漏看系统服务）"
+        ],
+        [
+          "lsof +D ./mount_dir",
+          "卸载 U 盘或目录报『target is busy』时，揪出是谁占着这个目录不放"
+        ]
+      ]
+    },
+    "systemctl": {
+      "etymology": "[System]d [C]on[t]ro[l]",
+      "zh": "管理系统后台服务（启动、停止、重启、查看状态、设置开机自启）",
+      "tags": [
+        "管理服务",
+        "开机自启",
+        "重启服务",
+        "查看服务状态",
+        "daemon"
+      ],
+      "history": "现代主流 Linux（Ubuntu/Arch/Fedora/Debian）统一采用 systemd 作为 1 号初始化管家进程，`ctl` 是 Control 的经典三辅音缩写（同理还有 `journalctl`、`hostnamectl`、`timedatectl`、`bluetoothctl`）。",
+      "flags": {
+        "status": [
+          "service [Status]",
+          "查看服务当前是否在跑、PID 以及最近几行报错日志"
+        ],
+        "start": [
+          "[Start] service",
+          "立即启动服务"
+        ],
+        "stop": [
+          "[Stop] service",
+          "立即停止服务"
+        ],
+        "restart": [
+          "[Restart] service",
+          "改完配置文件后重启服务生效"
+        ],
+        "enable": [
+          "[Enable] at boot",
+          "设为开机自动启动（加上 `--now` 可同时立即启动！）"
+        ],
+        "disable": [
+          "[Disable] at boot",
+          "取消开机自动启动"
+        ],
+        "--user": [
+          "[User] instance",
+          "管理当前用户自己的后台服务（无需 sudo）"
+        ]
+      },
+      "examples": [
+        [
+          "systemctl status ssh",
+          "查看 SSH 服务运行状态与最近日志"
+        ],
+        [
+          "sudo systemctl enable --now docker",
+          "设置 Docker 开机自启并立刻启动它"
+        ],
+        [
+          "sudo systemctl restart NetworkManager",
+          "重启网络管理服务"
+        ]
+      ]
+    },
+    "journalctl": {
+      "etymology": "[Journal] [C]on[t]ro[l]",
+      "zh": "查询与实时追踪 systemd 收集的系统及后台服务日志",
+      "tags": [
+        "系统日志",
+        "服务报错日志",
+        "开机日志",
+        "排查崩溃"
+      ],
+      "history": "以前 Linux 日志散落在 /var/log 下几十个纯文本文件里，systemd 统一用二进制结构化日志库（Journal）接管后，按服务名、按时间段过滤日志只需一条命令。",
+      "flags": {
+        "-u": [
+          "[U]nit",
+          "只看某一个特定系统服务的日志（如 -u docker）"
+        ],
+        "-f": [
+          "[F]ollow",
+          "类似 tail -f，实时滚动打印新产生的日志"
+        ],
+        "-e": [
+          "pager-[E]nd",
+          "打开后直接跳到日志最末尾最新报错处（常连写作 `-xeu 服务名`）"
+        ],
+        "-b": [
+          "[B]oot",
+          "只看本次开机以来的日志（`-b -1` 看上一次死机重启前的遗言，排查死机神器！）"
+        ],
+        "-p": [
+          "[P]riority",
+          "按严重级别过滤（如 `-p err` 只看错误及以上，过滤掉普通废话）"
+        ]
+      },
+      "examples": [
+        [
+          "journalctl -xeu docker",
+          "后台服务启动失败时，直接跳到末尾看详细崩溃原因"
+        ],
+        [
+          "journalctl -b -1 -p err",
+          "查看上一次系统重启/死机前留下的所有错误级日志"
+        ]
+      ]
+    },
+    "crontab": {
+      "etymology": "[Cron] [Tab]le (Chronos = Greek god of time)",
+      "zh": "编辑或查看周期性定时自动执行的计划任务表",
+      "tags": [
+        "定时任务",
+        "计划任务",
+        "自动执行脚本",
+        "每天定时"
+      ],
+      "history": "词根来自古希腊语时间之神 Chronos（英语 chronology 年代学、synchronize 同步都是这一个词根）+ Table（时刻表）！五个星号时间顺序口诀：『分 时 日 月 周（Min Hour Day Month Weekday）』。",
+      "flags": {
+        "-l": [
+          "[L]ist",
+          "列出当前用户已配置的所有定时任务"
+        ],
+        "-e": [
+          "[E]dit",
+          "调用编辑器修改当前用户的定时任务表"
+        ],
+        "-r": [
+          "[R]emove",
+          "⚠️ 直接清空删除当前用户的全部定时任务（千万别和 -e 按错，因为键盘上 r 就在 e 旁边！）"
+        ]
+      },
+      "examples": [
+        [
+          "crontab -l",
+          "安全查看自己目前有哪些定时脚本在跑"
+        ],
+        [
+          "crontab -e",
+          "编辑定时任务（例如 `0 3 * * * /home/user/backup.sh` 每天凌晨 3 点备份）"
+        ]
+      ]
+    },
+    "watch": {
+      "etymology": "[Watch] a program periodically",
+      "zh": "每隔 N 秒自动重复运行同一条命令，并在全屏高亮标出数值变化的地方",
+      "tags": [
+        "定时刷新命令",
+        "实时观察",
+        "盯着显卡显存",
+        "循环监控"
+      ],
+      "history": "不用自己手写 `while true; do ...; sleep 1; done` 循环了！比如跑模型或打游戏调试时 `watch -n 1 nvidia-smi`，每秒刷新一次显卡状态稳稳当当。",
+      "flags": {
+        "-n": [
+          "i[N]terval seconds",
+          "指定刷新间隔秒数（默认 2 秒，支持小数如 `-n 0.5`）"
+        ],
+        "-d": [
+          "[D]ifferences",
+          "用反色高亮框出这一次和上一次相比数字发生跳动的位置！"
+        ],
+        "-c": [
+          "[C]olor",
+          "保留被监控命令原本的 ANSI 彩色输出"
+        ]
+      },
+      "examples": [
+        [
+          "watch -n 1 -d nvidia-smi",
+          "每秒刷新一次 NVIDIA 显卡显存与功耗，并高亮跳动的数值"
+        ],
+        [
+          "watch -n 1 -c 'ss -tan | head -20'",
+          "每秒实时观察 TCP 网络连接状态变化"
+        ]
+      ]
+    },
+    "df": {
+      "etymology": "[D]isk [F]ree",
+      "zh": "查看各挂载分区/硬盘的总容量、已用空间与剩余可用空间（Disk Free）",
+      "tags": [
+        "磁盘空间",
+        "硬盘剩余容量",
+        "分区满了",
+        "查看挂载盘"
+      ],
+      "history": "df 和 du 两兄弟新手最容易混！靠原词一秒分清：**df = Disk Free**（站在整个硬盘分区角度看『盘还剩多少空位』，读取文件系统超级块瞬间出结果）；**du = Disk Usage**（站在某个文件夹角度数『这个目录占了多大体积』，要逐个遍历文件）。",
+      "flags": {
+        "-h": [
+          "[H]uman-readable",
+          "把枯燥的字节块换算成 GB / MB 易读单位（必加！）"
+        ],
+        "-T": [
+          "print-[T]ype",
+          "顺便多列一栏文件系统格式（如 ext4、nvme、ntfs、tmpfs，大写 -T）"
+        ],
+        "-i": [
+          "[I]nodes",
+          "查 inode 节点剩余量（有时候磁盘明明还有几十 G 却报 No space left，是因为百万个小文件把 inode 耗光了！）"
+        ]
+      },
+      "examples": [
+        [
+          "df -hT",
+          "一眼看清每块硬盘分区的格式、总大小、已用百分比和挂载点"
+        ],
+        [
+          "df -h .",
+          "直接看『当前所在目录』属于哪个分区、还剩多少 GB 空间"
+        ]
+      ]
+    },
+    "du": {
+      "etymology": "[D]isk [U]sage",
+      "zh": "统计指定目录或文件实际占用了多少磁盘空间",
+      "tags": [
+        "文件夹大小",
+        "谁占满了磁盘",
+        "查看目录体积",
+        "空间清理"
+      ],
+      "history": "如果不加 `-s`（Summarize）或 `-d 1`，du 会把成千上万个子目录的大小全刷出来淹没屏幕。记住黄金搭配：`du -sh * | sort -hr`！",
+      "flags": {
+        "-s": [
+          "[S]ummarize",
+          "只汇总显示每个指定目标的总大小，不递归刷屏展开内部子目录"
+        ],
+        "-h": [
+          "[H]uman-readable",
+          "以 K / M / G 为单位人性化显示"
+        ],
+        "-d": [
+          "max-[D]epth",
+          "指定最多向下统计并展示几层子目录（如 `du -hd 1` 等同 `--max-depth=1`）"
+        ],
+        "-a": [
+          "[A]ll files",
+          "不仅统计文件夹，连单独的大文件也一起列出来比大小"
+        ]
+      },
+      "examples": [
+        [
+          "du -sh * | sort -hr | head -15",
+          "清理磁盘必背神技：把当前目录下最占空间的 Top 15 文件夹/文件从大到小揪出来"
+        ],
+        [
+          "du -hd 1 ~",
+          "查看家目录下一级各子文件夹分别占了多少 GB"
+        ]
+      ]
+    },
+    "free": {
+      "etymology": "[Free] and used memory",
+      "zh": "查看系统物理内存（RAM）与交换空间（Swap）的使用及可用余量",
+      "tags": [
+        "查看内存",
+        "内存占用",
+        "剩余内存",
+        "RAM",
+        "swap"
+      ],
+      "history": "看 free 输出别被吓到：不要看 `free` 那一列，要看最右边的 **`available`** 列！因为 Linux 会把空闲内存借来做磁盘缓存（buff/cache）加速读写，程序需要内存时随时一秒归还，`available` 才是真正随时能用的内存。",
+      "flags": {
+        "-h": [
+          "[H]uman-readable",
+          "自动换算为 Gi / Mi 易读容量（最常用 `free -h`）"
+        ],
+        "-m": [
+          "[M]ebibytes",
+          "统一按 MB 为单位输出数字"
+        ],
+        "-s": [
+          "[S]econds",
+          "每隔 N 秒持续刷新打印一次内存状态"
+        ]
+      },
+      "examples": [
+        [
+          "free -h",
+          "清爽查看总内存、已用内存与真正剩余可用的 available 容量"
+        ]
+      ]
+    },
+    "lsblk": {
+      "etymology": "[L]i[s]t [Bl]oc[k] devices",
+      "zh": "以清晰的树状图列出电脑上所有物理硬盘、NVMe、U 盘及其分区挂载关系",
+      "tags": [
+        "查看硬盘分区",
+        "U盘设备名",
+        "块设备",
+        "物理磁盘列表"
+      ],
+      "history": "Linux 里的硬盘/U盘统称块设备（Block Device）。插上 U 盘或移动硬盘不知道它是 `/dev/sdb1` 还是 `/dev/nvme0n1p3` 时，敲 `lsblk` 比古老的 `fdisk -l` 清晰一万倍，还不用 sudo！",
+      "flags": {
+        "-f": [
+          "[F]ilesystems",
+          "额外显示每个分区的文件系统类型（ext4/NTFS/FAT32）、卷标（LABEL）和 UUID"
+        ],
+        "-o": [
+          "[O]utput columns",
+          "自定义想看的列（如 NAME,SIZE,MODEL,FSTYPE,MOUNTPOINT）"
+        ]
+      },
+      "examples": [
+        [
+          "lsblk -f",
+          "树状查看所有硬盘、U 盘分区的文件系统格式、UUID 与挂载路径"
+        ]
+      ]
+    },
+    "mount": {
+      "etymology": "[Mount] a filesystem",
+      "zh": "将硬盘分区、U 盘或 ISO 镜像挂载到指定目录上以便访问",
+      "tags": [
+        "挂载硬盘",
+        "挂载U盘",
+        "挂载ISO"
+      ],
+      "history": "词源来自早期机房操作员真的要把一盘物理磁带或磁盘盒『安装架设（Mount）』到机器转轴上！注意卸载命令不叫 unmount，而是少了个字母 n 的 **`umount`**（省一个字母的早期传统，无数老手都会敲错）。",
+      "flags": {
+        "-o": [
+          "[O]ptions",
+          "指定挂载参数（如 `-o ro` 只读保护挂载，`-o loop` 挂载 ISO/img 镜像文件）"
+        ],
+        "-t": [
+          "[T]ype",
+          "显式指定文件系统类型（通常内核会自动识别，无需手写）"
+        ]
+      },
+      "examples": [
+        [
+          "sudo mount /dev/sdb1 /mnt/usb",
+          "把 U 盘分区 /dev/sdb1 挂载到 /mnt/usb 目录"
+        ],
+        [
+          "sudo mount -o loop,ro disk.img /mnt/img",
+          "以只读回环方式直接挂载镜像文件查看内部内容"
+        ]
+      ]
+    },
+    "umount": {
+      "etymology": "[U]n[mount] filesystems",
+      "zh": "安全卸载已挂载的磁盘分区、U 盘或镜像（注意拼写没有第一个 n！）",
+      "tags": [
+        "卸载U盘",
+        "弹出磁盘",
+        "取消挂载"
+      ],
+      "history": "Unix 历史上最著名的少写一个字母梗：明明是 Unmount，当年为了跟 6 字符系统调用名对齐硬是省成了 `umount`。如果报 `target is busy`，说明有终端正 cd 在那个目录里，退出去或用 `lsof +D 挂载点` 查一下即可。",
+      "flags": {
+        "-l": [
+          "[L]azy unmount",
+          "延迟卸载：先从目录树摘除，等占用的进程一松手就自动彻底断开"
+        ]
+      },
+      "examples": [
+        [
+          "sudo umount /mnt/usb",
+          "拔出 U 盘或刷机分区前安全同步并卸载文件系统"
+        ]
+      ]
+    },
+    "dd": {
+      "etymology": "[D]ataset [D]efinition (jokingly: [D]isk [D]estroyer)",
+      "zh": "底层字节流复制与转换工具（常用于刻录系统启动盘、备份分区镜像、测磁盘读写速度）",
+      "tags": [
+        "制作启动盘",
+        "刷写镜像",
+        "磁盘克隆",
+        "备份img"
+      ],
+      "history": "它奇怪的 `if=xxx of=yyy` 等号语法全系统独一份，因为这是贝尔实验室当年向 IBM 大型机 JCL 语言的『DD 语句（Dataset Definition）』致敬直接照搬的！因为写错 `of=/dev/sdX` 会瞬间毁盘，江湖人称 **Disk Destroyer（毁盘灭霸）**。",
+      "flags": {
+        "if=": [
+          "[I]nput [F]ile",
+          "输入源（可以是 .iso/.img 镜像文件，也可以是 /dev/zero 或原分区）"
+        ],
+        "of=": [
+          "[O]utput [F]ile",
+          "⚠️ 输出目标（写入设备或镜像文件，敲回车前必须核对三遍！）"
+        ],
+        "bs=": [
+          "[B]lock [S]ize",
+          "单次读写块大小（默认仅 512 字节极慢，强烈建议设为 `bs=4M` 提速数十倍）"
+        ],
+        "status=progress": [
+          "live [Progress]",
+          "实时显示已写入多少 MB 和当前写入速度"
+        ],
+        "conv=fsync": [
+          "[F]ile [Sync] on finish",
+          "确保缓存数据 100% 落入物理闪存后再结束返回"
+        ]
+      },
+      "examples": [
+        [
+          "dd if=/dev/zero of=./test.bin bs=4M count=256 status=progress",
+          "安全生成 1GB 空文件并测试当前硬盘真实顺序写入速度"
+        ],
+        [
+          "sudo dd if=ubuntu.iso of=/dev/sdX bs=4M status=progress conv=fsync",
+          "将 ISO 刻录进 U 盘（务必先用 lsblk 确认 sdX 是 U 盘而非系统盘！）"
+        ]
+      ]
+    },
+    "uname": {
+      "etymology": "[U]nix [Name]",
+      "zh": "显示当前操作系统内核名称、内核版本号与 CPU 架构（如 x86_64 / aarch64）",
+      "tags": [
+        "查看内核版本",
+        "系统架构",
+        "CPU是arm还是x86"
+      ],
+      "history": "当年为了在代码里判断自己跑在哪个 Unix 变种上而设计的系统调用 `uname()`。",
+      "flags": {
+        "-a": [
+          "[A]ll",
+          "一次性把内核名、主机名、内核具体版本、编译日期、CPU 架构全打出来"
+        ],
+        "-r": [
+          "kernel-[R]elease",
+          "只打印干净的内核版本号（装驱动模块时最常用）"
+        ],
+        "-m": [
+          "[M]achine",
+          "只打印硬件 CPU 架构（x86_64 或 aarch64）"
+        ]
+      },
+      "examples": [
+        [
+          "uname -a",
+          "一行看清主机内核版本与架构全景"
+        ]
+      ]
+    },
+    "ss": {
+      "etymology": "[S]ocket [S]tatistics",
+      "zh": "查看本机监听端口与 TCP/UDP 网络连接状态（现代极速版 netstat）",
+      "tags": [
+        "查端口占用",
+        "监听端口",
+        "查看网络连接",
+        "TCP端口",
+        "UDP端口",
+        "netstat替代"
+      ],
+      "history": "老教材常教 `netstat -tulpn`，但 netstat 读 /proc 文件在连接多时很慢且很多新系统默认不装了；现代 Linux 内核亲儿子 `ss`（Socket Statistics）直接走内核 netlink 通信，连参数 `-tulpn` 都跟 netstat 完全通用！背下口诀『**t-u-l-p-n**』走遍天下。",
+      "flags": {
+        "-t": [
+          "[T]CP",
+          "显示 TCP 协议连接/端口"
+        ],
+        "-u": [
+          "[U]DP",
+          "显示 UDP 协议连接/端口（做游戏联机网络调试必看！）"
+        ],
+        "-l": [
+          "[L]istening",
+          "只看正在『监听等待连接（LISTEN）』的服务端口"
+        ],
+        "-p": [
+          "[P]rocesses",
+          "显示是哪个进程名和 PID 占着这个端口（看系统进程记得前面加 sudo）"
+        ],
+        "-n": [
+          "[N]umeric",
+          "直接显示数字端口号（如 :8080, :22），不转换成冗长的服务名且查询极快"
+        ],
+        "-a": [
+          "[A]ll",
+          "同时显示监听中和已建立连接（ESTAB / TIME-WAIT）的所有套接字"
+        ]
+      },
+      "examples": [
+        [
+          "sudo ss -tulpn",
+          "黄金五连字母：一眼列出本机所有正在监听的 TCP/UDP 端口及对应进程 PID"
+        ],
+        [
+          "sudo ss -tulpn | grep 7777",
+          "快速检查 7777 端口有没有在监听以及被谁占用"
+        ]
+      ]
+    },
+    "netstat": {
+      "etymology": "[Net]work [Stat]istics",
+      "zh": "传统网络连接、路由表与端口状态查询工具（现代系统推荐用更快的 ss 替代）",
+      "tags": [
+        "网络状态",
+        "查端口",
+        "监听端口"
+      ],
+      "history": "来自 1983 年 4.2BSD，虽然现在官方已标记由 `ss` 接班，但它的黄金参数组合 `-tulpn` 被 `ss` 100% 继承了下来。",
+      "flags": {
+        "-t": [
+          "[T]CP",
+          "筛选 TCP 连接"
+        ],
+        "-u": [
+          "[U]DP",
+          "筛选 UDP 连接"
+        ],
+        "-l": [
+          "[L]istening",
+          "仅列出监听中的端口"
+        ],
+        "-p": [
+          "[P]rogram",
+          "显示占用端口的 PID 和程序名"
+        ],
+        "-n": [
+          "[N]umeric",
+          "直接显示数字 IP 和端口号"
+        ]
+      },
+      "examples": [
+        [
+          "sudo netstat -tulpn",
+          "查看本机监听端口与对应程序（若未安装可直接敲 `sudo ss -tulpn`，参数一模一样）"
+        ]
+      ]
+    },
+    "ip": {
+      "etymology": "[I]nternet [P]rotocol (iproute2 suite)",
+      "zh": "查看与配置网卡 IP 地址、路由表、邻居缓存的现代标准网络工具（替代 ifconfig）",
+      "tags": [
+        "查看本机IP",
+        "网卡地址",
+        "局域网IP",
+        "路由表"
+      ],
+      "history": "取代了老旧的 net-tools（ifconfig/route/arp），最贴心的是它支持『子命令前缀缩写』：`ip address` 可以直接简敲成 **`ip a`**，`ip route` 简敲成 **`ip r`**，`ip link` 简敲成 **`ip l`**，加上 `-c` 还有彩色高亮！",
+      "flags": {
+        "-c": [
+          "[C]olor",
+          "用醒目的颜色高亮区分 IPv4、IPv6、MAC 地址与网卡 UP/DOWN 状态"
+        ],
+        "-br": [
+          "[Br]ief",
+          "极简表格模式：每个网卡只占一行，一眼看到网卡名、状态和 IP，不刷屏！"
+        ],
+        "a": [
+          "[A]ddress",
+          "查看或管理网卡 IP 地址（`ip -c -br a` 看本机 IP 极其清爽）"
+        ],
+        "r": [
+          "[R]oute",
+          "查看默认网关与路由表"
+        ]
+      },
+      "examples": [
+        [
+          "ip -c -br a",
+          "最清爽的看本机 IP 姿势：一行一个网卡 + 彩色高亮 IP"
+        ],
+        [
+          "ip r",
+          "查看当前默认网关路由器地址是多少"
+        ]
+      ]
+    },
+    "ping": {
+      "etymology": "Sonar '[Ping]' sound (backronym: [P]acket [I]nter[N]et [G]roper)",
+      "zh": "发送 ICMP 回显请求包，测试目标主机连通性、网络延迟（ms）与丢包率",
+      "tags": [
+        "测网速延迟",
+        "网络通不通",
+        "丢包测试",
+        "延迟ms"
+      ],
+      "history": "1983 年 Mike Muuss 编写它时，直接借用了潜艇声呐探测目标发出的『乒（Ping）——』回声定位词！注意 Windows 的 ping 默认响 4 下就停，而 Linux 的 ping 默认会一直发到天荒地老（按 Ctrl+C 停，或加 `-c 4` 指定次数）。",
+      "flags": {
+        "-c": [
+          "[C]ount",
+          "发满 N 个包后自动停止并输出平均延迟/抖动汇总（如 -c 4）"
+        ],
+        "-i": [
+          "[I]nterval",
+          "设置发包间隔秒数（默认 1 秒，如 `-i 0.2` 每秒测 5 次抖动）"
+        ],
+        "-W": [
+          "[W]ait timeout",
+          "单包等待超时秒数（大写 -W）"
+        ]
+      },
+      "examples": [
+        [
+          "ping -c 4 8.8.8.8",
+          "发 4 个包测试外网纯 IP 连通性与延迟（若 IP 通而域名不通，说明是 DNS 问题）"
+        ]
+      ]
+    },
+    "curl": {
+      "etymology": "[C]lient for [URL]s (also 'see URL')",
+      "zh": "在命令行发送网络请求、调试本地/远程 API 接口或下载文件",
+      "tags": [
+        "请求接口",
+        "下载文件",
+        "测试API",
+        "HTTP请求",
+        "查看响应头"
+      ],
+      "case_rule": "l_vs_L",
+      "history": "瑞典大神 Daniel Stenberg 1997 年写的小工具，改名 cURL（既指 Client for URLs，读音又恰好是『See URL 看看这个地址』）。今天地球上超过两百亿台设备里都跑着它的内核！",
+      "flags": {
+        "-L": [
+          "[L]ocation (follow redirects)",
+          "遇到 301/302 跳转时自动跟随重定向（下载安装包必加！）"
+        ],
+        "-O": [
+          "remote-name ([O]utput file)",
+          "大写 -O：直接用远端路径末尾原本的文件名保存到本地当前目录"
+        ],
+        "-o": [
+          "[o]utput",
+          "小写 -o：下载并自定义保存的文件名（如 `-o app.tar.gz`）"
+        ],
+        "-I": [
+          "head ([I]nfo only)",
+          "只发 HEAD 请求查看服务器返回的状态码与响应头，不下载正文"
+        ],
+        "-s": [
+          "[S]ilent",
+          "静默模式：隐藏进度条表格（常写作 `-fsSL`，`-f` 代表遇到 404/500 直接报错返回非零码）"
+        ],
+        "-X": [
+          "request method (-X)",
+          "指定请求方法（如 POST、PUT、DELETE）"
+        ],
+        "-H": [
+          "[H]eader",
+          "附加自定义请求头（如 `-H 'Content-Type: application/json'`）"
+        ],
+        "-d": [
+          "[D]ata",
+          "附带 POST 请求体数据（加了 -d 会自动发 POST 请求）"
+        ],
+        "-v": [
+          "[V]erbose",
+          "把连接握手、请求头、响应头全过程打印出来排障"
+        ]
+      },
+      "examples": [
+        [
+          "curl -I localhost:8080",
+          "快速看一眼本地服务返回的状态码（200/404）和响应头"
+        ],
+        [
+          "curl -s localhost:8080/health | jq .",
+          "请求本地健康检查接口并配合 jq 格式化查看 JSON"
+        ],
+        [
+          "curl -X POST localhost:8080/api -H 'Content-Type: application/json' -d '{\"ping\":1}'",
+          "向接口发送一段 JSON POST 测试请求"
+        ]
+      ]
+    },
+    "wget": {
+      "etymology": "[W]orld Wide Web + [Get]",
+      "zh": "专注于文件下载与断点续传的命令行下载器",
+      "tags": [
+        "下载文件",
+        "断点续传",
+        "批量下载"
+      ],
+      "history": "与 curl 的分工：curl 像瑞士军刀擅长调接口和管道流（默认打到屏幕），而 wget 专精『把文件稳稳存进硬盘』（默认直接按原文件名落盘，且自带弱网自动重试与断点续传 `-c`）。",
+      "flags": {
+        "-c": [
+          "[C]ontinue",
+          "断点续传！大文件下到一半断网了，加 `-c` 接着上次的字节继续下"
+        ],
+        "-O": [
+          "[O]utput-document",
+          "指定保存为哪个文件名（注意是大写 -O；小写 -o 是存运行日志！）"
+        ],
+        "-P": [
+          "[P]refix directory",
+          "指定下载到哪个文件夹里"
+        ],
+        "-q": [
+          "[Q]uiet",
+          "安静后台下载不刷进度"
+        ]
+      },
+      "examples": [
+        [
+          "wget -c -P ~/Downloads <下载链接>",
+          "支持断点续传并把大文件直接下载进 ~/Downloads 目录"
+        ]
+      ]
+    },
+    "ssh": {
+      "etymology": "[S]ecure [Sh]ell",
+      "zh": "加密远程登录服务器终端，或建立安全的端口转发隧道",
+      "tags": [
+        "远程登录",
+        "连接服务器",
+        "端口转发",
+        "SSH隧道"
+      ],
+      "case_rule": "p_vs_P",
+      "history": "1995 年芬兰赫尔辛基理工大学研究员 Tatu Ylönen 因为校园网发生密码嗅探事件，连夜写出了全链路加密的 Secure Shell，彻底淘汰了明文传输的古老 telnet 和 rsh。",
+      "flags": {
+        "-p": [
+          "[P]ort",
+          "指定远程服务器的 SSH 端口号（默认 22，注意 ssh 用小写 -p，scp 用大写 -P！）"
+        ],
+        "-i": [
+          "[I]dentity-file",
+          "指定登录使用的私钥文件路径（如 `-i ~/.ssh/id_ed25519`）"
+        ],
+        "-L": [
+          "[L]ocal port forwarding",
+          "本地端口转发隧道（把远程内网端口映射到自己电脑 localhost 上访问！）"
+        ],
+        "-v": [
+          "[V]erbose",
+          "打印密钥协商全过程，连不上服务器时加 `-v` 一眼看出卡在哪一步"
+        ]
+      },
+      "examples": [
+        [
+          "ssh -p 2222 ubuntu@192.168.1.50",
+          "连接指定端口 2222 的远程 Linux 主机"
+        ],
+        [
+          "ssh -L 8888:127.0.0.1:8080 user@192.168.1.50",
+          "把远程机仅绑在本地 8080 的后台面板安全映射到本地 8888 端口访问"
+        ]
+      ]
+    },
+    "scp": {
+      "etymology": "[S]ecure [C]o[p]y",
+      "zh": "基于 SSH 加密通道在本地与远程服务器之间跨机复制文件",
+      "tags": [
+        "远程传文件",
+        "上传服务器",
+        "从服务器下载"
+      ],
+      "case_rule": "p_vs_P",
+      "history": "语法完全就是『支持写 user@ip:路径 的远程版 cp』！唯一必背大坑：因为继承了 cp 的 `-p`（Preserve 保留时间戳权限），所以 **scp 指定端口号必须用大写 `-P`**！",
+      "flags": {
+        "-P": [
+          "[P]ort (UPPERCASE!)",
+          "指定远程 SSH 端口号（因为小写 -p 被 preserve 占了，这里必须大写 -P！）"
+        ],
+        "-r": [
+          "[R]ecursive",
+          "递归传输整个文件夹"
+        ],
+        "-C": [
+          "[C]ompression",
+          "传输过程中开启流式压缩，传文本/日志/未压缩文件时能显著提速"
+        ]
+      },
+      "examples": [
+        [
+          "scp -P 2222 ./build.tar.gz user@192.168.1.50:/tmp/",
+          "把本地包上传到 2222 端口的远程服务器 /tmp 目录"
+        ],
+        [
+          "scp -r user@192.168.1.50:~/logs ./local_logs",
+          "把远程服务器的 logs 目录整个拉回本地"
+        ]
+      ]
+    },
+    "rsync": {
+      "etymology": "[R]emote [Sync]hronization",
+      "zh": "增量高速文件同步工具（只传改动过的差异块、支持断点续传，远强于 cp/scp）",
+      "tags": [
+        "增量同步",
+        "备份目录",
+        "断点传大文件",
+        "远程同步"
+      ],
+      "history": "澳洲天才 Andrew Tridgell 博士期间发明的滚动哈希差分算法：同步几十 GB 目录时，它只精准传输改过的那几 KB 差异块！必背万能参数组合：**`-avzP`**。注意源目录末尾有没有斜杠 `/`：`src/` 表示只同步里面的内容，`src` 表示连文件夹外壳一起拷过去。",
+      "flags": {
+        "-a": [
+          "[A]rchive",
+          "归档模式：一键开启递归 + 完美保留权限、软链接、时间戳、所有者"
+        ],
+        "-v": [
+          "[V]erbose",
+          "打印同步的文件列表"
+        ],
+        "-z": [
+          "compress (g[Z]ip-like)",
+          "网络传输时压缩数据流省带宽"
+        ],
+        "-P": [
+          "[P]artial + [P]rogress",
+          "大写 -P 一箭双雕：既显示实时传输进度条，又保留传一半的文件支持断点续传！"
+        ],
+        "--delete": [
+          "[Delete] extraneous",
+          "镜像级同步：源目录里删掉的文件，目标目录里也同步删掉（使用前建议先加 `-n` 演练！）"
+        ],
+        "-n": [
+          "dry-ru[N]",
+          "演练模式：只列出将会同步或删除哪些文件，绝不真动手"
+        ]
+      },
+      "examples": [
+        [
+          "rsync -avzP ./dist/ user@192.168.1.50:/opt/app/",
+          "带进度条、断点续传、增量同步本地构建产物到服务器"
+        ],
+        [
+          "rsync -avP ~/Projects/ /mnt/usb/Projects_Backup/",
+          "本地往移动硬盘做高速增量备份，第二次跑秒级完成"
+        ]
+      ]
+    },
+    "apt": {
+      "etymology": "[A]dvanced [P]ackage [T]ool",
+      "zh": "Debian / Ubuntu 系统的官方软件包安装、更新与卸载管家",
+      "tags": [
+        "安装软件",
+        "卸载软件",
+        "更新系统",
+        "搜索安装包"
+      ],
+      "history": "早期需要分别记 `apt-get`、`apt-cache` 等好几个碎命令；2014 年官方推出了直接叫 `apt` 的整合交互版，自带彩色进度条且子命令极度符合直觉。",
+      "flags": {
+        "update": [
+          "[Update] package index",
+          "只刷新软件源『菜单目录』，不实际升级已装软件（装新软件报 404 前先敲它）"
+        ],
+        "upgrade": [
+          "[Upgrade] packages",
+          "根据最新菜单把系统已装软件真正升级到新版"
+        ],
+        "install": [
+          "[Install] package",
+          "下载并自动解决依赖安装软件包"
+        ],
+        "remove": [
+          "[Remove] package",
+          "卸载软件包（保留你的配置文件；想连配置彻底清干净用 `purge`）"
+        ],
+        "search": [
+          "[Search] packages",
+          "按关键词在官方仓库里搜包名"
+        ],
+        "-y": [
+          "[Y]es",
+          "自动确认安装提问，无需手敲回车确认"
+        ]
+      },
+      "examples": [
+        [
+          "sudo apt update && sudo apt install -y tealdeer",
+          "刷新软件源并一键安装 tealdeer"
+        ],
+        [
+          "apt search manpages-zh",
+          "无需 sudo，搜索仓库里的中文手册相关包"
+        ]
+      ]
+    },
+    "dpkg": {
+      "etymology": "[D]ebian [P]ac[k]a[g]e",
+      "zh": "Ubuntu/Debian 底层本地 .deb 安装包管理工具",
+      "tags": [
+        "安装deb包",
+        "查看已装软件",
+        "文件属于哪个包"
+      ],
+      "history": "apt 是顶层管下载和自动配齐依赖的管家，而 dpkg 是底下真正拆开 `.deb` 盒子把文件摆进系统目录的安装工人。",
+      "flags": {
+        "-i": [
+          "[I]nstall",
+          "安装本地下载好的 xxx.deb 包（若报缺依赖，紧跟一句 `sudo apt -f install` 自动补齐）"
+        ],
+        "-l": [
+          "[L]ist",
+          "列出本机已安装的软件包清单"
+        ],
+        "-L": [
+          "[L]ist files owned",
+          "大写 -L：查看某个已装软件包到底往你电脑哪些路径塞了哪些文件！"
+        ],
+        "-S": [
+          "[S]earch owner",
+          "大写 -S：反查你电脑上某个文件（如 /usr/bin/ls）是由哪个安装包提供的"
+        ]
+      },
+      "examples": [
+        [
+          "sudo dpkg -i app.deb && sudo apt -f install",
+          "安装本地 .deb 包并自动修复缺失的依赖项"
+        ],
+        [
+          "dpkg -L manpages-zh",
+          "查看刚装的软件包把文件都装到系统哪个目录去了"
+        ]
+      ]
+    },
+    "git": {
+      "etymology": "[Git] (British slang / 'Global Information Tracker')",
+      "zh": "分布式版本控制系统（管理代码提交历史、分支合并与回滚）",
+      "tags": [
+        "代码版本",
+        "提交代码",
+        "查看改动",
+        "切换分支"
+      ],
+      "history": "2005 年 Linus Torvalds 花两周写出来管理 Linux 内核源码的工具。他在 README 里亲自调侃：心情好时你可以理解成 Global Information Tracker（全局信息追踪器），心情不好时它就是英式俚语里『倔脾气笨蛋（git）』的自嘲。",
+      "flags": {
+        "status": [
+          "working tree [Status]",
+          "查看当前哪些文件被改了、哪些已暂存"
+        ],
+        "log": [
+          "commit [Log]",
+          "查看提交历史（推荐 `git log --oneline --graph -n 15` 紧凑看分支图）"
+        ],
+        "diff": [
+          "[Diff]erences",
+          "查看尚未暂存的具体代码增删行（看已暂存的加 `--staged`）"
+        ],
+        "-s": [
+          "[S]hort",
+          "如 `git status -s` 以极简两列状态码展示改动文件"
+        ]
+      },
+      "examples": [
+        [
+          "git status -s",
+          "极简清爽查看当前仓库改动了哪些文件"
+        ],
+        [
+          "git log --oneline --graph -n 10",
+          "带分支字符画查看最近 10 次提交历史"
+        ]
+      ]
+    },
+    "history": {
+      "etymology": "command [History]",
+      "zh": "查看你在终端敲过的历史命令记录",
+      "tags": [
+        "历史命令",
+        "以前敲过的命令",
+        "搜索历史"
+      ],
+      "history": "除了敲 `history | grep xxx`，更推荐直接在终端按快捷键 **`Ctrl + R`**（Reverse-i-search），敲两个字母就能实时往回模糊搜索并一键复跑几个月前敲过的超长命令！",
+      "flags": {
+        "-c": [
+          "[C]lear",
+          "清空当前内存会话中的历史命令列表"
+        ]
+      },
+      "examples": [
+        [
+          "history | grep cmake | tail -20",
+          "翻出自己最近敲过的 20 条 cmake 编译参数怎么写的"
+        ]
+      ]
+    },
+    "alias": {
+      "etymology": "[Alias] (command shortcut nickname)",
+      "zh": "查看或为长命令创建简短好记的自定义别名（写入 ~/.zshrc 或 ~/.bashrc 永久生效）",
+      "tags": [
+        "命令别名",
+        "快捷指令",
+        "缩写自定义"
+      ],
+      "history": "英语本义就是『化名、别名』（比如你系统里的 `ll` 就是 `ls -alFh` 的 alias）。注意等号两边**绝对不能有空格**！想临时绕过某个 alias 跑原版命令，只需在前面加个反斜杠如 `\\ls`。",
+      "flags": {},
+      "examples": [
+        [
+          "alias",
+          "列出当前 Shell 环境里已生效的所有别名对照表"
+        ],
+        [
+          "alias ports='sudo ss -tulpn'",
+          "把查端口长命令浓缩成四个字母 ports"
+        ]
+      ]
+    },
+    "man": {
+      "etymology": "[Man]ual pager",
+      "zh": "查阅系统内置的最权威官方参考手册（Manual Pages）",
+      "tags": [
+        "帮助手册",
+        "官方文档",
+        "查阅参数"
+      ],
+      "history": "1971 年 Unix 第一版发布时，两位创始人被主管催着写出了这套电子在线手册 `man`！手册分 1~8 卷：第 1 卷是终端用户命令，第 2 卷是内核系统调用，第 5 卷是配置文件语法。",
+      "flags": {
+        "-k": [
+          "[K]eyword (apropos)",
+          "按英文关键词反搜所有手册标题简介（等同于 `apropos` 命令）"
+        ],
+        "-f": [
+          "whatis ([F]ull match)",
+          "一句话告诉你这个命令是干嘛的（等同于 `whatis` 命令）"
+        ]
+      },
+      "examples": [
+        [
+          "man tar",
+          "打开 tar 官方手册（按 /关键词 回车直达想查的参数，按 n 跳下一个，按 q 退出）"
+        ]
+      ]
+    },
+    "echo": {
+      "etymology": "[Echo] arguments to standard output",
+      "zh": "向终端屏幕回显打印一段文字或环境变量的值",
+      "tags": [
+        "打印文字",
+        "查看环境变量",
+        "输出字符串"
+      ],
+      "history": "就像对着山谷喊一声原样回荡出来的回声（Echo），查看任何环境变量比如 `$PATH`、`$SHELL` 全靠它。",
+      "flags": {
+        "-n": [
+          "[N]o-newline",
+          "输出末尾不要自动追加换行符"
+        ],
+        "-e": [
+          "[E]nable escapes",
+          "开启反斜杠转义解析（如让 `\\n` 真正换行，`\\e[32m` 输出彩色文字）"
+        ]
+      },
+      "examples": [
+        [
+          "echo $PATH",
+          "查看当前环境变量搜索路径"
+        ],
+        [
+          "echo -e '第一行\\n第二行'",
+          "解析转义字符分两行打印"
+        ]
+      ]
+    },
+    "export": {
+      "etymology": "[Export] variable to child processes",
+      "zh": "将变量导出为『环境变量』，使当前终端后续启动的所有子程序都能读取到它",
+      "tags": [
+        "设置环境变量",
+        "配置PATH",
+        "设置代理变量"
+      ],
+      "history": "如果在 Shell 里只写 `FOO=123` 而不写 `export FOO=123`，这个变量只是当前 Shell 自己兜里的局部变量，你启动的 Python 或游戏进程是看不见它的——`export` 就是『出口外销给子进程』！",
+      "flags": {
+        "-p": [
+          "[P]rint",
+          "列出当前所有已导出的环境变量"
+        ]
+      },
+      "examples": [
+        [
+          "export PATH=\"$HOME/.local/bin:$PATH\"",
+          "把用户本地 bin 目录加入可执行程序搜索路径"
+        ]
+      ]
+    },
+    "env": {
+      "etymology": "[Env]ironment",
+      "zh": "列出当前所有环境变量，或在临时注入某环境变量的干净上下文中运行单条程序",
+      "tags": [
+        "查看所有环境变量",
+        "临时环境变量运行",
+        "shebang"
+      ],
+      "history": "脚本第一行常写的 `#!/usr/bin/env python3`，就是利用 env 去 `$PATH` 里动态寻找排第一位的 python3，比写死绝对路径跨机器兼容性强得多！",
+      "flags": {
+        "-i": [
+          "[I]gnore-environment",
+          "启动一个彻底清空所有继承环境变量的纯净环境来测试程序"
+        ],
+        "-u": [
+          "[U]nset",
+          "在本次运行中临时剔除掉某个特定环境变量"
+        ]
+      },
+      "examples": [
+        [
+          "env | grep -i proxy",
+          "检查当前终端有没有残留各类代理环境变量"
+        ],
+        [
+          "env RUST_BACKTRACE=1 cargo test",
+          "仅为这一次运行临时注入环境变量，不影响当前终端"
+        ]
+      ]
+    },
+    "diff": {
+      "etymology": "[Diff]erences between files",
+      "zh": "逐行对比两个文件或两个目录的内容差异（Git diff 的老祖宗）",
+      "tags": [
+        "对比文件差异",
+        "比较两个文件",
+        "配置对比"
+      ],
+      "history": "1974 年贝尔实验室发明了著名的最长公共子序列（LCS）对比算法写出了 diff；但默认输出格式很晦涩，一定要加 **`-u`（Unified 统一格式）**，出来的就是你最熟悉的 Git `+绿增 / -红删` 样式！",
+      "flags": {
+        "-u": [
+          "[U]nified",
+          "输出带上下文的现代 `+ / -` 统一补丁格式（必加！）"
+        ],
+        "-r": [
+          "[R]ecursive",
+          "递归对比两个文件夹下的所有同名文件差异"
+        ],
+        "--color": [
+          "[Color]",
+          "用红绿彩色高亮增删行"
+        ]
+      },
+      "examples": [
+        [
+          "diff -u --color config.old config.new",
+          "像看 git diff 一样红绿对比新旧两份配置文件改了哪几行"
+        ]
+      ]
+    },
+    "strace": {
+      "etymology": "[S]ystem call [Trace]",
+      "zh": "透视追踪程序运行过程中向内核发起的每一次系统调用（读了什么文件、连了什么网、卡在哪）",
+      "tags": [
+        "追踪系统调用",
+        "排查程序卡死",
+        "找不到配置文件",
+        "调试黑盒二进制"
+      ],
+      "history": "Linux 排障终极透视眼：当一个没有源码的黑盒程序一声不吭报错或卡住时，`strace` 能直接把它在底下偷偷找哪个路径的 `.so` 库或配置文件全拍下来！",
+      "flags": {
+        "-e": [
+          "[E]xpression",
+          "只过滤关心的调用类型（如 `-e file` 只看它打开/读写了哪些文件，`-e network` 只看网络行为）"
+        ],
+        "-p": [
+          "[P]id",
+          "直接动态挂载到已经在跑的某个进程 PID 上偷看它此刻在干嘛"
+        ],
+        "-f": [
+          "[F]ollow forks",
+          "连同该程序派生出来的子进程/多线程一起追踪"
+        ],
+        "-c": [
+          "[C]ount summary",
+          "退出时打印一张系统调用耗时与次数统计表，一眼揪出性能瓶颈"
+        ]
+      },
+      "examples": [
+        [
+          "strace -e openat ./my_game 2>&1 | grep -i conf",
+          "秒查黑盒程序启动时到底去哪些路径找配置文件了"
+        ],
+        [
+          "sudo strace -p 12345",
+          "挂载到卡死的进程 PID 12345 上看它阻塞在哪个系统调用"
+        ]
+      ]
+    },
+    "dmesg": {
+      "etymology": "[D]isplay [Mes]sa[g]e (kernel ring buffer)",
+      "zh": "查看内核环形缓冲区日志（排查显卡驱动、USB 插拔识别、内存爆满被 OOM Killer 强杀）",
+      "tags": [
+        "内核日志",
+        "USB插上没反应",
+        "硬件驱动报错",
+        "进程被OOM杀掉"
+      ],
+      "history": "程序突然莫名其妙消失（显示 `Killed`）？敲 `sudo dmesg -T | tail -30`，十有八九能抓到内核内存不足触发 Out-Of-Memory Killer 痛下杀手的现场铁证；插上刷机设备看有没有识别出新端口也全靠它！",
+      "flags": {
+        "-T": [
+          "human [T]imestamp",
+          "把原本难懂的『开机后第几千秒』转换成你能看懂的真实日期时间（大写 -T 必加！）"
+        ],
+        "-w": [
+          "follo[W]",
+          "实时盯着内核新日志（边敲 `dmesg -Tw` 边插拔安卓手机/手柄，识别过程一清二楚）"
+        ],
+        "-l": [
+          "[L]evel",
+          "按日志级别过滤（如 `-l err,warn` 只看硬件驱动警告和报错）"
+        ]
+      },
+      "examples": [
+        [
+          "sudo dmesg -Tw",
+          "实时盯着内核硬件事件，插拔 USB / 手柄 / 刷机线立刻看到设备号"
+        ],
+        [
+          "sudo dmesg -T | grep -iE 'oom|killed'",
+          "排查刚才崩溃的程序是不是因为吃光内存被内核强杀了"
+        ]
+      ]
+    },
+    "lsusb": {
+      "etymology": "[L]i[s]t [USB] devices",
+      "zh": "列出当前插在电脑上的所有 USB 设备（含厂商 VID:PID 硬件识别码）",
+      "tags": [
+        "查看USB设备",
+        "安卓刷机连接",
+        "手柄识别",
+        "硬件ID"
+      ],
+      "history": "安卓刷机（ADB / Fastboot / 9008 模式）或接外设手柄没反应时，第一步永远是敲 `lsusb` 看物理层有没有认出厂商 ID（如 Google / Qualcomm）。",
+      "flags": {
+        "-t": [
+          "[T]ree",
+          "按物理 USB 控制器与集线器树状拓扑展示，还能看到当前握手速率是 480M (USB2) 还是 5000M (USB3)"
+        ],
+        "-v": [
+          "[V]erbose",
+          "打印极其详尽的 USB 描述符与供电参数"
+        ]
+      },
+      "examples": [
+        [
+          "lsusb",
+          "检查手机、刷机设备或外设在硬件层是否已被系统识别"
+        ],
+        [
+          "lsusb -t",
+          "检查外接设备走的是不是满速 USB 3.0 接口"
+        ]
+      ]
+    },
+    "lspci": {
+      "etymology": "[L]i[s]t [PCI] devices",
+      "zh": "列出主板上所有 PCI/PCIe 总线硬件（独立显卡、无线网卡、NVMe 控制器及当前加载的内核驱动）",
+      "tags": [
+        "查看显卡型号",
+        "无线网卡驱动",
+        "硬件配置",
+        "PCI设备"
+      ],
+      "history": "查独立显卡或无线网卡到底挂没挂上正确的内核驱动，加上 `-k`（Kernel drivers）一眼见分晓。",
+      "flags": {
+        "-k": [
+          "[K]ernel drivers",
+          "同时列出每个硬件当前正在使用哪个内核驱动模块（排查显卡 nvidia 驱动神器）"
+        ],
+        "-nn": [
+          "[N]umeric IDs",
+          "同时显示硬件文字名和精确的 [厂商:设备] 十六进制编号"
+        ]
+      },
+      "examples": [
+        [
+          "lspci -k | grep -EA3 'VGA|3D|Display'",
+          "查看独立显卡与核显型号，以及当前生效的是不是 nvidia 官方驱动"
+        ]
+      ]
+    },
+    "lscpu": {
+      "etymology": "[L]i[s]t [CPU] architecture",
+      "zh": "清晰汇总展示 CPU 型号、架构、物理核心数、线程数、大小核频率与缓存大小",
+      "tags": [
+        "查看CPU型号",
+        "几核几线程",
+        "处理器信息"
+      ],
+      "history": "以前看 `/proc/cpuinfo` 一个逻辑线程就会刷一大屏，16 线程刷 16 屏；`lscpu` 直接帮你归纳成一张整整齐齐的硬件规格卡。",
+      "flags": {},
+      "examples": [
+        [
+          "lscpu",
+          "查看当前 CPU 型号、核心/线程数与虚拟化支持状态"
+        ]
+      ]
+    },
+    "ufw": {
+      "etymology": "[U]ncomplicated [F]ire[w]all",
+      "zh": "Ubuntu 默认的极简人性化防火墙配置工具（底层自动管理复杂的 iptables/nftables）",
+      "tags": [
+        "防火墙",
+        "开放端口",
+        "放行端口",
+        "关闭防火墙"
+      ],
+      "history": "原版 `iptables` 语法劝退了无数新手，Ubuntu 官方干脆包了一层壳，名字直白得可爱：**Uncomplicated Firewall（一点都不复杂的防火墙）**！",
+      "flags": {
+        "status": [
+          "firewall [Status]",
+          "查看防火墙当前是否开启以及放行了哪些端口规则"
+        ],
+        "allow": [
+          "[Allow] port/service",
+          "放行某个端口（如 `allow 8080/tcp` 或 `allow 7777/udp`）"
+        ],
+        "delete": [
+          "[Delete] rule",
+          "删除某条已放行的规则"
+        ]
+      },
+      "examples": [
+        [
+          "sudo ufw status numbered",
+          "带编号查看当前所有防火墙端口放行规则"
+        ],
+        [
+          "sudo ufw allow 7777/udp",
+          "放行 7777 UDP 联机端口"
+        ]
+      ]
+    },
+    "cut": {
+      "etymology": "[Cut] sections from each line",
+      "zh": "按固定分隔符或字符位置，把每行文本像切菜一样纵向切出需要的列",
+      "tags": [
+        "截取列",
+        "切分字符串"
+      ],
+      "history": "比 awk 更轻量的纯切列小刀；唯一注意点是它只认**单个固定字符**做分隔符（如果列之间是数量不等的多个空格，请用 `awk`）。",
+      "flags": {
+        "-d": [
+          "[D]elimiter",
+          "指定列分隔符字符（默认是 Tab，如 `-d ':'` 或 `-d ','`）"
+        ],
+        "-f": [
+          "[F]ields",
+          "指定要保留第几列（如 `-f 1,3` 取第 1 和第 3 列，`-f 2-` 取第 2 列到末尾）"
+        ]
+      },
+      "examples": [
+        [
+          "cut -d ':' -f 1 /etc/passwd",
+          "按冒号切出第 1 列，列出系统所有账户名"
+        ]
+      ]
+    },
+    "tr": {
+      "etymology": "[Tr]anslate or delete characters",
+      "zh": "对标准输入流做字符级一一替换、大小写转换或挤压连续重复字符",
+      "tags": [
+        "大小写转换",
+        "删除特定字符",
+        "压缩连续空格"
+      ],
+      "history": "注意 tr 只从标准输入管道读数据，不直接接文件名参数！把冒号换成换行看 `$PATH`（`echo $PATH | tr ':' '\\n'`）超级清爽。",
+      "flags": {
+        "-d": [
+          "[D]elete",
+          "直接删掉指定集合里的所有字符（如 `tr -d '\\r'` 删掉 Windows 回车符）"
+        ],
+        "-s": [
+          "[S]queeze-repeats",
+          "把连续重复出现的字符挤压成一个（如 `tr -s ' '` 把多个空格压成单空格）"
+        ]
+      },
+      "examples": [
+        [
+          "echo $PATH | tr ':' '\\n'",
+          "把挤成一团的 PATH 环境变量按冒号拆成一行一个目录，清晰易读"
+        ],
+        [
+          "cat win.sh | tr -d '\\r' > linux.sh",
+          "清除 Windows 换行符里的 \\r"
+        ]
+      ]
+    },
+    "basename": {
+      "etymology": "[Base] file[name]",
+      "zh": "剥离长路径前面的所有目录层级，只提取最后纯文件名（与 dirname 相对）",
+      "tags": [
+        "提取文件名",
+        "去掉路径前缀"
+      ],
+      "history": "写 Shell 脚本处理文件路径时，不用费劲写正则切斜杠，`basename` 和 `dirname` 一左一右直接拆出文件名与所在目录。",
+      "flags": {
+        "-s": [
+          "[S]uffix",
+          "顺便把末尾的文件扩展名后缀也一起剥掉"
+        ]
+      },
+      "examples": [
+        [
+          "basename /home/user/src/main.cpp .cpp",
+          "剥掉目录和 .cpp 后缀，直接得到干净的 main"
+        ]
+      ]
+    },
+    "dirname": {
+      "etymology": "[Dir]ectory [Name]",
+      "zh": "剥离路径末尾的文件名，只提取它所在的父目录路径",
+      "tags": [
+        "提取所在目录",
+        "获取脚本目录"
+      ],
+      "history": "Shell 脚本里最经典的一句 `cd \"$(dirname \"$0\")\"`：不管用户从哪调用这个脚本，都能稳稳切到脚本自己所在的目录。",
+      "flags": {},
+      "examples": [
+        [
+          "dirname /usr/local/bin/app",
+          "输出所在目录 /usr/local/bin"
+        ]
+      ]
+    },
+    "realpath": {
+      "etymology": "[Real] canonical [Path]",
+      "zh": "将相对路径或多层嵌套软链接解析成唯一、干净的真实绝对路径",
+      "tags": [
+        "获取绝对路径",
+        "解析软链接真身"
+      ],
+      "history": "以前看软链接最终指向哪要连跳好几次 `ls -l`，现在敲 `realpath 文件名` 一步直达真身完整路径！",
+      "flags": {
+        "-e": [
+          "[E]xisting",
+          "要求目标路径在磁盘上真实存在，否则返回非零错误码"
+        ]
+      },
+      "examples": [
+        [
+          "realpath ./build/../src/app",
+          "将含 .. 或软链接的相对路径转换成规范绝对路径"
+        ]
+      ]
+    },
+    "tldr": {
+      "etymology": "[T]oo [L]ong; [D]idn't [R]ead",
+      "zh": "由社区维护的极简命令行实战示例速查手册（比 man 简洁百倍）",
+      "tags": [
+        "命令示例速查",
+        "简明手册"
+      ],
+      "history": "互联网经典缩写梗『太长不看』——当你不想翻几千行的 `man tar` 只想花两秒看一眼解压命令怎么拼时，tldr 直接给现成例子。",
+      "flags": {
+        "-L": [
+          "[L]anguage",
+          "指定手册输出语言（如 `-L zh` 输出中文页面）"
+        ],
+        "-u": [
+          "[U]pdate",
+          "更新离线示例缓存库"
+        ]
+      },
+      "examples": [
+        [
+          "tldr -L zh ffmpeg",
+          "用中文快速查看 ffmpeg 音视频转换常用命令写法"
+        ]
+      ]
+    }
+  },
+  "aliases": {
+    "l": [
+      "ls",
+      "ls -CF（按列紧凑列出文件并追加类型符号，你在 .zshrc 配置的别名）"
+    ],
+    "ll": [
+      "ls",
+      "ls -alFh（列出全部详情与人类易读大小，Shell 常用别名）"
+    ],
+    "la": [
+      "ls",
+      "ls -A（列出除 . 和 .. 外的全部文件，Shell 常用别名）"
+    ],
+    "egrep": [
+      "grep",
+      "grep -E（[E]xtended grep：使用扩展正则表达式搜索）"
+    ],
+    "fgrep": [
+      "grep",
+      "grep -F（[F]ixed-string grep：按纯字面字符串搜索，不解析正则）"
+    ],
+    "gunzip": [
+      "gzip",
+      "gzip -d（[G]NU [un][zip]：解压缩 .gz 文件）"
+    ],
+    "killall": [
+      "pkill",
+      "[Kill] [All] processes by exact name（按精确进程名结束全部同名进程）"
+    ],
+    "pgrep": [
+      "pkill",
+      "[P]rocess [Grep]（按名字搜索匹配的进程并打印 PID，不杀进程）"
+    ],
+    "chgrp": [
+      "chown",
+      "[Ch]ange [Gr]ou[p]（修改文件或目录的所属用户组）"
+    ],
+    "more": [
+      "less",
+      "[More] pager（早期单向分页器，现代常用功能更强的 less）"
+    ],
+    "tac": [
+      "cat",
+      "'cat' spelled backwards（把 cat 反过来写：从最后一行倒着往前打印文本！）"
+    ],
+    "unmount": [
+      "umount",
+      "⚠️ 拼写易错提示：Linux 卸载命令省去了第一个字母 n，正确命令是 `umount`！"
+    ]
+  },
+  "zh_synonyms": {
+    "端口": [
+      "端口",
+      "监听",
+      "lsof",
+      "ss",
+      "netstat",
+      "ufw",
+      "nc"
+    ],
+    "解压": [
+      "解压",
+      "解包",
+      "tar",
+      "unzip",
+      "gzip"
+    ],
+    "压缩": [
+      "压缩",
+      "打包",
+      "tar",
+      "zip",
+      "gzip"
+    ],
+    "打包": [
+      "打包",
+      "归档",
+      "tar",
+      "zip"
+    ],
+    "进程": [
+      "进程",
+      "PID",
+      "ps",
+      "htop",
+      "top",
+      "pkill",
+      "kill"
+    ],
+    "杀": [
+      "杀进程",
+      "结束进程",
+      "强制关闭",
+      "kill",
+      "pkill"
+    ],
+    "卡死": [
+      "卡死",
+      "强制关闭",
+      "kill",
+      "pkill",
+      "strace",
+      "htop"
+    ],
+    "磁盘": [
+      "磁盘空间",
+      "文件夹大小",
+      "硬盘",
+      "df",
+      "du",
+      "lsblk",
+      "lvm"
+    ],
+    "空间": [
+      "磁盘空间",
+      "文件夹大小",
+      "空间清理",
+      "df",
+      "du",
+      "find"
+    ],
+    "大文件": [
+      "找大文件",
+      "文件夹大小",
+      "体积",
+      "find",
+      "du",
+      "ls"
+    ],
+    "内存": [
+      "查看内存",
+      "内存占用",
+      "free",
+      "htop",
+      "ps",
+      "dmesg"
+    ],
+    "权限": [
+      "修改权限",
+      "可执行权限",
+      "所有者",
+      "chmod",
+      "chown",
+      "sudo"
+    ],
+    "网络": [
+      "网络",
+      "本机IP",
+      "延迟",
+      "端口",
+      "网桥",
+      "抓包",
+      "ip",
+      "ss",
+      "ping",
+      "tcpdump",
+      "bridge"
+    ],
+    "ip": [
+      "查看本机IP",
+      "网卡地址",
+      "ip",
+      "ping"
+    ],
+    "下载": [
+      "下载文件",
+      "断点续传",
+      "wget",
+      "curl"
+    ],
+    "搜": [
+      "搜索文本",
+      "查找文件",
+      "搜代码",
+      "grep",
+      "rg",
+      "find",
+      "which"
+    ],
+    "查找": [
+      "查找文件",
+      "搜索文本",
+      "find",
+      "grep",
+      "rg",
+      "which"
+    ],
+    "后台": [
+      "后台运行",
+      "不挂断",
+      "防断连",
+      "管理服务",
+      "nohup",
+      "tmux",
+      "systemctl"
+    ],
+    "挂断": [
+      "不挂断",
+      "后台运行",
+      "nohup",
+      "tmux"
+    ],
+    "服务": [
+      "管理服务",
+      "开机自启",
+      "服务报错日志",
+      "systemctl",
+      "journalctl"
+    ],
+    "日志": [
+      "实时日志",
+      "系统日志",
+      "容器日志",
+      "tail",
+      "journalctl",
+      "less",
+      "dmesg",
+      "docker",
+      "kubectl"
+    ],
+    "软链接": [
+      "软链接",
+      "快捷方式",
+      "解析软链接",
+      "ln",
+      "realpath"
+    ],
+    "快捷方式": [
+      "软链接",
+      "快捷方式",
+      "ln"
+    ],
+    "显卡": [
+      "显卡",
+      "nvidia",
+      "硬件",
+      "lspci",
+      "watch",
+      "dmesg"
+    ],
+    "usb": [
+      "查看USB设备",
+      "刷机",
+      "U盘",
+      "lsusb",
+      "lsblk",
+      "dmesg",
+      "mount"
+    ],
+    "u盘": [
+      "U盘",
+      "挂载",
+      "卸载",
+      "lsblk",
+      "mount",
+      "umount",
+      "dd"
+    ],
+    "刷机": [
+      "安卓刷机",
+      "刷写镜像",
+      "lsusb",
+      "dmesg",
+      "dd"
+    ],
+    "替换": [
+      "批量替换",
+      "文本替换",
+      "sed",
+      "tr"
+    ],
+    "对比": [
+      "对比文件差异",
+      "比较",
+      "diff"
+    ],
+    "定时": [
+      "定时任务",
+      "定时刷新",
+      "crontab",
+      "watch"
+    ],
+    "防火墙": [
+      "防火墙",
+      "放行端口",
+      "NAT端口转发",
+      "ufw",
+      "iptables",
+      "nft"
+    ],
+    "环境变量": [
+      "环境变量",
+      "PATH",
+      "export",
+      "env",
+      "echo"
+    ],
+    "重命名": [
+      "重命名",
+      "改名",
+      "mv"
+    ],
+    "改名": [
+      "重命名",
+      "改名",
+      "mv"
+    ],
+    "新建": [
+      "新建文件夹",
+      "新建空文件",
+      "mkdir",
+      "touch"
+    ],
+    "删除": [
+      "删除",
+      "移除",
+      "rm",
+      "rmdir"
+    ],
+    "复制": [
+      "复制",
+      "拷贝",
+      "远程传文件",
+      "增量同步",
+      "cp",
+      "scp",
+      "rsync",
+      "rclone"
+    ],
+    "远程": [
+      "远程登录",
+      "远程传文件",
+      "远程同步",
+      "防断连",
+      "ssh",
+      "scp",
+      "rsync",
+      "tmux"
+    ]
+  }
+}

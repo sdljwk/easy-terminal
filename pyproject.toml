@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "easy-terminal"
+version = "2.0.0"
+description = "简单终端 (easy-terminal / lx) — 纯终端内联 Linux & 云计算命令英文词源助记助手（零第三方依赖）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+lx = "lx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

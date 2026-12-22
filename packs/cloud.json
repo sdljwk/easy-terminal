@@ -1,0 +1,1818 @@
+{
+  "name": "cloud",
+  "description": "云计算与虚拟化扩展词库 (KVM / Docker / K8s / 网络 / 存储 / IaC)",
+  "version": "2.0.0",
+  "danger_patterns": [
+    [
+      "\\bterraform\\b.*\\bdestroy\\b",
+      "terraform destroy 会按状态文件批量销毁线上云主机、数据库、负载均衡等真实云资源！生产环境执行前务必先跑 terraform plan -destroy 核对销毁清单！"
+    ],
+    [
+      "\\bkubectl\\b.*\\bdelete\\b.*(--all\\b|-A\\b|--all-namespaces\\b|\\bnamespace\\b|\\bns\\b|\\bpv\\b|\\bpvc\\b)",
+      "kubectl delete 涉及全命名空间（-A/--all）、删除整个 Namespace 或持久卷（PV/PVC），可能导致集群核心业务与持久化数据彻底丢失！"
+    ],
+    [
+      "\\bdocker\\b.*\\bsystem\\s+prune\\b.*(-a|--all|--volumes)",
+      "docker system prune -a / --volumes 会一次性清空本机所有未在运行的镜像缓存和未挂载的数据卷（含数据库卷），清理前请确认重要容器正在运行或已备份！"
+    ],
+    [
+      "\\bvirsh\\b.*\\bundefine\\b.*--remove-all-storage",
+      "virsh undefine --remove-all-storage 不仅注销 KVM 虚拟机配置，还会把虚拟机的 qcow2/raw 磁盘镜像文件从硬盘彻底抹除！"
+    ],
+    [
+      "\\biptables\\b.*-F\\b|\\bnft\\b.*\\bflush\\s+ruleset\\b",
+      "在远程 SSH 连云服务器时直接清空防火墙规则（iptables -F）：若默认链策略（Policy）是 DROP，敲下回车瞬间你就会被永久锁死在服务器门外！"
+    ]
+  ],
+  "commands": {
+    "kvm": {
+      "etymology": "[K]ernel-based [V]irtual [M]achine",
+      "zh": "Linux 内核原生硬件辅助虚拟化引擎（公有云 ECS / 云主机的底层基石）",
+      "tags": [
+        "虚拟机",
+        "虚拟化",
+        "KVM",
+        "硬件加速",
+        "云主机底层"
+      ],
+      "history": "2006 年以色列初创公司 Qumranet 仅用几千行代码就把 Linux 内核本身变成了 Hypervisor（直接借力 Intel VT-x / AMD-V 硬件虚拟化指令），2007 年合入 Linux 2.6.20 主线！分工口诀：『KVM 管 CPU 与内存硬件直通加速，QEMU 管网卡/磁盘/显卡硬件模拟，libvirt (virsh) 当总管家』。",
+      "flags": {
+        "-enable-kvm": [
+          "[Enable] [KVM] acceleration",
+          "开启内核 KVM 硬件虚拟化加速（不加则会退化为纯软件模拟，慢几十倍）"
+        ],
+        "-m": [
+          "[M]emory size",
+          "分配给虚拟机的内存大小（如 `-m 4G` 或 `-m 4096`）"
+        ],
+        "-smp": [
+          "[S]ymmetric [M]ulti-[P]rocessing",
+          "分配给虚拟机的虚拟 CPU 核心/线程数（如 `-smp 4`）"
+        ],
+        "-cpu": [
+          "[CPU] model",
+          "指定虚拟 CPU 型号（常用 `-cpu host` 直接把宿主机物理 CPU 指令集透传给虚拟机，性能最强！）"
+        ],
+        "-nographic": [
+          "[No] [Graphic] window",
+          "不弹图形窗口，直接把虚拟机串口输出接进当前终端（按 `Ctrl+A` 松开再按 `X` 退出）"
+        ]
+      },
+      "examples": [
+        [
+          "lsmod | grep kvm",
+          "检查宿主机内核是否已加载 kvm_intel 或 kvm_amd 硬件虚拟化模块"
+        ],
+        [
+          "kvm -m 4G -smp 4 -cpu host -drive file=ubuntu.qcow2,if=virtio -nographic",
+          "用 VirtIO 半虚拟化高速驱动在当前终端直接拉起一台 4核4G 云镜像虚拟机"
+        ]
+      ]
+    },
+    "qemu": {
+      "etymology": "[Q]uick [Emu]lator (usually invoked as qemu-system-x86_64 / aarch64)",
+      "zh": "跨架构全能硬件模拟器与虚拟机监视器（配合 KVM 实现接近真机性能的云虚拟化）",
+      "tags": [
+        "模拟器",
+        "跨架构虚拟化",
+        "ARM模拟",
+        "虚拟机",
+        "qemu-system-x86_64"
+      ],
+      "history": "法国天才程序员 Fabrice Bellard（也是 FFmpeg 与 TCC 的作者！）单枪匹马写出的神作。单独跑时能用动态二进制翻译在 x86 电脑上跑 ARM64 镜像；插上 `-enable-kvm` 后立刻化身阿里云/腾讯云/AWS 早期的标准云主机底座。",
+      "flags": {
+        "-enable-kvm": [
+          "[Enable] [KVM]",
+          "启用宿主机 Linux 内核 KVM 硬件虚拟化加速"
+        ],
+        "-cpu": [
+          "[CPU] architecture",
+          "`-cpu host` 直接透传宿主机真实 CPU 特性"
+        ],
+        "-m": [
+          "[M]emory",
+          "设置虚拟机内存容量（如 `-m 8G`）"
+        ],
+        "-smp": [
+          "[S]ymmetric [M]ulti-[P]rocessing",
+          "设置多核拓扑（如 `-smp cores=4,threads=2`）"
+        ],
+        "-drive": [
+          "[Drive] definition",
+          "配置磁盘镜像与总线（`if=virtio` 开启云环境标配的高性能半虚拟化 I/O）"
+        ],
+        "-netdev": [
+          "[Net]work [Dev]ice",
+          "配置虚拟机后端网络（如 `user,hostfwd=tcp::2222-:22` 把虚拟机 22 端口映射到宿主机 2222）"
+        ]
+      },
+      "examples": [
+        [
+          "qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -hda vm.qcow2",
+          "硬件加速启动 x86_64 虚拟机"
+        ],
+        [
+          "qemu-system-aarch64 -M virt -cpu cortex-a72 -m 2G -nographic -kernel Image",
+          "在 x86 Linux 电脑上跨架构模拟运行 ARM64 内核镜像"
+        ]
+      ]
+    },
+    "qemu-img": {
+      "etymology": "[Q]uick [Emu]lator disk [Im]a[g]e utility",
+      "zh": "创建、转换、扩容与快照管理虚拟机磁盘镜像（如 qcow2、raw、vmdk）",
+      "tags": [
+        "虚拟机磁盘",
+        "qcow2",
+        "镜像转换",
+        "虚拟磁盘扩容"
+      ],
+      "history": "顺便记住云计算最常见的镜像后缀 **`qcow2`** = **[Q]EMU [C]opy-[O]n-[W]rite v[2]**（写时复制第 2 代）：你建一个 100G 的 qcow2 盘，刚建好在宿主机上只占 196KB，写多少才长多少，还天生支持秒级快照和基于母盘派生十台克隆机！",
+      "flags": {
+        "create": [
+          "[Create] image",
+          "新建空白虚拟磁盘，或基于母盘（`-b` backing file）秒建差分克隆盘"
+        ],
+        "convert": [
+          "[Convert] format",
+          "在 raw / qcow2 / vmdk (VMware) / vdi (VirtualBox) 之间互转格式或压缩瘦身（`-c`）"
+        ],
+        "info": [
+          "image [Info]",
+          "查看镜像的虚拟总容量、实际落盘占用大小、格式与内部快照列表"
+        ],
+        "resize": [
+          "[Resize] disk",
+          "在线或离线给虚拟磁盘无损扩容（如 `+20G`，严禁在未缩分区前盲目缩小！）"
+        ],
+        "-f": [
+          "source [F]ormat",
+          "指定输入/创建的镜像格式（如 `-f qcow2` 或 `-f raw`）"
+        ],
+        "-O": [
+          "[O]utput format",
+          "转换时指定输出目标格式（大写 `-O qcow2`，类比 curl/wget 的大写输出规律）"
+        ],
+        "-b": [
+          "[B]acking file",
+          "指定只读母盘路径，用写时复制（CoW）一秒钟克隆出新虚拟机盘"
+        ]
+      },
+      "examples": [
+        [
+          "qemu-img create -f qcow2 ubuntu-node1.qcow2 40G",
+          "创建一个上限 40GB、按需动态增长的 qcow2 虚拟机硬盘"
+        ],
+        [
+          "qemu-img create -f qcow2 -F qcow2 -b base-ubuntu.qcow2 vm01.qcow2",
+          "基于母盘 1 秒派生出 vm01 差分盘（做多节点云实验极省硬盘空间！）"
+        ],
+        [
+          "qemu-img convert -f vmdk -O qcow2 -p vmware.vmdk kvm.qcow2",
+          "带进度条（-p）把 VMware 镜像转换成 KVM 标准 qcow2 格式"
+        ]
+      ]
+    },
+    "virsh": {
+      "etymology": "[Vir]tualization [Sh]ell (libvirt management CLI)",
+      "zh": "KVM / libvirt 虚拟机全生命周期管理命令行（启停、控制台、快照、热插拔、XML 配置）",
+      "tags": [
+        "管理虚拟机",
+        "KVM管理",
+        "启动虚拟机",
+        "虚拟机快照",
+        "libvirt"
+      ],
+      "history": "Red Hat 主导的 `libvirt` 统一虚拟化 API 的官方交互外壳（Virtualization Shell）。⚠️ 新手头号词义陷阱：`virsh destroy 虚拟机名` **不是删除虚拟机**，它的英文原意是『销毁运行态实例 = 直接拔电源强制关机』，磁盘和配置毫发无伤；真正注销删除配置叫 `virsh undefine`！",
+      "flags": {
+        "list": [
+          "[List] domains",
+          "列出正在运行的虚拟机（⚠️ 一定要加 `--all` 才能连已关机的虚拟机一起看到！）"
+        ],
+        "--all": [
+          "[All] domains",
+          "配合 `virsh list --all` 显示运行中与已关机的全部虚拟机"
+        ],
+        "start": [
+          "[Start] VM",
+          "开机启动已定义的虚拟机"
+        ],
+        "shutdown": [
+          "graceful [Shutdown]",
+          "向虚拟机发 ACPI 电源键信号，让内部系统安全正常关机"
+        ],
+        "destroy": [
+          "force power-off ([Destroy] runtime)",
+          "强制断电硬关机（不删文件！类似物理机长按电源键 5 秒）"
+        ],
+        "undefine": [
+          "[Undefine] VM config",
+          "注销删除虚拟机 XML 定义（若追加 `--remove-all-storage` 则连磁盘镜像一起彻底删掉）"
+        ],
+        "console": [
+          "serial [Console]",
+          "免 SSH 网络，直接接管进入虚拟机串口终端排障（按 `Ctrl + ]` 退回宿主机！）"
+        ],
+        "autostart": [
+          "[Autostart] with host",
+          "设置宿主机物理开机时自动拉起该虚拟机"
+        ],
+        "dumpxml": [
+          "[Dump] [XML] config",
+          "导出该虚拟机的完整硬件拓扑 XML 定义"
+        ],
+        "snapshot-create-as": [
+          "[Snapshot] [Create]",
+          "为虚拟机打快照，改崩环境随时一键 `snapshot-revert` 回滚"
+        ]
+      },
+      "examples": [
+        [
+          "virsh list --all",
+          "查看宿主机上所有运行中与已关机的 KVM 虚拟机状态"
+        ],
+        [
+          "virsh console node01",
+          "虚拟机网络配错连不上 SSH 时，直接从宿主机串口钻进去救火（Ctrl+] 退出）"
+        ],
+        [
+          "virsh snapshot-create-as node01 clean-init",
+          "给刚配好的干净节点打个名叫 clean-init 的秒级快照"
+        ]
+      ]
+    },
+    "virt-install": {
+      "etymology": "[Virt]ual machine [Install]er",
+      "zh": "通过纯命令行一键创建并引导安装新的 KVM 虚拟机",
+      "tags": [
+        "创建虚拟机",
+        "安装KVM虚拟机",
+        "命令行装系统"
+      ],
+      "history": "不用手写几百行晦涩的 libvirt XML 硬件描述文件，`virt-install` 把 CPU、内存、磁盘、网桥浓缩成几个直白的英文全词长参数，自动生成 XML 并注册进 `virsh`。",
+      "flags": {
+        "--name": [
+          "VM [Name]",
+          "给新建的虚拟机取名字"
+        ],
+        "--memory": [
+          "[Memory] MiB",
+          "分配内存大小（单位 MiB，如 `--memory 4096`）"
+        ],
+        "--vcpus": [
+          "[V]irtual [CPUs]",
+          "分配虚拟 CPU 核数（如 `--vcpus 4`）"
+        ],
+        "--disk": [
+          "[Disk] storage",
+          "指定磁盘路径与容量（如 `--disk path=/var/lib/libvirt/images/vm1.qcow2,size=30`）"
+        ],
+        "--cdrom": [
+          "[CD-ROM] ISO path",
+          "挂载装机 ISO 镜像文件路径"
+        ],
+        "--import": [
+          "[Import] existing disk",
+          "跳过光盘安装步骤，直接导入现成的云镜像（Cloud Image qcow2）秒开机！"
+        ],
+        "--network": [
+          "[Network] config",
+          "指定连接网桥或默认 NAT 网络（如 `--network bridge=virbr0,model=virtio`）"
+        ],
+        "--os-variant": [
+          "[OS] [Variant]",
+          "告诉系统装的是哪个发行版（如 `ubuntu24.04`），自动开启全套 VirtIO 最佳性能参数"
+        ]
+      },
+      "examples": [
+        [
+          "virt-install --name k8s-node1 --memory 4096 --vcpus 2 --disk path=./node1.qcow2 --import --os-variant ubuntu24.04 --graphics none",
+          "直接导入现成 Ubuntu 云镜像秒级创建无头（纯终端）KVM 虚拟机"
+        ]
+      ]
+    },
+    "cloud-init": {
+      "etymology": "[Cloud] instance [Init]ialization",
+      "zh": "云主机首次开机自动化初始化标准工具（自动注入 SSH 公钥、主机名、IP 与启动脚本）",
+      "tags": [
+        "云主机初始化",
+        "注入SSH公钥",
+        "首次开机脚本",
+        "云镜像配置"
+      ],
+      "history": "为什么你在阿里云/AWS 买台 Linux 云服务器，开机第一秒就自动配好了你的 SSH 公钥、扩容好了根分区？幕后功臣 100% 是 Ubuntu 母公司 Canonical 开发的工业标准 `cloud-init`！",
+      "flags": {
+        "status": [
+          "init [Status]",
+          "查看当前云主机初始化阶段是否已完成（加 `--wait` 阻塞等待初始化跑完）"
+        ],
+        "clean": [
+          "[Clean] state",
+          "封装制作黄金母盘镜像前必跑：清除本机初始化标记，让克隆出来的新机器下次开机重新触发初始化"
+        ],
+        "schema": [
+          "validate [Schema]",
+          "校验你写的 user-data (cloud-config YAML) 语法有没有拼错"
+        ]
+      },
+      "examples": [
+        [
+          "cloud-init status --long",
+          "排查新建云主机开机脚本有没有执行完或卡在哪一阶段"
+        ]
+      ]
+    },
+    "lsmod": {
+      "etymology": "[L]i[s]t kernel [Mod]ules",
+      "zh": "列出当前已加载进 Linux 内核的所有驱动与功能模块（如 kvm_intel、br_netfilter、overlay）",
+      "tags": [
+        "查看内核模块",
+        "检查KVM模块",
+        "查看已加载驱动"
+      ],
+      "history": "排查 KVM 虚拟化、Docker overlay2 存储或 K8s 桥接转发不通时，第一步就是 `lsmod | grep xxx` 看内核模块到底挂没挂上（它本质就是美化读取 `/proc/modules`）。",
+      "flags": {},
+      "examples": [
+        [
+          "lsmod | grep -E 'kvm|vhost'",
+          "验证 KVM 硬件虚拟化与 vhost 高速网络内核模块是否已就绪"
+        ],
+        [
+          "lsmod | grep br_netfilter",
+          "检查 K8s 必备的网桥流量过防火墙模块是否已加载"
+        ]
+      ]
+    },
+    "modprobe": {
+      "etymology": "kernel [Mod]ule [Probe] (smart loader)",
+      "zh": "向运行中的 Linux 内核动态加载或卸载模块（自动按依赖顺序连带加载前置模块）",
+      "tags": [
+        "加载内核模块",
+        "卸载驱动模块",
+        "开启br_netfilter",
+        "开启kvm模块"
+      ],
+      "history": "比底层 `insmod`（Insert Module）聪明得多：比如加载 `kvm_intel` 前必须先有 `kvm` 基础模块，`modprobe` 会自动探测（Probe）依赖树并按顺序全给你装好，无需重启电脑即刻生效！",
+      "flags": {
+        "-r": [
+          "[R]emove",
+          "安全卸载指定的内核模块（若无进程正在占用）"
+        ],
+        "-v": [
+          "[V]erbose",
+          "打印实际按顺序加载了哪些 `.ko` 内核模块文件"
+        ]
+      },
+      "examples": [
+        [
+          "sudo modprobe overlay && sudo modprobe br_netfilter",
+          "搭建 K8s 节点前置必敲：动态加载容器叠层文件系统与网桥过滤内核模块"
+        ],
+        [
+          "sudo modprobe -r kvm_intel",
+          "动态卸载 kvm_intel 模块"
+        ]
+      ]
+    },
+    "docker": {
+      "etymology": "[Docker] (shipping container dockworker)",
+      "zh": "最主流的容器化应用构建、镜像分发与生命周期管理引擎",
+      "tags": [
+        "容器",
+        "运行镜像",
+        "构建镜像",
+        "查看容器日志",
+        "进入容器",
+        "docker-compose"
+      ],
+      "history": "词源是海港装卸标准集装箱的『码头工人（Docker）』——利用 Linux 内核的 Namespace（隔离视野）+ Cgroups（限制资源）+ OverlayFS（分层镜像），把应用和依赖焊死在集装箱里到处跑。",
+      "flags": {
+        "run": [
+          "[Run] new container",
+          "从镜像创建并启动一个全新的容器实例"
+        ],
+        "exec": [
+          "[Exec]ute in running",
+          "在已经在跑的容器内部执行新进程（常配 `-it 容器名 bash/sh` 钻进去排障）"
+        ],
+        "ps": [
+          "[P]rocess [S]tatus",
+          "列出正在运行的容器（加 `-a` 才能看到启动报错瞬间退出的尸体容器！）"
+        ],
+        "images": [
+          "list [Images]",
+          "列出本机已拉取或构建的所有容器镜像及体积"
+        ],
+        "logs": [
+          "container [Logs]",
+          "查看容器标准输出日志（常配 `-f --tail 100` 实时盯最新 100 行报错）"
+        ],
+        "build": [
+          "[Build] image",
+          "根据当前目录 Dockerfile 构建镜像（配 `-t 名字:标签` 打标签）"
+        ],
+        "compose": [
+          "[Compose] multi-container",
+          "基于 compose.yaml 编排一键启停多容器微服务栈（`docker compose up -d`）"
+        ],
+        "inspect": [
+          "[Inspect] metadata",
+          "输出容器或镜像的底层完整 JSON（查容器真实内网 IP、挂载点路径必用）"
+        ],
+        "-d": [
+          "[D]etach",
+          "让容器在后台守护运行，不霸占当前终端窗口"
+        ],
+        "-it": [
+          "[I]nteractive + [T]TY",
+          "`-i` 保持标准输入打开 + `-t` 分配伪终端，交互进入容器必连写 `-it`"
+        ],
+        "--rm": [
+          "auto-[R]e[m]ove",
+          "容器退出后自动销毁清理容器壳子（跑一次性测试命令必加，防垃圾堆积）"
+        ],
+        "-p": [
+          "[P]ublish port",
+          "端口映射：`宿主机端口:容器内端口`（如 `-p 8080:80`）"
+        ],
+        "-v": [
+          "[V]olume / bind mount",
+          "目录或数据卷持久化挂载：`宿主机路径:容器内路径`"
+        ],
+        "-e": [
+          "[E]nvironment var",
+          "向容器内部注入环境变量（如 `-e TZ=Asia/Shanghai`）"
+        ],
+        "-f": [
+          "[F]ollow / [F]ile / [F]orce",
+          "在 logs 后是持续追踪，在 build/compose 后是指定配置文件，在 rm 后是强删运行中容器"
+        ],
+        "-t": [
+          "[T]ag / [T]TY",
+          "在 `docker build -t app:v1` 中是打镜像标签（Tag），在 `run -it` 中是分配伪终端"
+        ]
+      },
+      "examples": [
+        [
+          "docker run -d --name web -p 8080:80 --restart=always nginx:alpine",
+          "后台启动 Nginx 容器，映射 8080 端口并设置宿主机重启后自动拉起"
+        ],
+        [
+          "docker logs -f --tail 50 web",
+          "查看 web 容器最后 50 行日志并持续实时追踪"
+        ],
+        [
+          "docker compose up -d --build",
+          "重新构建并一键在后台拉起整套多容器服务栈"
+        ]
+      ]
+    },
+    "podman": {
+      "etymology": "[Pod] [Man]ager",
+      "zh": "无守护进程（Daemonless）、原生支持普通用户免 root 运行的容器引擎（100% 兼容 Docker 命令）",
+      "tags": [
+        "无守护进程容器",
+        "免root容器",
+        "RedHat容器",
+        "Pod管理"
+      ],
+      "history": "Red Hat 打造的次世代容器工具：Docker 后台必须跑一个 root 权限的 `dockerd` 大管家（管家一崩全挂，且有提权风险）；而 `podman` 直接 fork 子进程跑容器，甚至能写一句 `alias docker=podman` 无缝平替，还能像 K8s 一样在单机创建 **Pod**（因此得名 Pod Manager）！",
+      "flags": {
+        "pod": [
+          "[Pod] group",
+          "管理共享网络与存储的多容器舱（Pod），跟 Kubernetes 概念一脉相承"
+        ],
+        "generate": [
+          "[Generate] systemd/kube",
+          "神技：`podman generate kube` 直接把本机跑着的容器导出一份标准 K8s YAML！"
+        ],
+        "-d": [
+          "[D]etach",
+          "后台运行容器"
+        ],
+        "-it": [
+          "[I]nteractive + [T]TY",
+          "分配交互式终端进入容器"
+        ],
+        "-p": [
+          "[P]ublish port",
+          "映射端口（Rootless 模式下普通用户建议映射 1024 以上端口）"
+        ]
+      },
+      "examples": [
+        [
+          "podman run --rm -it alpine sh",
+          "无需任何后台 root 守护进程，以当前普通用户身份秒开一个隔离容器"
+        ],
+        [
+          "podman generate kube my_container > deploy.yaml",
+          "把单机调通的容器一键导出成 Kubernetes 部署清单 YAML"
+        ]
+      ]
+    },
+    "nerdctl": {
+      "etymology": "contai[nerd] [C]on[t]ro[l]",
+      "zh": "专为 K8s 底层运行时 containerd 打造的 Docker 风格命令行客户端",
+      "tags": [
+        "containerd客户端",
+        "k8s节点查容器",
+        "nerdctl"
+      ],
+      "history": "自从 Kubernetes 弃用 Docker 改直连更精简的 `containerd` 后，很多运维登进 K8s 节点发现敲 `docker ps` 没了！NTT 工程师写了 `nerdctl`（取 containerd 末尾四个字母 nerd + ctl），语法和 docker 几乎一模一样，加上 `-n k8s.io` 就能直接看到本机所有 K8s 容器！",
+      "flags": {
+        "-n": [
+          "[N]amespace",
+          "指定 containerd 命名空间（查 K8s 跑的容器必加 **`-n k8s.io`**！）"
+        ],
+        "ps": [
+          "[P]rocess [S]tatus",
+          "列出容器列表"
+        ],
+        "images": [
+          "list [Images]",
+          "查看节点本地存储的镜像"
+        ]
+      },
+      "examples": [
+        [
+          "sudo nerdctl -n k8s.io ps",
+          "在现代 K8s 宿主机节点上直接查看底层 containerd 正在跑的所有业务容器"
+        ]
+      ]
+    },
+    "crictl": {
+      "etymology": "[C]ontainer [R]untime [I]nterface [C]on[t]ro[l]",
+      "zh": "Kubernetes 官方节点级容器运行时排障工具（直接对接 kubelet 所用的 CRI 接口）",
+      "tags": [
+        "k8s节点排障",
+        "CRI运行时",
+        "查节点Pod容器"
+      ],
+      "history": "不管你的 K8s 节点底下装的是 containerd 还是 CRI-O，只要实现了 K8s 的 **CRI（容器运行时接口）** 标准，`crictl` 通吃！当集群 apiserver 挂了、`kubectl` 连不上时，登进宿主机敲 `crictl ps` 是救命稻草。",
+      "flags": {
+        "ps": [
+          "[P]rocess [S]tatus",
+          "列出节点上正在跑的业务容器"
+        ],
+        "pods": [
+          "list [Pods]",
+          "列出本机节点上所有的 Pod 沙箱（PodSandbox）状态"
+        ],
+        "logs": [
+          "container [Logs]",
+          "直接绕过 K8s API 读取本机容器崩溃日志"
+        ],
+        "images": [
+          "list [Images]",
+          "列出节点已缓存的镜像"
+        ]
+      },
+      "examples": [
+        [
+          "sudo crictl pods",
+          "在 K8s 工作节点本地直接检查各 Pod 沙箱状态"
+        ],
+        [
+          "sudo crictl ps -a",
+          "查看本机包括刚启动失败退出（Exited）的所有 K8s 容器"
+        ]
+      ]
+    },
+    "skopeo": {
+      "etymology": "Greek '[Skopeō]' (to look at / inspect from afar)",
+      "zh": "无需把几十 GB 镜像拉到本地、无需启动守护进程即可跨镜像仓库远程查看与对拷镜像",
+      "tags": [
+        "跨仓库同步镜像",
+        "远程查看镜像架构",
+        "离线搬运镜像"
+      ],
+      "history": "名字源自古希腊语 σκοπέω（意为『远距离审视、瞭望』，英语 telescope 望远镜、microscope 显微镜的词根 `-scope` 就是它！）。比如你想看远端某个镜像到底支不支持 ARM64，不用傻傻 `docker pull` 几个 G，`skopeo inspect` 一秒看穿远端清单，还能仓库对仓库直接 `skopeo copy`！",
+      "flags": {
+        "inspect": [
+          "[Inspect] remote manifest",
+          "不下载镜像层，直接读取远端镜像仓库里的架构、环境变量与层哈希"
+        ],
+        "copy": [
+          "[Copy] image across storages",
+          "在两个云镜像仓库、本地 tar 包、本地容器存储之间直接对拷镜像"
+        ],
+        "--all": [
+          "[All] architectures",
+          "复制多架构（x86_64 + arm64）完整镜像清单时必加"
+        ]
+      },
+      "examples": [
+        [
+          "skopeo copy docker-archive:./app.tar oci-archive:./app-oci.tar",
+          "无需运行 Docker 守护进程，直接在不同容器镜像打包格式间无损转换"
+        ]
+      ]
+    },
+    "kubectl": {
+      "etymology": "[Kub]ernetes [C]on[t]ro[l] (Greek 'kybernētēs' = helmsman 舵手)",
+      "zh": "Kubernetes（K8s）容器集群官方命令行总控工具",
+      "tags": [
+        "k8s",
+        "管理Pod",
+        "查看集群",
+        "部署服务",
+        "进入Pod",
+        "容器编排"
+      ],
+      "history": "为什么 Kubernetes 简写叫 **K8s**？因为首字母 K 和尾字母 s 中间正好省略了 8 个字母（ubernete）！词源是古希腊语 κυβερνήτης（掌舵领航的**舵手**，英语 cybernetics 控制论、governor 州长也同源）——既然 Docker 是装集装箱的码头工人，Kubernetes 就是开着万吨集装箱巨轮掌舵的船长！",
+      "flags": {
+        "get": [
+          "[Get] resources",
+          "列出集群资源概览（如 `get pods`, `get svc`, `get nodes`, `get deploy`）"
+        ],
+        "describe": [
+          "[Describe] details & events",
+          "查看某个资源的详尽状态与底部 Events 事件时间线（Pod 卡在 Pending / CrashLoopBackOff 排障第一神技！）"
+        ],
+        "logs": [
+          "Pod [Logs]",
+          "查看 Pod 标准输出日志（加 `-f` 实时追踪，加 `--previous` 看它**上一次崩溃死掉前**的遗言！）"
+        ],
+        "apply": [
+          "[Apply] declarative YAML",
+          "声明式应用或热更新 YAML 资源清单（配合 `-f xxx.yaml`）"
+        ],
+        "exec": [
+          "[Exec]ute in Pod",
+          "进入运行中的 Pod 容器内部执行命令（如 `kubectl exec -it pod名 -- sh`）"
+        ],
+        "delete": [
+          "[Delete] resources",
+          "删除指定资源或按 `-f xxx.yaml` 卸载整套清单"
+        ],
+        "port-forward": [
+          "[Port]-[Forward]",
+          "把集群内部未暴露外网的 Pod/Service 端口直接通过加密隧道映射回你本机 localhost 调试！"
+        ],
+        "-n": [
+          "[N]amespace",
+          "指定操作的命名空间（不写默认查 `default` 空间，经常找不到自己部署的包就是忘了加 `-n`！）"
+        ],
+        "-A": [
+          "[A]ll-namespaces",
+          "大写 -A（`--all-namespaces` 的极简缩写）：横跨全集群所有命名空间一键总览！"
+        ],
+        "-o": [
+          "[O]utput format",
+          "输出格式：`wide`（额外多看所在节点 IP 等列）、`yaml`（导出完整配置）、`json`"
+        ],
+        "-f": [
+          "[F]ilename / [F]ollow",
+          "在 `apply/delete -f` 中代表 YAML 文件路径；在 `logs -f` 中代表持续追踪日志"
+        ],
+        "-w": [
+          "[W]atch",
+          "不退出，实时监控 Pod 从 ContainerCreating 变成 Running 的每一秒状态跳变"
+        ],
+        "-l": [
+          "[L]abel selector",
+          "按标签键值对精准筛选一组资源（如 `-l app=game-server`）"
+        ]
+      },
+      "examples": [
+        [
+          "kubectl get pods -A -o wide",
+          "全集群上帝视角：查看所有命名空间下 Pod 的状态、内网 IP 以及跑在哪台宿主机节点上"
+        ],
+        [
+          "kubectl describe pod my-pod -n prod",
+          "Pod 启动卡住时，直奔最底部的 Events 列表看是拉不下镜像还是内存不够"
+        ],
+        [
+          "kubectl logs -f my-pod --previous",
+          "容器反复重启（CrashLoopBackOff）时，抓取它上一轮崩溃瞬间的报错堆栈"
+        ]
+      ]
+    },
+    "helm": {
+      "etymology": "[Helm] (ship's steering wheel 船舵)",
+      "zh": "Kubernetes 界的软件包管理器（把几十个零散 YAML 打包成可参数化一键安装回滚的 Chart）",
+      "tags": [
+        "k8s包管理",
+        "安装Chart",
+        "k8s一键部署",
+        "版本回滚"
+      ],
+      "history": "延续云原生『航海宇宙』命名梗：Kubernetes 是掌船的舵手，那握在舵手手里控制方向的**船舵轮盘**英文就叫 **Helm**，而它安装的软件包格式叫 **Chart（航海海图）**！相当于 K8s 世界里的 `apt`。",
+      "flags": {
+        "install": [
+          "[Install] release",
+          "向集群安装一套新的 Chart 应用实例"
+        ],
+        "upgrade": [
+          "[Upgrade] release",
+          "修改配置后平滑热升级（加上 `--install` 即经典的 `upgrade -i`：没装过就新装，装过就升级！）"
+        ],
+        "list": [
+          "[List] releases",
+          "列出已安装的软件实例（记得加 `-A` 看所有命名空间）"
+        ],
+        "rollback": [
+          "[Rollback] revision",
+          "新版本上线翻车？一条命令带版本号秒级回滚到上一版稳定配置！"
+        ],
+        "uninstall": [
+          "[Uninstall] release",
+          "干净卸载整套 Chart 创建的所有 K8s 资源"
+        ],
+        "-f": [
+          "values [F]ile",
+          "传入自定义的 `values.yaml` 配置文件覆盖默认参数"
+        ],
+        "--set": [
+          "[Set] key=value",
+          "在命令行临时覆盖单个配置项（如 `--set replicaCount=3`）"
+        ],
+        "--dry-run": [
+          "[Dry]-[Run] render",
+          "不真正往集群里装，先把渲染生成出来的最终 YAML 打印出来检查对不对"
+        ]
+      },
+      "examples": [
+        [
+          "helm upgrade --install redis ./redis-chart -n cache --create-namespace -f prod-values.yaml",
+          "生产标准姿势：自动创建命名空间并按自定义配置安装或升级服务"
+        ],
+        [
+          "helm list -A",
+          "查看全集群所有通过 Helm 部署的应用版本状态"
+        ]
+      ]
+    },
+    "kind": {
+      "etymology": "[K]ubernetes [IN] [D]ocker",
+      "zh": "用本机 Docker 容器模拟多台服务器节点，几十秒在笔记本上拉起一套完整多节点 K8s 集群",
+      "tags": [
+        "本地k8s集群",
+        "单机练习k8s",
+        "多节点k8s测试"
+      ],
+      "history": "你电脑 `~/.local/bin` 里已经装了它！名字直接就是 **K**ubernetes **IN** **D**ocker 的首字母拼合——以前搭三节点 K8s 要开三台笨重的虚拟机吃掉 12G 内存，kind 直接用三个轻量容器假扮物理节点，开发测试云原生架构快到飞起。",
+      "flags": {
+        "create": [
+          "[Create] cluster",
+          "`kind create cluster --name dev` 几十秒拉起一套新集群并自动配好 kubectl"
+        ],
+        "delete": [
+          "[Delete] cluster",
+          "`kind delete cluster --name dev` 一秒干净销毁实验集群"
+        ],
+        "get": [
+          "[Get] clusters/nodes",
+          "`kind get clusters` 查看本机当前建了哪几个实验集群"
+        ],
+        "load": [
+          "[Load] local image",
+          "`kind load docker-image app:v1` 免推云端仓库，直接把本机刚 build 的镜像塞进集群节点里！"
+        ]
+      },
+      "examples": [
+        [
+          "kind create cluster --name cloud-lab",
+          "在本机用 Docker 容器秒建一套名叫 cloud-lab 的 K8s 实验集群"
+        ],
+        [
+          "kind load docker-image my-server:dev --name cloud-lab",
+          "把本地刚编译好的镜像直接灌进 kind 集群，省去上传镜像仓库等待"
+        ]
+      ]
+    },
+    "kubeadm": {
+      "etymology": "[Kube]rnetes [Adm]inistrator",
+      "zh": "在多台真实云服务器或 KVM 虚拟机上引导初始化生产级 Kubernetes 集群的官方建群工具",
+      "tags": [
+        "搭建k8s集群",
+        "初始化主节点",
+        "节点加入集群"
+      ],
+      "history": "K8s 官方认证考试（CKA）与自建裸金属集群的核心工具：`kubeadm init` 负责在 Master 主节点立起控制面大旗，最后会吐出一条带临时令牌的 `kubeadm join ...` 命令，复制到几十台 Worker 机器上一敲就自动入列归队！",
+      "flags": {
+        "init": [
+          "[Init]ialize control-plane",
+          "在主节点初始化 K8s 控制平面（常配 `--pod-network-cidr` 指定容器网段）"
+        ],
+        "join": [
+          "[Join] worker node",
+          "工作节点凭 token 和证书哈希加入现有集群"
+        ],
+        "token": [
+          "bootstrap [Token]",
+          "`kubeadm token create --print-join-command` 重新生成一条现成可复制的节点入群命令"
+        ],
+        "reset": [
+          "[Reset] node state",
+          "拆毁并清理当前节点上的 K8s 集群残留配置以便重装"
+        ]
+      },
+      "examples": [
+        [
+          "sudo kubeadm token create --print-join-command",
+          "忘了当初建群时的 join 命令？敲这句直接吐出一条新的完整入群指令"
+        ]
+      ]
+    },
+    "etcdctl": {
+      "etymology": "[etc] [d]istributed [C]on[t]ro[l]",
+      "zh": "Kubernetes 集群心脏——高一致分布式键值存储 etcd 的运维与备份恢复工具",
+      "tags": [
+        "etcd备份",
+        "集群状态存储",
+        "分布式键值库"
+      ],
+      "history": "为什么这个核心分布式数据库叫 **etcd**？因为 Linux 单机的所有系统配置文件都放在 `/etc` 目录下，CoreOS 团队想造一个给整个分布式集群存配置的『**分布式 `/etc`（/etc distributed -> etcd）**』！整个 K8s 集群里所有 Pod、密钥、状态全存在它肚子里。",
+      "flags": {
+        "snapshot": [
+          "[Snapshot] save/restore",
+          "`snapshot save backup.db` 备份整个 K8s 集群的灵魂账本（CKA 必考救命操作！）"
+        ],
+        "endpoint": [
+          "[Endpoint] health/status",
+          "`endpoint health` 检查集群各 etcd 节点存活与 Raft Leader 选举状态"
+        ],
+        "get": [
+          "[Get] key",
+          "读取键值（配 `--prefix --keys-only` 可透视 K8s 在底层是怎么存数据的）"
+        ]
+      },
+      "examples": [
+        [
+          "ETCDCTL_API=3 etcdctl endpoint health",
+          "检查 etcd 分布式存储节点健康状态"
+        ]
+      ]
+    },
+    "bridge": {
+      "etymology": "network [Bridge] management (iproute2 suite, replaces brctl)",
+      "zh": "现代 Linux 内核二层虚拟交换机（网桥）、VXLAN 隧道转发表与 VLAN 管理工具",
+      "tags": [
+        "虚拟网桥",
+        "查看网桥端口",
+        "KVM网桥",
+        "Docker网桥",
+        "VLAN"
+      ],
+      "history": "KVM 的 `virbr0`、Docker 的 `docker0`、K8s Flannel/Calico 节点网络，底层全靠把虚拟机的 `vnet` 或容器的 `veth pair`（虚拟网线两端）插在 Linux 内核的虚拟二层交换机（Bridge）上！`bridge` 是 `iproute2` 家族用来接替老旧 `brctl` 的现代标准工具。",
+      "flags": {
+        "link": [
+          "bridge [Link] ports",
+          "列出当前宿主机上哪些虚拟网卡（veth / tap / vnet）插在了哪个网桥上"
+        ],
+        "fdb": [
+          "[F]orwarding [D]ata[b]ase",
+          "查看网桥的 MAC 地址学习转发表及 VXLAN 云叠加网隧道对端 IP"
+        ],
+        "vlan": [
+          "[V]irtual [LAN]",
+          "查看每个网桥接口绑定的 VLAN 标签过滤表"
+        ]
+      },
+      "examples": [
+        [
+          "bridge link",
+          "一眼看清宿主机上各个容器 veth 网卡和 KVM 虚拟机网卡分别插在哪个网桥上"
+        ],
+        [
+          "ip -c link show type bridge",
+          "配合 ip 命令彩色列出本机所有虚拟网桥（如 docker0、virbr0）"
+        ]
+      ]
+    },
+    "ovs-vsctl": {
+      "etymology": "[O]pen [v][S]witch [v][S]witchd [C]on[t]ro[l]",
+      "zh": "云计算 SDN（软件定义网络，如 OpenStack）工业级多层虚拟交换机 Open vSwitch 管理工具",
+      "tags": [
+        "OpenvSwitch",
+        "SDN虚拟交换机",
+        "OpenStack网络",
+        "云网桥"
+      ],
+      "history": "Linux 自带网桥像家用傻瓜交换机，而 **Open vSwitch (OVS)** 是支持 OpenFlow 可编程流表、VXLAN/Geneve 隧道隔离的『企业级云数据中心核心交换机』，公有云 VPC 租户网络隔离大量依赖它。",
+      "flags": {
+        "show": [
+          "[Show] topology",
+          "树状打印当前所有 OVS 虚拟网桥、挂载端口与隧道连接拓扑"
+        ],
+        "add-br": [
+          "[Add] [Br]idge",
+          "创建一个新的 OVS 虚拟交换机网桥"
+        ],
+        "add-port": [
+          "[Add] [Port]",
+          "将物理网卡或虚拟机网卡接入指定 OVS 网桥"
+        ]
+      },
+      "examples": [
+        [
+          "sudo ovs-vsctl show",
+          "总览当前节点 Open vSwitch 的全部虚拟交换机与端口拓扑"
+        ]
+      ]
+    },
+    "iptables": {
+      "etymology": "[IP] packet filter [Tables]",
+      "zh": "Linux 内核 Netfilter 四表五链包过滤、NAT 地址转换与端口映射引擎（Docker/K8s 网络底座）",
+      "tags": [
+        "NAT端口转发",
+        "内核防火墙规则",
+        "流量转发",
+        "Docker端口映射原理"
+      ],
+      "history": "为什么你在 Docker 里写 `-p 8080:80` 外面就能连进来？你敲一句 `sudo iptables -t nat -L -n` 就会恍然大悟——Docker 和 K8s `kube-proxy` 在底下全是在往内核的 `nat` 表里自动写 DNAT / MASQUERADE 转发规则！",
+      "flags": {
+        "-t": [
+          "[T]able",
+          "指定操作的表：默认是 `filter`（放行/拦截），查端口映射与共享上网必加 **`-t nat`**！"
+        ],
+        "-L": [
+          "[L]ist rules",
+          "列出规则清单（强烈建议连写 **`-nvL`**，同时看匹配包计数且不做缓慢的反向 DNS 解析！）"
+        ],
+        "-n": [
+          "[N]umeric",
+          "直接显示数字 IP 与端口，否则每条规则都要去查 DNS 会卡死好几秒"
+        ],
+        "-v": [
+          "[V]erbose",
+          "额外显示每条规则已经命中的流量包数量（pkts）和字节数——排障看规则有没有生效全靠看数字涨没涨！"
+        ],
+        "-A": [
+          "[A]ppend",
+          "把新规则追加到链的**最后面**（注意防火墙从上往下匹配，前面有全拦规则的话放最后会失效，想插最前面用 `-I` Insert！）"
+        ],
+        "-I": [
+          "[I]nsert at top",
+          "把新规则插到链的**第 1 条最优先匹配**"
+        ],
+        "-D": [
+          "[D]elete rule",
+          "删除某条规则（配合 `--line-numbers` 按编号删最省心）"
+        ],
+        "-j": [
+          "[J]ump to target",
+          "匹配后执行的动作：`ACCEPT`（放行）、`DROP`（静默丢弃）、`REJECT`（礼貌驳回）、`MASQUERADE`（动态源地址伪装上网）"
+        ]
+      },
+      "examples": [
+        [
+          "sudo iptables -t nat -nvL --line-numbers",
+          "透视本机 Docker / KVM / K8s 自动生成的所有 NAT 端口转发规则与命中流量计数"
+        ],
+        [
+          "sudo iptables -nvL INPUT --line-numbers",
+          "带编号和命中包数检查本机入站防火墙规则"
+        ]
+      ]
+    },
+    "nft": {
+      "etymology": "[N]et[f]ilter [T]ables (nftables)",
+      "zh": "新一代统一内核包过滤与 NAT 框架（取代传统的 iptables / ip6tables / arptables / ebtables）",
+      "tags": [
+        "新一代防火墙",
+        "nftables",
+        "查看内核规则集"
+      ],
+      "history": "现代 Ubuntu / Debian 底层其实已经把 `iptables` 兼容跑在了 `nftables` 子系统之上；一条 `sudo nft list ruleset` 就能把 IPv4、IPv6、网桥的全部规则整整齐齐像 JSON/C 代码块一样全打出来！",
+      "flags": {
+        "list": [
+          "[List] ruleset/tables",
+          "`nft list ruleset` 一键打印当前内核生效的全部过滤与 NAT 规则树"
+        ]
+      },
+      "examples": [
+        [
+          "sudo nft list ruleset",
+          "以清晰现代代码块结构查看当前内核全部网络过滤与 NAT 规则"
+        ]
+      ]
+    },
+    "tcpdump": {
+      "etymology": "[TCP]/IP packet [Dump]",
+      "zh": "命令行网络抓包分析终极利器（直接监听物理网卡、Docker 网桥或 KVM 虚拟网卡上的每一帧数据包）",
+      "tags": [
+        "抓包",
+        "网络排障",
+        "UDP丢包排查",
+        "分析流量",
+        "保存pcap"
+      ],
+      "history": "1988 年劳伦斯伯克利国家实验室写出，至今仍是云网络与联机游戏开发排查『包到底发出去了没有、卡在宿主机网桥还是对端没回』的最高裁判（抓下来的 `.pcap` 文件还可以拖进图形界面 Wireshark 慢慢看）！",
+      "flags": {
+        "-i": [
+          "[I]nterface",
+          "指定监听哪张网卡（如 `-i eth0`、`-i docker0`、`-i virbr0`，不知道走哪张网卡就写 **`-i any`** 全抓！）"
+        ],
+        "-nn": [
+          "[N]o host & port [N]ames",
+          "两个 n 连写：既不反查域名，也不把 80/443 转成字母，抓包零卡顿且一眼看清真实数字 IP:端口！"
+        ],
+        "-v": [
+          "[V]erbose",
+          "显示 TTL、IP 包总长度、校验和等更详细的协议头（还支持 `-vv`、`-vvv`）"
+        ],
+        "-X": [
+          "he[X] and ASCII payload",
+          "同时以十六进制和 ASCII 字符把数据包肚子里的明文/协议负载打印出来"
+        ],
+        "-c": [
+          "[C]ount",
+          "抓满 N 个包就自动停下（防线上大流量瞬间刷爆屏幕，如 `-c 20`）"
+        ],
+        "-w": [
+          "[W]rite pcap file",
+          "不打印屏幕，直接把原始二进制包高速存盘（如 `-w debug.pcap`，随后拖进 Wireshark 分析）"
+        ],
+        "-r": [
+          "[R]ead pcap file",
+          "在终端读取回放之前 `-w` 存下来的 `.pcap` 抓包文件"
+        ]
+      },
+      "examples": [
+        [
+          "sudo tcpdump -i any -nn udp port 7777 -c 20",
+          "在全网卡抓取 20 个 7777 端口的 UDP 联机数据包，立刻确认收发延迟与方向"
+        ],
+        [
+          "sudo tcpdump -i docker0 -nn -w container_net.pcap",
+          "把经过 docker0 虚拟网桥的容器通信包完整录制成 pcap 文件"
+        ]
+      ]
+    },
+    "nc": {
+      "etymology": "[N]et[c]at (network 'cat')",
+      "zh": "网络界的瑞士军刀（测试 TCP/UDP 端口通不通、临时起监听服务端、跨机裸传文件流）",
+      "tags": [
+        "测端口通不通",
+        "测试UDP端口",
+        "临时监听端口",
+        "netcat"
+      ],
+      "history": "名字设计极其精妙：既然单机上读写文件流叫 `cat`，那跨越 TCP/UDP 网络套接字读写字节流自然就叫 **Netcat (`nc`)**！`ping` 只能测 ICMP 层通不通，测云服务器某个具体 TCP/UDP 端口防没防火墙拦住，全靠 `nc -zv`！",
+      "flags": {
+        "-z": [
+          "[Z]ero-I/O mode",
+          "零数据扫描模式：只做三次握手测端口开没开，连上立刻礼貌断开不发垃圾数据"
+        ],
+        "-v": [
+          "[V]erbose",
+          "把连接成功（succeeded）还是拒绝超时（refused/timed out）清清楚楚打出来"
+        ],
+        "-u": [
+          "[U]DP mode",
+          "切换为 UDP 协议测试或监听（默认是 TCP）"
+        ],
+        "-l": [
+          "[L]isten mode",
+          "在本地开启监听，一秒假扮一个服务端验证防火墙放行没有（如 `nc -lvp 9000`）"
+        ],
+        "-w": [
+          "[W]ait timeout",
+          "连接超时秒数（如 `-w 3` 三秒连不上就果断报错返回，不傻等）"
+        ]
+      },
+      "examples": [
+        [
+          "nc -zv -w 3 192.168.1.50 22 80 443",
+          "3 秒内批量探测目标云主机的 22、80、443 端口是否已放行可连"
+        ],
+        [
+          "nc -ulvp 7777",
+          "在云服务器上临时监听 UDP 7777 端口，测试客户端发来的 UDP 包能不能穿透安全组"
+        ]
+      ]
+    },
+    "dig": {
+      "etymology": "[D]omain [I]nformation [G]roper",
+      "zh": "最专业的 DNS 域名解析诊断工具（查 A 记录、CNAME、CoreDNS 服务发现与解析耗时）",
+      "tags": [
+        "DNS解析查询",
+        "查域名IP",
+        "排查DNS污染",
+        "CoreDNS排障"
+      ],
+      "history": "取代老旧繁琐的 `nslookup`，名字直译『域名信息摸索探测器（Groper）』，连图标双关都是『拿铲子深挖（Dig）DNS 根源』！在 K8s 里排查微服务域名解析慢，指定 `@CoreDNS地址` 一挖一个准。",
+      "flags": {
+        "+short": [
+          "[Short] answer only",
+          "去掉几十行协议头废话，只干净利落吐出解析出来的最终 IP 地址！"
+        ],
+        "+trace": [
+          "[Trace] from root .",
+          "从全球 13 组根域名服务器（`.`）开始一层层往下追踪权威解析全链路"
+        ],
+        "-x": [
+          "reverse lookup (-x)",
+          "反向解析：输入一个 IP 地址，反查它绑定的 PTR 域名"
+        ]
+      },
+      "examples": [
+        [
+          "dig @8.8.8.8 example.org +short",
+          "指定向 8.8.8.8 查询域名并只输出干净的 IP 结果"
+        ]
+      ]
+    },
+    "nginx": {
+      "etymology": "[Engin]e [X] (pronounced 'engine-x')",
+      "zh": "高性能云网关、反向代理、HTTPS 卸载与静态资源负载均衡服务器（K8s Ingress 主力内核）",
+      "tags": [
+        "反向代理",
+        "负载均衡",
+        "Web服务器",
+        "重载配置",
+        "网关"
+      ],
+      "history": "俄罗斯天才架构师 Igor Sysoev 为解决单机一万并发连接（著名的 C10K 问题）基于事件驱动异步架构写成，读音就是 **Engine-X**！线上改完 Nginx 配置千万别直接 restart，先 **`nginx -t`** 验语法，再 **`nginx -s reload`** 零掉线平滑热重载！",
+      "flags": {
+        "-t": [
+          "[T]est configuration",
+          "只校验所有 nginx.conf 配置文件语法对不对，绝不碰线上正在跑的服务（改配置后必先敲！）"
+        ],
+        "-T": [
+          "[T]est and dump all",
+          "大写 -T：校验语法的同时把所有 include 进来的子配置拼成完整全文打印出来排障"
+        ],
+        "-s": [
+          "[S]ignal master",
+          "向主进程发控制信号：`nginx -s reload`（零断连平滑热加载新配置）、`stop`、`quit`"
+        ]
+      },
+      "examples": [
+        [
+          "sudo nginx -t && sudo nginx -s reload",
+          "运维铁律二连：只有配置文件语法 100% 校验通过，才自动触发零断连平滑重载"
+        ]
+      ]
+    },
+    "ipvsadm": {
+      "etymology": "[IP] [V]irtual [S]erver [Adm]inistration",
+      "zh": "Linux 内核级四层高性能负载均衡器 LVS 管理工具（大型 K8s 集群 kube-proxy IPVS 模式底座）",
+      "tags": [
+        "LVS负载均衡",
+        "K8s服务转发",
+        "四层负载均衡"
+      ],
+      "history": "由中国开源先驱章文嵩博士在 1998 年创立并合入 Linux 官方主线内核的骄傲之作（LVS = Linux Virtual Server）！当 K8s 集群 Service 超过几千个时，`iptables` 顺序链条会变慢，而基于内核哈希表的 `IPVS` 依然是 O(1) 极速转发。",
+      "flags": {
+        "-L": [
+          "[L]ist virtual table",
+          "列出当前内核里所有的虚拟服务 VIP 与后端真实节点（RealServer）分发关系"
+        ],
+        "-n": [
+          "[N]umeric",
+          "以数字显示 IP 与端口（常连写作 **`ipvsadm -Ln`**）"
+        ],
+        "--stats": [
+          "[Stats] traffic",
+          "查看每个后端节点累计分担了多少连接与流量字节"
+        ]
+      },
+      "examples": [
+        [
+          "sudo ipvsadm -Ln",
+          "在开启 IPVS 模式的 K8s 节点或 LVS 网关上查看所有虚拟 IP 与后端容器负载均衡表"
+        ]
+      ]
+    },
+    "lvm": {
+      "etymology": "[L]ogical [V]olume [M]anager (pvs / vgs / lvs / lvextend)",
+      "zh": "Linux 逻辑卷管理体系（把多块物理硬盘汇成存储池，支持在线不停机动态扩容分区）",
+      "tags": [
+        "逻辑卷",
+        "在线扩容磁盘",
+        "PV",
+        "VG",
+        "LV",
+        "存储池"
+      ],
+      "history": "传统死板分区一旦划死就很难跨盘扩容；LVM 把存储抽象成超好记的三层积木：**① PV (`[P]hysical [V]olume` 物理硬盘砖块) ➜ ② VG (`[V]olume [G]roup` 拼成大蓄水池) ➜ ③ LV (`[L]ogical [V]olume` 从池子里按需接水龙头分给目录)**！每层命令前缀就是 `pv*`、`vg*`、`lv*`！",
+      "flags": {
+        "pvs": [
+          "[P]hysical [V]olumes [S]ummary",
+          "一行一个查看所有纳入管理的物理硬盘块"
+        ],
+        "vgs": [
+          "[V]olume [G]roups [S]ummary",
+          "查看卷组大蓄水池总共多大、还剩多少空闲容量（VFree）可分"
+        ],
+        "lvs": [
+          "[L]ogical [V]olumes [S]ummary",
+          "查看当前划出了哪些逻辑卷分区及其大小"
+        ]
+      },
+      "examples": [
+        [
+          "sudo vgs && sudo lvs",
+          "查看云服务器卷组池还剩多少空闲空间以及当前各逻辑卷大小"
+        ],
+        [
+          "sudo lvextend -r -L +20G /dev/ubuntu-vg/ubuntu-lv",
+          "神级参数 `-r`（resizefs）：给逻辑卷在线增加 20GB 并同步自动撑大 ext4/xfs 文件系统，全程零停机！"
+        ]
+      ]
+    },
+    "lvextend": {
+      "etymology": "[L]ogical [V]olume [Extend]",
+      "zh": "在线无损扩大 LVM 逻辑卷容量（配合 -r 可一条命令连文件系统一起撑大）",
+      "tags": [
+        "扩容分区",
+        "逻辑卷扩容",
+        "磁盘不够用扩容"
+      ],
+      "history": "以前很多人 `lvextend` 扩完逻辑卷发现 `df -h` 容量没变，因为忘了还要再跑 `resize2fs` 或 `xfs_growfs` 扩文件系统；现在只要加上 **`-r`（`--resizefs`）**，一条命令两步全包！",
+      "flags": {
+        "-r": [
+          "[R]esize filesystem",
+          "扩完底层逻辑卷后，自动识别 ext4/xfs 并把上层文件系统同步扩满（必加防忘神器！）"
+        ],
+        "-L": [
+          "size ([L]ength)",
+          "按具体 GB/MB 指定大小：写 **`+20G`** 是增加 20G，不写加号写 `20G` 是设成总大小 20G（千万看清加号！）"
+        ],
+        "-l": [
+          "extents ([l]ogical)",
+          "按百分比扩，最经典写法：`-l +100%FREE`（把池子里剩下的空闲空间一滴不剩全分给它！）"
+        ]
+      },
+      "examples": [
+        [
+          "sudo lvextend -r -l +100%FREE /dev/mapper/ubuntu--vg-ubuntu--lv",
+          "把卷组里所有剩余空闲硬盘空间一键在线扩进根分区并立即生效"
+        ]
+      ]
+    },
+    "blkid": {
+      "etymology": "[Bl]oc[k] device [ID]entifier",
+      "zh": "查询所有磁盘分区的唯一身份证号（UUID）与文件系统类型（编写 /etc/fstab 自动挂载必查）",
+      "tags": [
+        "查磁盘UUID",
+        "fstab开机挂载",
+        "分区文件系统类型"
+      ],
+      "history": "在云服务器上挂多块云盘时，重启后 `/dev/sdb` 和 `/dev/sdc` 的字母顺序可能会随机漂移！所以在 `/etc/fstab` 里永远要用 `blkid` 查出来的铁打不变的 **UUID** 来挂载数据盘。",
+      "flags": {},
+      "examples": [
+        [
+          "sudo blkid",
+          "列出所有分区的 UUID 与 TYPE（ext4/xfs/swap），复制进 /etc/fstab 稳如泰山"
+        ]
+      ]
+    },
+    "ceph": {
+      "etymology": "[Ceph]alopod (头足纲动物：章鱼，多触手高并发分布式存储)",
+      "zh": "开源云计算统一分布式存储霸主（同时提供块存储 RBD 给 KVM/K8s、对象存储与文件系统）",
+      "tags": [
+        "分布式存储",
+        "Ceph集群",
+        "云块存储",
+        "存储健康状态"
+      ],
+      "history": "Sage Weil 读博时发明 CRUSH 无中心寻址算法创立了 Ceph——名字取自 **Cephalopod（头足类章鱼）**，吉祥物就是一只多只触手同时高速读写、砍掉一条触手也绝不宕机的章鱼（连版本名都叫 Octopus 章鱼、Squid 乌贼、Nautilus 鹦鹉螺）！OpenStack 与私有云 K8s 持久化存储的绝对主力。",
+      "flags": {
+        "-s": [
+          "[S]tatus",
+          "`ceph -s` 一眼看清整个分布式存储集群是 HEALTH_OK、多少个 OSD 硬盘在线、剩余多少 TB 容量"
+        ],
+        "osd": [
+          "[O]bject [S]torage [D]aemon",
+          "`ceph osd tree` 按机架->主机->物理硬盘树状展示每块存储盘的存活与权重"
+        ],
+        "-w": [
+          "[W]atch",
+          "实时滚动监控集群数据自愈重平衡（Rebalance）进度"
+        ]
+      },
+      "examples": [
+        [
+          "ceph -s",
+          "查看 Ceph 分布式存储集群整体健康状态（HEALTH_OK / HEALTH_WARN）与容量"
+        ],
+        [
+          "ceph osd tree",
+          "树状检查每台存储服务器上的物理硬盘（OSD）是否全部 up & in"
+        ]
+      ]
+    },
+    "rclone": {
+      "etymology": "[R]emote [Clone] ('rsync for cloud storage')",
+      "zh": "云对象存储界的 rsync（支持 AWS S3、阿里云 OSS、腾讯云 COS、Google Drive 等 70+ 云盘挂载与增量同步）",
+      "tags": [
+        "对象存储同步",
+        "S3上传下载",
+        "OSS备份",
+        "挂载云盘"
+      ],
+      "history": "口号直截了当：**『Rsync for cloud storage』**——不管哪家公有云的 S3/OSS 对象存储，配好一次 `rclone config` 后，同步、加密备份甚至直接把云存储 `rclone mount` 挂载成本地文件夹全是一套统一命令！",
+      "flags": {
+        "config": [
+          "[Config]ure remotes",
+          "交互式向导添加 S3 / OSS / SFTP 等远端云存储密钥配置"
+        ],
+        "copy": [
+          "[Copy] incrementally",
+          "安全增量上传/下载（只传新增或变动文件，**绝不删除**目标端多余文件，日常备份首选！）"
+        ],
+        "sync": [
+          "[Sync] mirror",
+          "镜像级同步（⚠️ 会删掉目标云桶里源端没有的文件，动手前务必先加 `--dry-run` 预览！）"
+        ],
+        "mount": [
+          "[Mount] as local dir",
+          "通过 FUSE 把远端对象存储桶直接挂载成本地 Linux 文件夹读写"
+        ],
+        "-P": [
+          "[P]rogress",
+          "实时显示上传下载网速、百分比与剩余时间（大写 -P，与 rsync 一致！）"
+        ],
+        "--dry-run": [
+          "[Dry]-[Run]",
+          "空跑演练模式：只打印将要上传或删除哪些对象，不真发写请求"
+        ]
+      },
+      "examples": [
+        [
+          "rclone copy -P ./backups s3-prod:my-bucket/backups/",
+          "带实时网速进度条将本地备份目录增量同步上云对象存储桶"
+        ]
+      ]
+    },
+    "terraform": {
+      "etymology": "[Terra] (Earth 地球) + [Form] (塑形) = 行星地球化改造",
+      "zh": "跨公有云基础设施即代码（IaC）编排标准工具（用声明式代码一键买齐并组好云主机、VPC、K8s）",
+      "tags": [
+        "基础设施即代码",
+        "IaC",
+        "自动创建云资源",
+        "云编排"
+      ],
+      "history": "来自科幻术语 **Terraforming（把荒芜外星球改造成宜居地球）**——面对一片空白的阿里云/AWS/GCP 账号，写几份 `.tf` 代码敲下 `apply`，几分钟内整套虚拟私有云网段、安全组、服务器集群就平地拔起！",
+      "flags": {
+        "init": [
+          "[Init]ialize providers",
+          "初始化当前工程并自动下载对应云厂商插件（Provider）"
+        ],
+        "plan": [
+          "execution [Plan]",
+          "安全沙盘推演：对比线上真实状态，列出接下来将**新增(+)**、**修改(~)**、**销毁(-)**哪些云资源（绝不真扣费动手！）"
+        ],
+        "apply": [
+          "[Apply] changes",
+          "确认 plan 无误后，真正调用云厂商 API 创建或变更线上基础设施"
+        ],
+        "destroy": [
+          "[Destroy] all managed",
+          "⚠️ 一键销毁退订当前工程创建的全部云资源（实验做完省钱利器，生产环境严防误触！）"
+        ]
+      },
+      "examples": [
+        [
+          "terraform init && terraform plan",
+          "下载云插件并先做零风险变更预演，核对将创建或修改哪些云资源"
+        ]
+      ]
+    },
+    "ansible": {
+      "etymology": "[Ansible] (sci-fi faster-than-light communicator 超光速同步通信器)",
+      "zh": "免安装客户端（Agentless，仅靠 SSH）批量向几十上百台云服务器下发配置与自动化部署的运维神器",
+      "tags": [
+        "批量运维",
+        "自动化部署",
+        "多服务器同步执行",
+        "playbook"
+      ],
+      "history": "词源超浪漫：出自厄休拉·勒古恩与《安德的游戏》科幻小说里的**超光速即时通信装置 Ansible**——舰队指挥官对着 Ansible 发一道指令，远在几百光年外的上千艘战舰在同一瞬间同步执行！而且被管的目标云服务器不需要装任何后台 Agent，只要通 SSH + Python 就能管。",
+      "flags": {
+        "-i": [
+          "[I]nventory file",
+          "指定服务器资产清单文件（里面分组列着各台云主机的 IP）"
+        ],
+        "-m": [
+          "[M]odule name",
+          "指定调用的功能模块（如 `-m ping` 测免密连通，`-m shell` 批量跑命令，`-m copy` 批量发文件）"
+        ],
+        "-a": [
+          "[A]rguments",
+          "传给模块的具体参数或命令字符串"
+        ],
+        "-b": [
+          "[B]ecome (sudo)",
+          "在远端服务器上自动通过 sudo 提权为 root 执行"
+        ],
+        "--check": [
+          "[Check] dry-run",
+          "预测演练模式：不真改远端服务器配置，只预测哪些机器会发生状态变更"
+        ]
+      },
+      "examples": [
+        [
+          "ansible all -i hosts.ini -m ping",
+          "一秒并发测试清单里所有云主机的 SSH 免密登录与 Python 环境是否全通"
+        ],
+        [
+          "ansible webservers -i hosts.ini -b -m shell -a 'uptime && df -h /'",
+          "并发收集所有 Web 云服务器的运行时长与根分区剩余容量"
+        ]
+      ]
+    },
+    "nsenter": {
+      "etymology": "[N]ame[s]pace [Enter]",
+      "zh": "直接从宿主机切入任意容器/进程的 Linux 内核命名空间（解决精简容器内没装 bash/ip/tcpdump 的排障绝技！）",
+      "tags": [
+        "进入容器网络抓包",
+        "容器内没命令怎么排障",
+        "内核Namespace",
+        "云原生高阶排障"
+      ],
+      "history": "云原生最帅救火神技！生产容器为了极致轻量安全（如 Distroless / Scratch 镜像），容器里面连 `sh`、`ip`、`ss`、`tcpdump` 都没有，怎么查它的网络？在宿主机找到容器的 PID，用 **`nsenter -t PID -n`**——**借用宿主机的全套豪华工具箱，直接站在容器的网络命名空间视野里抓包查路由**！",
+      "flags": {
+        "-t": [
+          "[T]arget PID",
+          "指定要钻进哪个目标进程 PID 的命名空间"
+        ],
+        "-n": [
+          "[N]etwork namespace",
+          "只切入该容器的**网络空间**（此时敲宿主机的 `tcpdump` / `ss -tulpn` 看到的就是容器肚子里的网卡和端口！）"
+        ],
+        "-m": [
+          "[M]ount namespace",
+          "切入文件系统挂载命名空间"
+        ],
+        "-p": [
+          "[P]ID namespace",
+          "切入进程号命名空间"
+        ],
+        "-a": [
+          "[A]ll namespaces",
+          "一口气进入目标进程的全部内核隔离命名空间"
+        ]
+      },
+      "examples": [
+        [
+          "sudo nsenter -t $(docker inspect -f '{{.State.Pid}}' my_app) -n ss -tulpn",
+          "容器里啥工具都没装？直接从宿主机钻进该容器的网络空间查它监听了哪些端口！"
+        ],
+        [
+          "sudo nsenter -t 18420 -n tcpdump -i eth0 -nn",
+          "直接用宿主机的 tcpdump 抓目标容器内部 eth0 虚拟网卡的包"
+        ]
+      ]
+    },
+    "unshare": {
+      "etymology": "[Unshare] kernel namespaces",
+      "zh": "在新建的隔离内核命名空间（网络/进程/挂载/用户）中启动程序——亲手体验 Docker 容器底层原理",
+      "tags": [
+        "手搓容器原理",
+        "隔离进程空间",
+        "独立网络命名空间"
+      ],
+      "history": "想真正搞懂『容器到底是什么』？其实容器根本不是虚拟机，就是 Linux 内核的 `unshare` / `clone` 系统调用！你敲一条 `unshare --pid --fork --mount-proc bash`，进去敲 `ps aux` 就会惊奇地发现整个世界里只剩你自己 PID=1，一秒手搓出一个最原始的容器！",
+      "flags": {
+        "-p": [
+          "[P]ID namespace",
+          "隔离进程号空间（子进程在里面自己当 1 号 init 进程，看不见宿主机其他进程）"
+        ],
+        "-n": [
+          "[N]etwork namespace",
+          "隔离出全新的空白网络协议栈（里面只有一张未启动的 lo 回环网卡）"
+        ],
+        "-f": [
+          "[F]ork",
+          "隔离 PID 空间时必配：派生子进程作为新空间里的 PID 1"
+        ],
+        "--mount-proc": [
+          "[Mount] fresh /proc",
+          "在隔离空间内重新挂载专属 `/proc`，让 `ps` 只显示新空间内的进程"
+        ],
+        "-r": [
+          "map-[R]oot-user",
+          "Rootless 容器原理：无需 sudo，把当前普通用户在隔离空间里映射成虚拟 root！"
+        ]
+      },
+      "examples": [
+        [
+          "unshare -r -p -f --mount-proc bash",
+          "免 sudo 一秒手搓出一个极简隔离容器（进去敲 whoami 是 root，敲 ps 只看得到自己！）"
+        ]
+      ]
+    },
+    "sysctl": {
+      "etymology": "[Sys]tem kernel parameter [C]on[t]ro[l]",
+      "zh": "在运行时动态读取与调优 Linux 内核参数（如开启 IPv4 路由转发、高并发 TCP 连接队列、BBR 拥塞控制）",
+      "tags": [
+        "内核调优",
+        "开启IP转发",
+        "BBR加速",
+        "K8s内核参数"
+      ],
+      "history": "不管是做 KVM 宿主机软路由、跑 Docker，还是搭 K8s 节点，第一关永远是用 `sysctl` 把内核的 **`net.ipv4.ip_forward = 1`** 打开（默认 Linux 为了安全禁止网卡之间转发别人的包，不开转发容器和虚拟机就上不了外网）！",
+      "flags": {
+        "-a": [
+          "[A]ll parameters",
+          "列出当前内核全部几千项可调参数与当前值（常配合 `| grep` 过滤）"
+        ],
+        "-w": [
+          "[W]rite temporary",
+          "立即动态修改某项内核参数（重启后失效，持久化请写进 `/etc/sysctl.d/*.conf`）"
+        ],
+        "-p": [
+          "load from file ([P]arse)",
+          "加载并立即应用配置文件（或 `--system` 加载 `/etc/sysctl.d/` 下所有配置）"
+        ]
+      },
+      "examples": [
+        [
+          "sysctl net.ipv4.ip_forward",
+          "检查宿主机内核是否已开启 IPv4 跨网卡数据包转发（1 为已开启）"
+        ],
+        [
+          "sudo sysctl --system",
+          "修改 `/etc/sysctl.d/k8s.conf` 后无需重启服务器，一键使内核参数生效"
+        ]
+      ]
+    },
+    "tmux": {
+      "etymology": "[T]erminal [Mu]ltiple[x]er",
+      "zh": "云服务器终端多窗口分屏与后台持久化会话神器（SSH 断网掉线后重连回去，编译/部署界面原封不动接着跑！）",
+      "tags": [
+        "终端分屏",
+        "SSH防断连",
+        "后台会话恢复",
+        "云服务器必备"
+      ],
+      "history": "管理远程云主机最怕跑着半小时的集群升级或编译时 Wi-Fi 抖一下 SSH 断了！`nohup` 只能跑非交互后台任务，而 **Terminal Multiplexer (`tmux`)** 直接在服务器上托管了一整个虚拟桌面级终端——断网重连上去敲一句 **`tmux a`（Attach）**，刚才敲到一半的光标和分屏日志一模一样立在眼前！",
+      "flags": {
+        "new": [
+          "[New] session",
+          "`tmux new -s work` 创建一个名叫 work 的受保护持久会话（后面 `-s` = `[S]ession name`）"
+        ],
+        "ls": [
+          "[L]i[s]t sessions",
+          "查看当前服务器后台正挂着哪几个 tmux 会话"
+        ],
+        "a": [
+          "[A]ttach session",
+          "`tmux a -t work` 重新接管回到名叫 work 的后台会话（`-t` = `[T]arget`；在里面按 `Ctrl+B` 松开再按 `D` = `[D]etach` 优雅退回后台）"
+        ],
+        "kill-session": [
+          "[Kill]-[Session]",
+          "`tmux kill-session -t work` 彻底关闭指定后台会话"
+        ]
+      },
+      "examples": [
+        [
+          "tmux new -s cloud-deploy",
+          "在云服务器上开启名叫 cloud-deploy 的防掉线会话（按 Ctrl+B 松开再按 D 可随时挂到后台）"
+        ],
+        [
+          "tmux a -t cloud-deploy",
+          "SSH 断线重连后，一键无缝回到刚才的部署现场"
+        ]
+      ]
+    }
+  },
+  "aliases": {
+    "qemu-system-x86_64": [
+      "qemu",
+      "[Q]uick [Emu]lator for x86_64（64位 x86 架构系统全虚拟化主程序，常配合 -enable-kvm）"
+    ],
+    "qemu-system-aarch64": [
+      "qemu",
+      "[Q]uick [Emu]lator for ARM64（64位 ARM 架构系统虚拟化/跨架构模拟器）"
+    ],
+    "qemu-kvm": [
+      "kvm",
+      "RHEL/CentOS 系发行版中的 QEMU+KVM 硬件加速虚拟化入口程序"
+    ],
+    "docker-compose": [
+      "docker",
+      "独立版 Docker Compose 多容器编排工具（现代新版已直接内置为 `docker compose` 子命令）"
+    ],
+    "brctl": [
+      "bridge",
+      "[Br]idge [C]on[t]ro[l]（传统网桥管理工具，现代系统推荐用 iproute2 的 `bridge` 与 `ip link` 替代）"
+    ],
+    "nslookup": [
+      "dig",
+      "[N]ame [S]erver [Lookup]（传统交互式 DNS 查询工具，排障更推荐输出清晰的 `dig`）"
+    ],
+    "ncat": [
+      "nc",
+      "Nmap 项目维护的增强版 [N]et[c]at 网络调试工具"
+    ],
+    "pvs": [
+      "lvm",
+      "[P]hysical [V]olumes [S]ummary（查看 LVM 物理卷列表）"
+    ],
+    "vgs": [
+      "lvm",
+      "[V]olume [G]roups [S]ummary（查看 LVM 卷组存储池容量与剩余空间）"
+    ],
+    "lvs": [
+      "lvm",
+      "[L]ogical [V]olumes [S]ummary（查看 LVM 逻辑卷列表）"
+    ],
+    "pvcreate": [
+      "lvm",
+      "[P]hysical [V]olume [Create]（将物理硬盘或分区初始化为 LVM 物理卷）"
+    ],
+    "vgcreate": [
+      "lvm",
+      "[V]olume [G]roup [Create]（将一个或多个 PV 物理卷合并创建为卷组存储池）"
+    ],
+    "lvcreate": [
+      "lvm",
+      "[L]ogical [V]olume [Create]（从 VG 卷组池中划分创建新的逻辑卷，如 `lvcreate -L 20G -n data_lv vg0`）"
+    ],
+    "ansible-playbook": [
+      "ansible",
+      "运行 YAML 剧本（Playbook）批量自动化编排云主机配置的核心入口"
+    ],
+    "ctr": [
+      "nerdctl",
+      "[c]on[t]aine[r]d 自带底层调试 CLI（日常运维更推荐用语法兼容 Docker 的 `nerdctl` 或 K8s 的 `crictl`）"
+    ]
+  },
+  "zh_synonyms": {
+    "云计算": [
+      "虚拟机",
+      "容器",
+      "集群",
+      "编排",
+      "基础设施",
+      "kvm",
+      "virsh",
+      "docker",
+      "kubectl",
+      "terraform"
+    ],
+    "虚拟化": [
+      "虚拟机",
+      "KVM",
+      "虚拟化",
+      "kvm",
+      "qemu",
+      "virsh",
+      "virt-install",
+      "lsmod"
+    ],
+    "虚拟机": [
+      "虚拟机",
+      "KVM",
+      "镜像格式",
+      "virsh",
+      "virt-install",
+      "qemu",
+      "qemu-img",
+      "cloud-init"
+    ],
+    "kvm": [
+      "KVM",
+      "虚拟机",
+      "kvm",
+      "virsh",
+      "qemu",
+      "qemu-img",
+      "virt-install",
+      "lsmod"
+    ],
+    "容器": [
+      "容器",
+      "镜像",
+      "运行时",
+      "docker",
+      "podman",
+      "nerdctl",
+      "crictl",
+      "nsenter"
+    ],
+    "镜像": [
+      "容器镜像",
+      "虚拟机镜像",
+      "qcow2",
+      "docker",
+      "podman",
+      "skopeo",
+      "qemu-img"
+    ],
+    "k8s": [
+      "k8s",
+      "集群",
+      "Pod",
+      "编排",
+      "kubectl",
+      "helm",
+      "kind",
+      "kubeadm",
+      "crictl",
+      "etcdctl"
+    ],
+    "集群": [
+      "集群",
+      "节点",
+      "Pod",
+      "kubectl",
+      "kubeadm",
+      "kind",
+      "helm",
+      "etcdctl",
+      "ceph"
+    ],
+    "编排": [
+      "容器编排",
+      "多容器",
+      "基础设施",
+      "kubectl",
+      "helm",
+      "docker",
+      "terraform",
+      "ansible"
+    ],
+    "网桥": [
+      "网桥",
+      "虚拟网卡",
+      "交换机",
+      "bridge",
+      "brctl",
+      "ovs-vsctl",
+      "ip"
+    ],
+    "抓包": [
+      "网络抓包",
+      "数据包",
+      "协议分析",
+      "tcpdump",
+      "nc"
+    ],
+    "负载均衡": [
+      "负载均衡",
+      "反向代理",
+      "高可用",
+      "虚拟IP",
+      "nginx",
+      "haproxy",
+      "ipvsadm",
+      "keepalived"
+    ],
+    "逻辑卷": [
+      "逻辑卷",
+      "动态扩容",
+      "卷组",
+      "lvm",
+      "lvextend",
+      "lvcreate",
+      "vgcreate",
+      "pvcreate"
+    ],
+    "扩容": [
+      "磁盘扩容",
+      "逻辑卷扩容",
+      "镜像扩容",
+      "lvextend",
+      "qemu-img"
+    ],
+    "存储": [
+      "分布式存储",
+      "对象存储",
+      "逻辑卷",
+      "块设备",
+      "ceph",
+      "rclone",
+      "lvm",
+      "blkid",
+      "losetup"
+    ],
+    "自动化": [
+      "自动化运维",
+      "基础设施即代码",
+      "批量执行",
+      "ansible",
+      "terraform",
+      "cloud-init"
+    ],
+    "命名空间": [
+      "内核命名空间",
+      "容器隔离",
+      "进入容器网络",
+      "nsenter",
+      "unshare",
+      "kubectl"
+    ],
+    "分屏": [
+      "终端复用",
+      "防断连",
+      "远程会话",
+      "tmux"
+    ],
+    "内核参数": [
+      "内核参数",
+      "开启转发",
+      "内核模块",
+      "sysctl",
+      "lsmod",
+      "modprobe"
+    ]
+  }
+}
