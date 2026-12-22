@@ -4,12 +4,14 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DIST_BIN="$ROOT/dist/lx"
 INSTALL_BIN="$HOME/.local/bin/lx"
+DATA_DIR="$HOME/.local/share/lx"
+WELCOME_MARKER="$DATA_DIR/.welcome_shown"
 
 if [ ! -f "$DIST_BIN" ] || [ "${1:-}" = "--build" ]; then
   python3 "$ROOT/scripts/build_zipapp.py"
 fi
 
-mkdir -p "$HOME/.local/bin" "$HOME/.local/share/lx"
+mkdir -p "$HOME/.local/bin" "$DATA_DIR"
 cp "$DIST_BIN" "$INSTALL_BIN"
 chmod +x "$INSTALL_BIN"
 
@@ -26,7 +28,6 @@ rc = pathlib.Path(sys.argv[1])
 sh = sys.argv[2]
 text = rc.read_text(encoding="utf-8")
 
-# Remove old block (either legacy or previous easy-terminal block)
 pattern = re.compile(
     r"\n?# >>> (?:lx|easy-terminal)[^\n]*>>>\n.*?# <<< (?:lx|easy-terminal)[^\n]*<<<\n?",
     re.S,
@@ -44,6 +45,14 @@ PY
 
 update_rc "$HOME/.zshrc" "zsh"
 update_rc "$HOME/.bashrc" "bash"
+
+# 仅首次安装时弹出一次角色 Logo 欢迎界面，后续更新/重装不再弹出
+if [ ! -f "$WELCOME_MARKER" ]; then
+  if [ -f "$ROOT/scripts/render_intro.py" ]; then
+    python3 "$ROOT/scripts/render_intro.py" || true
+  fi
+  date -u +"%Y-%m-%dT%H:%M:%SZ" > "$WELCOME_MARKER"
+fi
 
 echo "✔ 已安装 简单终端 (easy-terminal / lx) 到 $INSTALL_BIN"
 echo "  请新开终端或执行: source ~/.zshrc  （Bash 用户执行 source ~/.bashrc）"
