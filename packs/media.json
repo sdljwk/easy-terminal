@@ -1,0 +1,740 @@
+{
+  "name": "media",
+  "description": "音视频、图片、压缩归档、API 压测与本地 AI/GPU 工具包：ffmpeg / magick / 7z / zstd / yt-dlp / k6 / nvidia-smi / ollama",
+  "version": "1.0.0",
+  "danger_patterns": [],
+  "aliases": {
+    "7za": "7z"
+  },
+  "zh_synonyms": {
+    "视频剪辑": [
+      "ffmpeg",
+      "ffprobe",
+      "yt-dlp"
+    ],
+    "视频信息": [
+      "ffprobe"
+    ],
+    "图片转换": [
+      "magick",
+      "convert",
+      "identify"
+    ],
+    "压缩": [
+      "7z",
+      "zstd",
+      "xz",
+      "bzip2",
+      "pigz",
+      "tar",
+      "gzip",
+      "zip"
+    ],
+    "解压": [
+      "7z",
+      "zstd",
+      "unrar",
+      "tar",
+      "unzip",
+      "gzip"
+    ],
+    "PDF": [
+      "pdftotext",
+      "pdfinfo",
+      "qpdf"
+    ],
+    "显卡": [
+      "nvidia-smi",
+      "nvcc"
+    ],
+    "大模型": [
+      "ollama",
+      "huggingface-cli"
+    ],
+    "接口压测": [
+      "k6",
+      "wrk",
+      "ab"
+    ],
+    "YAML": [
+      "yq"
+    ]
+  },
+  "commands": {
+    "ffmpeg": {
+      "etymology": "[F]ast [F]orward [MPEG]",
+      "zh": "音视频转码、裁剪、混音、录屏与流媒体处理终极神器",
+      "flags": {
+        "-i": [
+          "[i]nput",
+          "指定输入文件（可多个）"
+        ],
+        "-ss": [
+          "[s]eek [s]tart",
+          "裁剪起始时间戳（放 -i 前可秒定位）"
+        ],
+        "-to": [
+          "[to]",
+          "裁剪结束时间戳"
+        ],
+        "-t": [
+          "[t]ime duration",
+          "指定截取时长"
+        ],
+        "-c": [
+          "[c]odec",
+          "指定编解码器（如 -c copy 无损秒切）"
+        ],
+        "-c:v": [
+          "video codec",
+          "指定视频编码器（libx264/libx265）"
+        ],
+        "-c:a": [
+          "audio codec",
+          "指定音频编码器（aac/libmp3lame）"
+        ],
+        "-crf": [
+          "Constant Rate Factor",
+          "画质系数（18高画质~28小体积）"
+        ],
+        "-preset": [
+          "preset",
+          "编码速度/压缩率档位（fast/medium/slow）"
+        ],
+        "-vf": [
+          "[v]ideo [f]ilter",
+          "视频滤镜（scale/crop/fps）"
+        ],
+        "-af": [
+          "[a]udio [f]ilter",
+          "音频滤镜（volume/loudnorm）"
+        ],
+        "-an": [
+          "audio none",
+          "去掉音轨（静音视频）"
+        ],
+        "-vn": [
+          "video none",
+          "去掉视频轨（提取纯音频）"
+        ],
+        "-y": [
+          "[y]es",
+          "直接覆盖已存在输出文件"
+        ],
+        "-movflags": [
+          "mov flags",
+          "+faststart 优化网页边下边播"
+        ],
+        "-pix_fmt": [
+          "pixel format",
+          "像素格式（yuv420p 兼容性最好）"
+        ]
+      },
+      "examples": [
+        [
+          "ffmpeg -ss 00:00:05 -to 00:01:30 -i in.mp4 -c copy out.mp4",
+          "零重编码无损秒级裁剪视频"
+        ],
+        [
+          "ffmpeg -i in.mp4 -c:v libx264 -crf 22 -pix_fmt yuv420p -movflags +faststart out.mp4",
+          "转成网页与手机全兼容的 H.264 成片"
+        ]
+      ]
+    },
+    "ffprobe": {
+      "etymology": "[FF]mpeg + [probe]",
+      "zh": "探测音视频的编码、分辨率、帧率、码率与时长信息",
+      "flags": {
+        "-v": [
+          "[v]erbosity",
+          "-v error 隐藏横幅噪音"
+        ],
+        "-show_format": [
+          "format",
+          "输出容器时长/大小/码率"
+        ],
+        "-show_streams": [
+          "streams",
+          "输出各音视频轨详情"
+        ],
+        "-of": [
+          "output format",
+          "输出格式（json/compact）"
+        ],
+        "-select_streams": [
+          "select stream",
+          "仅看视频轨(v:0)或音频轨(a:0)"
+        ]
+      },
+      "examples": [
+        [
+          "ffprobe -v error -show_format -show_streams -of json video.mp4",
+          "以 JSON 读取视频全部技术参数"
+        ]
+      ]
+    },
+    "magick": {
+      "etymology": "Image[Magick]",
+      "zh": "ImageMagick v7 命令行图片缩放、裁剪、转格式与批量处理",
+      "flags": {
+        "-resize": [
+          "resize",
+          "等比缩放尺寸（如 1280x720）"
+        ],
+        "-quality": [
+          "quality",
+          "JPG/WebP 压缩质量（1-100）"
+        ],
+        "-strip": [
+          "strip",
+          "移除 EXIF 元数据减小体积"
+        ],
+        "-crop": [
+          "crop",
+          "裁剪区域"
+        ]
+      },
+      "examples": [
+        [
+          "magick input.png -strip -resize 1200x -quality 85 output.webp",
+          "无损比例压缩并转为 WebP"
+        ]
+      ]
+    },
+    "convert": {
+      "etymology": "[convert] (ImageMagick)",
+      "zh": "ImageMagick 经典图片格式转换与缩放命令",
+      "flags": {
+        "-resize": [
+          "resize",
+          "调整尺寸"
+        ],
+        "-quality": [
+          "quality",
+          "压缩质量"
+        ],
+        "-density": [
+          "density",
+          "PDF 转图片时的 DPI 清晰度"
+        ]
+      },
+      "examples": [
+        [
+          "convert -density 150 doc.pdf page.png",
+          "把 PDF 渲染成高清 PNG 图片"
+        ]
+      ]
+    },
+    "identify": {
+      "etymology": "[identify]",
+      "zh": "查看图片尺寸、色彩空间、格式与透明通道",
+      "flags": {
+        "-verbose": [
+          "verbose",
+          "输出完整元数据"
+        ]
+      },
+      "examples": [
+        [
+          "identify logo.png",
+          "一眼看清图片分辨率与色彩格式"
+        ]
+      ]
+    },
+    "pandoc": {
+      "etymology": "[pan]（全）+ [doc]（文档）",
+      "zh": "万能文档格式转换器（Markdown ↔ DOCX / PDF / HTML / PPTX）",
+      "flags": {
+        "-o": [
+          "[o]utput",
+          "输出文件路径（自动按后缀推断格式）"
+        ],
+        "-f": [
+          "[f]rom",
+          "指定源格式"
+        ],
+        "-t": [
+          "[t]o",
+          "指定目标格式"
+        ],
+        "--toc": [
+          "table of contents",
+          "自动生成目录"
+        ]
+      },
+      "examples": [
+        [
+          "pandoc README.md -o report.docx --toc",
+          "把 Markdown 一键转成带目录的 Word 文档"
+        ]
+      ]
+    },
+    "pdftotext": {
+      "etymology": "[PDF] to [text]",
+      "zh": "快速提取 PDF 中的纯文本内容",
+      "flags": {
+        "-layout": [
+          "layout",
+          "尽量保留原表格和分栏排版"
+        ],
+        "-f": [
+          "first page",
+          "起始页码"
+        ],
+        "-l": [
+          "last page",
+          "结束页码"
+        ]
+      },
+      "examples": [
+        [
+          "pdftotext -layout spec.pdf spec.txt",
+          "保留版式提取 PDF 文本"
+        ]
+      ]
+    },
+    "pdfinfo": {
+      "etymology": "[PDF] + [info]",
+      "zh": "查看 PDF 页数、尺寸、标题与创建信息",
+      "flags": {},
+      "examples": [
+        [
+          "pdfinfo paper.pdf",
+          "查看 PDF 总页数与页面尺寸"
+        ]
+      ]
+    },
+    "qpdf": {
+      "etymology": "[Q]uick [PDF]",
+      "zh": "无损合并、拆分、解密与线性化优化 PDF 工具",
+      "flags": {
+        "--empty": [
+          "empty",
+          "以空白文档作为合并起点"
+        ],
+        "--pages": [
+          "pages",
+          "指定合并页面范围"
+        ],
+        "--decrypt": [
+          "decrypt",
+          "解密 PDF"
+        ]
+      },
+      "examples": [
+        [
+          "qpdf --empty --pages a.pdf b.pdf -- merged.pdf",
+          "无损合并两个 PDF 文件"
+        ]
+      ]
+    },
+    "yt-dlp": {
+      "etymology": "[Y]ou[T]ube [d]own[l]oad[p]lus",
+      "zh": "现代活跃的音视频/字幕下载工具（支持上千个站点）",
+      "flags": {
+        "-f": [
+          "[f]ormat",
+          "指定清晰度或音视频流"
+        ],
+        "-x": [
+          "e[x]tract audio",
+          "仅提取纯音频"
+        ],
+        "--audio-format": [
+          "audio format",
+          "音频转码格式（mp3/flac）"
+        ],
+        "--write-subs": [
+          "write subs",
+          "同时下载字幕"
+        ],
+        "--cookies-from-browser": [
+          "cookies",
+          "借用浏览器登录态"
+        ]
+      },
+      "examples": [
+        [
+          "yt-dlp -x --audio-format mp3 <URL>",
+          "只提取视频的 MP3 音轨"
+        ]
+      ]
+    },
+    "7z": {
+      "etymology": "[7]-[Z]ip",
+      "zh": "高压缩率跨平台归档工具（支持 7z/zip/rar/tar 等）",
+      "flags": {
+        "a": [
+          "[a]dd",
+          "创建或添加到压缩包"
+        ],
+        "x": [
+          "e[x]tract full",
+          "按完整目录结构解压（最常用）"
+        ],
+        "l": [
+          "[l]ist",
+          "预览压缩包内部文件清单"
+        ],
+        "-o": [
+          "[o]utput dir",
+          "指定解压目录（注意紧贴无空格）"
+        ],
+        "-p": [
+          "[p]assword",
+          "设置或输入解压密码"
+        ],
+        "-mx9": [
+          "max compress",
+          "最高压缩级别"
+        ]
+      },
+      "examples": [
+        [
+          "7z x archive.7z -o./out",
+          "保持目录结构解压到 ./out"
+        ]
+      ]
+    },
+    "zstd": {
+      "etymology": "[Z] [st]an[d]ard",
+      "zh": "Meta 出品的兼顾极速与高压缩率的现代压缩算法",
+      "flags": {
+        "-d": [
+          "[d]ecompress",
+          "解压 .zst 文件"
+        ],
+        "-T0": [
+          "threads all",
+          "自动启用全部 CPU 核并行压缩"
+        ],
+        "-k": [
+          "[k]eep",
+          "保留源文件不删除"
+        ],
+        "-19": [
+          "level 19",
+          "高压缩率模式（1-19）"
+        ]
+      },
+      "examples": [
+        [
+          "zstd -T0 -k database.sql",
+          "多核极速压缩并保留原文件"
+        ]
+      ]
+    },
+    "xz": {
+      "etymology": "[xz] (LZMA2)",
+      "zh": "Linux 内核发行包常用的超高压缩比工具",
+      "flags": {
+        "-d": [
+          "[d]ecompress",
+          "解压"
+        ],
+        "-k": [
+          "[k]eep",
+          "保留原文件"
+        ],
+        "-T0": [
+          "threads",
+          "多线程并行压缩"
+        ]
+      },
+      "examples": [
+        [
+          "xz -d linux.tar.xz",
+          "解压 .tar.xz 归档"
+        ]
+      ]
+    },
+    "bzip2": {
+      "etymology": "[b]lock-sorting [zip] [2]",
+      "zh": "传统较高压缩比文本归档工具（.bz2）",
+      "flags": {
+        "-d": [
+          "[d]ecompress",
+          "解压"
+        ],
+        "-k": [
+          "[k]eep",
+          "保留原文件"
+        ]
+      },
+      "examples": [
+        [
+          "bzip2 -dk file.bz2",
+          "解压并保留原始 .bz2"
+        ]
+      ]
+    },
+    "pigz": {
+      "etymology": "[p]arallel [i]mplementation of [gz]ip",
+      "zh": "多核并行版 gzip（大文件压缩提速数倍）",
+      "flags": {
+        "-d": [
+          "[d]ecompress",
+          "解压"
+        ],
+        "-p": [
+          "[p]rocessors",
+          "指定并行核数"
+        ],
+        "-k": [
+          "[k]eep",
+          "保留原文件"
+        ]
+      },
+      "examples": [
+        [
+          "tar -I pigz -cf big.tar.gz ./data",
+          "tar 调用多核 pigz 极速打包"
+        ]
+      ]
+    },
+    "unrar": {
+      "etymology": "[un] + [RAR]",
+      "zh": "解压 RAR 压缩包",
+      "flags": {
+        "x": [
+          "e[x]tract",
+          "按完整路径解压"
+        ],
+        "l": [
+          "[l]ist",
+          "列出包内文件"
+        ]
+      },
+      "examples": [
+        [
+          "unrar x file.rar ./out/",
+          "完整路径解压 RAR"
+        ]
+      ]
+    },
+    "yq": {
+      "etymology": "[Y]AML [q]uery (jq for YAML)",
+      "zh": "像 jq 一样高效查询、修改 YAML/TOML/XML 配置的工具",
+      "flags": {
+        "-i": [
+          "[i]n-place",
+          "直接原地修改 YAML 文件"
+        ],
+        "-r": [
+          "[r]aw",
+          "输出无引号纯文本"
+        ],
+        "-o": [
+          "[o]utput",
+          "转换输出格式（json/props/yaml）"
+        ]
+      },
+      "examples": [
+        [
+          "yq '.spec.replicas = 3' -i deploy.yaml",
+          "原地修改 K8s YAML 副本数"
+        ]
+      ]
+    },
+    "http": {
+      "etymology": "[HTTP]ie",
+      "zh": "语法优雅、默认带 JSON 高亮的人性化 HTTP API 客户端",
+      "flags": {
+        "-j": [
+          "[j]son",
+          "以 JSON 格式发送请求"
+        ],
+        "-f": [
+          "[f]orm",
+          "表单格式发送"
+        ],
+        "-h": [
+          "[h]eaders",
+          "只看响应头"
+        ],
+        "-b": [
+          "[b]ody",
+          "只看响应体"
+        ]
+      },
+      "examples": [
+        [
+          "http POST 127.0.0.1:8080/login user=alice pass=123",
+          "简洁发送 JSON POST 请求"
+        ]
+      ]
+    },
+    "k6": {
+      "etymology": "[k6] load test",
+      "zh": "使用 JavaScript 编写脚本的现代 API 性能压测工具",
+      "flags": {
+        "run": [
+          "run",
+          "运行压测脚本"
+        ],
+        "--vus": [
+          "virtual users",
+          "并发虚拟用户数"
+        ],
+        "--duration": [
+          "duration",
+          "持续压测时间（如 30s）"
+        ]
+      },
+      "examples": [
+        [
+          "k6 run --vus 50 --duration 30s load.js",
+          "模拟 50 并发持续压测 30 秒"
+        ]
+      ]
+    },
+    "wrk": {
+      "etymology": "[wrk] (HTTP benchmark)",
+      "zh": "轻量级多线程高并发 HTTP 基准压测工具",
+      "flags": {
+        "-t": [
+          "[t]hreads",
+          "线程数"
+        ],
+        "-c": [
+          "[c]onnections",
+          "并发连接数"
+        ],
+        "-d": [
+          "[d]uration",
+          "测试时长（如 15s）"
+        ],
+        "--latency": [
+          "latency",
+          "输出 P50/P90/P99 分位延迟"
+        ]
+      },
+      "examples": [
+        [
+          "wrk -t4 -c100 -d15s --latency 127.0.0.1:8080",
+          "4 线程 100 并发压测并看尾延迟"
+        ]
+      ]
+    },
+    "ab": {
+      "etymology": "[A]pache[B]ench",
+      "zh": "经典零依赖 HTTP 并发压测小工具",
+      "flags": {
+        "-n": [
+          "[n]umber",
+          "总请求次数"
+        ],
+        "-c": [
+          "[c]oncurrency",
+          "并发数"
+        ],
+        "-k": [
+          "[k]eep-alive",
+          "开启 HTTP 长连接复用"
+        ]
+      },
+      "examples": [
+        [
+          "ab -n 1000 -c 50 -k 127.0.0.1:8080/",
+          "发送 1000 次请求评估吞吐"
+        ]
+      ]
+    },
+    "nvidia-smi": {
+      "etymology": "[NVIDIA] [S]ystem [M]anagement [I]nterface",
+      "zh": "NVIDIA 显卡温度、显存、算力占用与 GPU 进程实时监控",
+      "flags": {
+        "-l": [
+          "[l]oop",
+          "每隔 N 秒刷新一次"
+        ],
+        "-q": [
+          "[q]uery",
+          "输出详细硬件属性"
+        ],
+        "--query-gpu": [
+          "query GPU",
+          "按字段输出 CSV（适合监控脚本）"
+        ]
+      },
+      "examples": [
+        [
+          "nvidia-smi -l 1",
+          "每秒实时刷新显存与 GPU 利用率"
+        ]
+      ]
+    },
+    "nvcc": {
+      "etymology": "[NV]IDIA [C]UDA [C]ompiler",
+      "zh": "NVIDIA CUDA GPU 核函数编译器",
+      "flags": {
+        "-V": [
+          "[V]ersion",
+          "查看安装的 CUDA 工具包版本"
+        ],
+        "-arch": [
+          "arch",
+          "指定目标 GPU 计算能力架构"
+        ]
+      },
+      "examples": [
+        [
+          "nvcc -V",
+          "确认系统当前 CUDA 编译版本"
+        ]
+      ]
+    },
+    "ollama": {
+      "etymology": "[Ollama]",
+      "zh": "本地一键拉取并运行开源大模型（Llama/Qwen/DeepSeek）的 CLI",
+      "flags": {
+        "run": [
+          "run",
+          "下载并进入模型对话"
+        ],
+        "pull": [
+          "pull",
+          "仅拉取模型到本地"
+        ],
+        "list": [
+          "list",
+          "查看本地已下载模型"
+        ],
+        "ps": [
+          "ps",
+          "查看当前加载进显存的模型"
+        ],
+        "rm": [
+          "remove",
+          "删除本地模型释放空间"
+        ]
+      },
+      "examples": [
+        [
+          "ollama run qwen2.5:7b",
+          "本地启动 Qwen2.5 7B 模型对话"
+        ]
+      ]
+    },
+    "huggingface-cli": {
+      "etymology": "[HuggingFace] CLI",
+      "zh": "下载/上传 Hugging Face 模型权重与数据集的官方工具",
+      "flags": {
+        "download": [
+          "download",
+          "断点续传下载模型或数据集"
+        ],
+        "login": [
+          "login",
+          "配置 HF Token"
+        ]
+      },
+      "examples": [
+        [
+          "huggingface-cli download Qwen/Qwen2.5-7B-Instruct --local-dir ./qwen",
+          "把模型完整下载到本地目录"
+        ]
+      ]
+    }
+  }
+}

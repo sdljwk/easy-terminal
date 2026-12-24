@@ -8,7 +8,14 @@ DATA_DIR="$HOME/.local/share/lx"
 WELCOME_MARKER="$DATA_DIR/.welcome_shown"
 
 if [ ! -f "$DIST_BIN" ] || [ "${1:-}" = "--build" ]; then
-  python3 "$ROOT/scripts/build_zipapp.py"
+  if command -v cargo >/dev/null 2>&1 && [ -f "$ROOT/Cargo.toml" ]; then
+    cargo build --release --manifest-path "$ROOT/Cargo.toml"
+    mkdir -p "$ROOT/dist"
+    cp "$ROOT/target/release/lx" "$DIST_BIN"
+    chmod +x "$DIST_BIN"
+  else
+    python3 "$ROOT/scripts/build_zipapp.py"
+  fi
 fi
 
 mkdir -p "$HOME/.local/bin" "$DATA_DIR"

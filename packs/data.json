@@ -1,0 +1,603 @@
+{
+  "name": "data",
+  "description": "数据库与数据工程词包：MySQL / PostgreSQL / SQLite / Redis / MongoDB / ClickHouse / Kafka / RabbitMQ / MinIO / DuckDB",
+  "version": "1.0.0",
+  "danger_patterns": [
+    [
+      "\\bdropdb\\b",
+      "dropdb 会直接永久删除整个 PostgreSQL 数据库及全部表数据，生产环境务必先 pg_dump 备份！"
+    ],
+    [
+      "\\bredis-cli\\b.*\\b(FLUSHALL|FLUSHDB)\\b",
+      "Redis FLUSHALL/FLUSHDB 会瞬间清空整个实例或当前库的所有缓存/业务键，不可撤销！"
+    ]
+  ],
+  "aliases": {
+    "redis": "redis-cli",
+    "mongo": "mongosh",
+    "sqlite": "sqlite3"
+  },
+  "zh_synonyms": {
+    "数据库": [
+      "mysql",
+      "psql",
+      "sqlite3",
+      "mongosh",
+      "clickhouse-client",
+      "duckdb"
+    ],
+    "备份数据库": [
+      "mysqldump",
+      "pg_dump",
+      "mongodump"
+    ],
+    "恢复数据库": [
+      "mysql",
+      "pg_restore",
+      "mongorestore"
+    ],
+    "缓存": [
+      "redis-cli",
+      "redis-benchmark"
+    ],
+    "消息队列": [
+      "rabbitmqctl",
+      "kafka-topics.sh"
+    ],
+    "对象存储": [
+      "mc",
+      "rclone",
+      "aws"
+    ],
+    "OLAP": [
+      "clickhouse-client",
+      "duckdb"
+    ]
+  },
+  "commands": {
+    "mysql": {
+      "etymology": "[My][SQL]",
+      "zh": "MySQL / MariaDB 命令行交互客户端与 SQL 导入工具",
+      "flags": {
+        "-h": [
+          "[h]ost",
+          "数据库主机地址"
+        ],
+        "-P": [
+          "[P]ort",
+          "端口号（默认 3306，注意大写 P）"
+        ],
+        "-u": [
+          "[u]ser",
+          "用户名"
+        ],
+        "-p": [
+          "[p]assword",
+          "提示输入密码（不要直接把密码跟在后面）"
+        ],
+        "-D": [
+          "[D]atabase",
+          "默认选中数据库"
+        ],
+        "-e": [
+          "[e]xecute",
+          "非交互直接执行一条 SQL 语句"
+        ],
+        "-B": [
+          "[B]atch",
+          "制表符分隔批处理输出"
+        ],
+        "--default-character-set": [
+          "charset",
+          "指定字符集（推荐 utf8mb4）"
+        ]
+      },
+      "examples": [
+        [
+          "mysql -h 127.0.0.1 -u root -p -e 'SHOW DATABASES;'",
+          "非交互查看全部数据库"
+        ]
+      ]
+    },
+    "mysqldump": {
+      "etymology": "[MySQL] + [dump]",
+      "zh": "MySQL 逻辑备份工具（导出建表与数据 SQL）",
+      "flags": {
+        "-u": [
+          "[u]ser",
+          "用户名"
+        ],
+        "-p": [
+          "[p]assword",
+          "交互输入密码"
+        ],
+        "-h": [
+          "[h]ost",
+          "主机"
+        ],
+        "-P": [
+          "[P]ort",
+          "端口"
+        ],
+        "--all-databases": [
+          "all DBs",
+          "备份整个实例所有库"
+        ],
+        "--single-transaction": [
+          "single tx",
+          "InnoDB 一致性热备不锁表（生产必加）"
+        ],
+        "--routines": [
+          "routines",
+          "同时导出存储过程与函数"
+        ],
+        "--no-data": [
+          "no data",
+          "只导出表结构不导出数据"
+        ]
+      },
+      "examples": [
+        [
+          "mysqldump -u root -p --single-transaction mydb > mydb.sql",
+          "不停服无锁热备 InnoDB 数据库"
+        ]
+      ]
+    },
+    "psql": {
+      "etymology": "[P]ostgre[SQL] terminal",
+      "zh": "PostgreSQL 功能极其强大的交互式命令行客户端",
+      "flags": {
+        "-h": [
+          "[h]ost",
+          "主机地址"
+        ],
+        "-p": [
+          "[p]ort",
+          "端口（默认 5432，注意小写 p）"
+        ],
+        "-U": [
+          "[U]ser",
+          "用户名（注意大写 U）"
+        ],
+        "-d": [
+          "[d]atabase",
+          "目标数据库名"
+        ],
+        "-c": [
+          "[c]ommand",
+          "执行单条 SQL 或元命令后退出"
+        ],
+        "-f": [
+          "[f]ile",
+          "执行指定 .sql 脚本文件"
+        ],
+        "-W": [
+          "password",
+          "强制提示输入密码"
+        ],
+        "-t": [
+          "[t]uples-only",
+          "去掉表头和行数统计，只输出数据"
+        ]
+      },
+      "examples": [
+        [
+          "psql -h 127.0.0.1 -U postgres -d app -c '\\dt'",
+          "查看 app 库内全部数据表"
+        ]
+      ]
+    },
+    "pg_dump": {
+      "etymology": "[P]ost[g]res [dump]",
+      "zh": "PostgreSQL 在线一致性逻辑备份工具",
+      "flags": {
+        "-U": [
+          "[U]ser",
+          "用户名"
+        ],
+        "-h": [
+          "[h]ost",
+          "主机"
+        ],
+        "-F": [
+          "[F]ormat",
+          "输出格式（c=自定义压缩/p=纯SQL/d=目录）"
+        ],
+        "-f": [
+          "[f]ile",
+          "输出文件路径"
+        ],
+        "-s": [
+          "[s]chema-only",
+          "只导出表结构"
+        ],
+        "-t": [
+          "[t]able",
+          "只备份指定表"
+        ]
+      },
+      "examples": [
+        [
+          "pg_dump -U postgres -Fc -f backup.dump mydb",
+          "生成可并行恢复的压缩备份包"
+        ]
+      ]
+    },
+    "pg_restore": {
+      "etymology": "[P]ost[g]res [restore]",
+      "zh": "从 pg_dump 自定义格式（-Fc）恢复 PostgreSQL 数据库",
+      "flags": {
+        "-d": [
+          "[d]bname",
+          "目标数据库名"
+        ],
+        "-U": [
+          "[U]ser",
+          "用户名"
+        ],
+        "-j": [
+          "[j]obs",
+          "多核并行恢复提速"
+        ],
+        "-c": [
+          "[c]lean",
+          "恢复前先 DROP 同名对象"
+        ]
+      },
+      "examples": [
+        [
+          "pg_restore -U postgres -d mydb -j 4 backup.dump",
+          "4 线程快速恢复 PostgreSQL 备份"
+        ]
+      ]
+    },
+    "createdb": {
+      "etymology": "[create] [d]ata[b]ase",
+      "zh": "快速创建 PostgreSQL 新数据库",
+      "flags": {
+        "-U": [
+          "[U]ser",
+          "用户"
+        ],
+        "-O": [
+          "[O]wner",
+          "指定库所有者"
+        ]
+      },
+      "examples": [
+        [
+          "createdb -U postgres myapp",
+          "创建名为 myapp 的数据库"
+        ]
+      ]
+    },
+    "dropdb": {
+      "etymology": "[drop] [d]ata[b]ase",
+      "zh": "删除整个 PostgreSQL 数据库（高危）",
+      "flags": {
+        "--if-exists": [
+          "if exists",
+          "库不存在时不报错"
+        ]
+      },
+      "examples": [
+        [
+          "dropdb --if-exists test_db",
+          "安全删除临时测试库"
+        ]
+      ]
+    },
+    "sqlite3": {
+      "etymology": "[SQL] + [ite] + [3]",
+      "zh": "零配置单文件嵌入式关系型数据库 CLI",
+      "flags": {
+        "-header": [
+          "header",
+          "输出列名表头"
+        ],
+        "-column": [
+          "column",
+          "按对齐表格显示"
+        ],
+        "-csv": [
+          "CSV",
+          "以 CSV 格式导出"
+        ],
+        "-json": [
+          "JSON",
+          "以 JSON 数组格式输出"
+        ],
+        "-readonly": [
+          "readonly",
+          "只读安全打开避免误写"
+        ]
+      },
+      "examples": [
+        [
+          "sqlite3 -header -column app.db 'SELECT * FROM users LIMIT 10;'",
+          "表格美化查看本地 SQLite 数据"
+        ]
+      ]
+    },
+    "redis-cli": {
+      "etymology": "[Redis] [CLI]",
+      "zh": "Redis 内存数据库命令行客户端与性能排查工具",
+      "flags": {
+        "-h": [
+          "[h]ost",
+          "主机地址"
+        ],
+        "-p": [
+          "[p]ort",
+          "端口（默认 6379）"
+        ],
+        "-a": [
+          "[a]uth",
+          "认证密码"
+        ],
+        "-n": [
+          "db [n]umber",
+          "选择逻辑库编号（0-15）"
+        ],
+        "--stat": [
+          "stat",
+          "每秒实时刷新内存/QPS/连接数"
+        ],
+        "--bigkeys": [
+          "bigkeys",
+          "扫描线上大 Key 防止阻塞"
+        ],
+        "--latency": [
+          "latency",
+          "持续探测 Redis 响应延迟"
+        ],
+        "--scan": [
+          "scan",
+          "安全非阻塞遍历 Key（严禁生产 KEYS *）"
+        ]
+      },
+      "examples": [
+        [
+          "redis-cli --stat",
+          "实时观察 Redis QPS 与内存波动"
+        ],
+        [
+          "redis-cli --bigkeys",
+          "排查导致慢查询的大 Key"
+        ]
+      ]
+    },
+    "redis-benchmark": {
+      "etymology": "[Redis] [benchmark]",
+      "zh": "Redis 官方吞吐量与延迟基准压测工具",
+      "flags": {
+        "-c": [
+          "[c]lients",
+          "并发客户端数"
+        ],
+        "-n": [
+          "[n]um requests",
+          "总请求数"
+        ],
+        "-t": [
+          "[t]ests",
+          "仅压测指定命令（如 set,get）"
+        ],
+        "-q": [
+          "[q]uiet",
+          "只输出每秒请求数摘要"
+        ]
+      },
+      "examples": [
+        [
+          "redis-benchmark -t set,get -n 100000 -q",
+          "快速压测 SET/GET 极限 QPS"
+        ]
+      ]
+    },
+    "mongosh": {
+      "etymology": "[Mongo]DB [sh]ell",
+      "zh": "MongoDB 官方新一代交互式 JavaScript Shell",
+      "flags": {
+        "--eval": [
+          "eval",
+          "非交互执行一条 JS 查询命令"
+        ],
+        "--quiet": [
+          "quiet",
+          "隐藏连接横幅"
+        ]
+      },
+      "examples": [
+        [
+          "mongosh mongodb://localhost:27017/mydb --eval 'db.stats()'",
+          "查看 MongoDB 库统计"
+        ]
+      ]
+    },
+    "mongodump": {
+      "etymology": "[Mongo]DB [dump]",
+      "zh": "MongoDB BSON 二进制备份导出工具",
+      "flags": {
+        "--uri": [
+          "URI",
+          "连接字符串"
+        ],
+        "--out": [
+          "out",
+          "输出目录"
+        ],
+        "--gzip": [
+          "gzip",
+          "流式压缩节省备份空间"
+        ]
+      },
+      "examples": [
+        [
+          "mongodump --uri='mongodb://localhost:27017/mydb' --gzip --out=./bak",
+          "压缩备份 MongoDB"
+        ]
+      ]
+    },
+    "mongorestore": {
+      "etymology": "[Mongo]DB [restore]",
+      "zh": "从 mongodump 备份恢复 MongoDB 数据",
+      "flags": {
+        "--gzip": [
+          "gzip",
+          "读取压缩备份"
+        ],
+        "--drop": [
+          "drop",
+          "恢复前先删除同名集合"
+        ]
+      },
+      "examples": [
+        [
+          "mongorestore --gzip ./bak",
+          "恢复压缩的 MongoDB 备份"
+        ]
+      ]
+    },
+    "clickhouse-client": {
+      "etymology": "[ClickHouse] [client]",
+      "zh": "高性能列式 OLAP 分析型数据库命令行客户端",
+      "flags": {
+        "-h": [
+          "[h]ost",
+          "主机地址"
+        ],
+        "-q": [
+          "[q]uery",
+          "直接执行 SQL 查询"
+        ],
+        "--format": [
+          "format",
+          "输出格式（Pretty/JSONEachRow/CSV）"
+        ]
+      },
+      "examples": [
+        [
+          "clickhouse-client -q 'SELECT count() FROM events'",
+          "秒级统计海量日志行数"
+        ]
+      ]
+    },
+    "duckdb": {
+      "etymology": "[Duck]DB",
+      "zh": "嵌入式极速分析型数据库（直接用 SQL 查 Parquet/CSV/JSON）",
+      "flags": {
+        "-c": [
+          "[c]ommand",
+          "执行单条 SQL 并退出"
+        ],
+        "-readonly": [
+          "readonly",
+          "只读模式"
+        ],
+        "-json": [
+          "json",
+          "输出 JSON 结果"
+        ]
+      },
+      "examples": [
+        [
+          "duckdb -c \"SELECT * FROM 'data.parquet' LIMIT 10\"",
+          "免建库直接用 SQL 秒查 Parquet 文件"
+        ]
+      ]
+    },
+    "rabbitmqctl": {
+      "etymology": "[RabbitMQ] + [c]on[t]ro[l]",
+      "zh": "RabbitMQ 消息队列节点、队列、用户与虚拟主机管理工具",
+      "flags": {
+        "status": [
+          "status",
+          "查看节点健康与内存状态"
+        ],
+        "list_queues": [
+          "list queues",
+          "列出队列及消息堆积数"
+        ],
+        "list_users": [
+          "list users",
+          "查看全部用户"
+        ]
+      },
+      "examples": [
+        [
+          "sudo rabbitmqctl list_queues name messages consumers",
+          "排查消息堆积与消费者存活数"
+        ]
+      ]
+    },
+    "kafka-topics.sh": {
+      "etymology": "[Kafka] [topics]",
+      "zh": "Apache Kafka 主题创建、扩分区与列表管理脚本",
+      "flags": {
+        "--bootstrap-server": [
+          "bootstrap server",
+          "Kafka 集群地址"
+        ],
+        "--list": [
+          "list",
+          "列出所有 Topic"
+        ],
+        "--create": [
+          "create",
+          "创建新 Topic"
+        ],
+        "--describe": [
+          "describe",
+          "查看分区副本 Leader 分布"
+        ],
+        "--topic": [
+          "topic",
+          "指定主题名"
+        ],
+        "--partitions": [
+          "partitions",
+          "分区数量"
+        ]
+      },
+      "examples": [
+        [
+          "kafka-topics.sh --bootstrap-server localhost:9092 --list",
+          "查看全部 Kafka 主题"
+        ]
+      ]
+    },
+    "mc": {
+      "etymology": "[M]inIO [C]lient",
+      "zh": "兼容 AWS S3 的极速对象存储命令行工具",
+      "flags": {
+        "alias": [
+          "alias",
+          "配置云存储站点别名"
+        ],
+        "ls": [
+          "list",
+          "列出桶和对象"
+        ],
+        "cp": [
+          "copy",
+          "上传下载对象"
+        ],
+        "mirror": [
+          "mirror",
+          "双向/单向镜像同步目录与桶"
+        ],
+        "mb": [
+          "make bucket",
+          "新建存储桶"
+        ]
+      },
+      "examples": [
+        [
+          "mc mirror ./assets myminio/static-assets",
+          "把静态资源镜像同步到 MinIO"
+        ]
+      ]
+    }
+  }
+}

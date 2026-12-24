@@ -1,0 +1,17 @@
+[package]
+name = "easy-terminal"
+version = "2.1.0"
+edition = "2021"
+authors = ["米第海文 <sdljwk@gmail.com>"]
+description = "简单终端 (easy-terminal / lx) — 面向中文学习者的 Linux 与全栈命令英文词源助记终端助手（Rust 原生单二进制 + JSON 词库）"
+license = "MIT"
+
+[[bin]]
+name = "lx"
+path = "rust/src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

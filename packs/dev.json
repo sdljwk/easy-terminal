@@ -1,0 +1,1990 @@
+{
+  "name": "dev",
+  "description": "全栈开发工具链：Python / JS / TS / Rust / Go / C++ / Java / Android / Git CLI / 现代命令行神器",
+  "version": "1.0.0",
+  "danger_patterns": [
+    [
+      "\\bgit\\b.*\\bpush\\b.*(-f\\b|--force\\b)",
+      "git push --force 可能重写远端分支历史并覆盖队友提交！建议改用更安全的 --force-with-lease。"
+    ],
+    [
+      "\\bgit\\b.*\\breset\\b.*--hard\\b",
+      "git reset --hard 会直接丢弃工作区和暂存区所有未提交修改且难以找回！操作前可先 git stash 备份。"
+    ],
+    [
+      "\\bgit\\b.*\\bclean\\b.*-fd",
+      "git clean -fd 会永久删除所有未跟踪的文件和目录（不在 Git 历史中），执行前建议先用 -n 预览。"
+    ]
+  ],
+  "aliases": {
+    "py": "python3",
+    "python": "python3",
+    "g": "git",
+    "lg": "lazygit",
+    "k": "kubectl"
+  },
+  "zh_synonyms": {
+    "包管理": [
+      "pip",
+      "uv",
+      "npm",
+      "pnpm",
+      "cargo",
+      "go"
+    ],
+    "虚拟环境": [
+      "python3",
+      "uv",
+      "conda",
+      "poetry"
+    ],
+    "编译": [
+      "gcc",
+      "g++",
+      "clang",
+      "rustc",
+      "cargo",
+      "make",
+      "cmake",
+      "go"
+    ],
+    "调试": [
+      "gdb",
+      "lldb",
+      "valgrind",
+      "strace"
+    ],
+    "测试": [
+      "pytest",
+      "vitest",
+      "playwright",
+      "cargo",
+      "go"
+    ],
+    "格式化": [
+      "ruff",
+      "black",
+      "prettier",
+      "eslint"
+    ],
+    "安卓": [
+      "adb",
+      "fastboot",
+      "scrcpy",
+      "flutter"
+    ],
+    "压测": [
+      "hyperfine"
+    ],
+    "搜索文件": [
+      "fd",
+      "find",
+      "rg"
+    ]
+  },
+  "commands": {
+    "python3": {
+      "etymology": "[Python] 3",
+      "zh": "Python 解释器（脚本执行、模块运行、临时 HTTP 服务）",
+      "flags": {
+        "-m": [
+          "[m]odule",
+          "以脚本方式运行已安装模块（如 -m venv / -m http.server）"
+        ],
+        "-c": [
+          "[c]ommand",
+          "直接在命令行执行一段 Python 代码"
+        ],
+        "-u": [
+          "[u]nbuffered",
+          "禁用 stdout/stderr 缓冲（实时日志必加）"
+        ],
+        "-i": [
+          "[i]nteractive",
+          "脚本跑完后留在交互式 REPL"
+        ],
+        "-V": [
+          "[V]ersion",
+          "查看版本号"
+        ],
+        "-O": [
+          "[O]ptimize",
+          "开启基础优化并移除 assert"
+        ]
+      },
+      "examples": [
+        [
+          "python3 -m http.server 8000",
+          "一行命令把当前目录变成临时局域网下载站"
+        ],
+        [
+          "python3 -m venv .venv",
+          "创建隔离虚拟环境"
+        ]
+      ]
+    },
+    "pip": {
+      "etymology": "[P]ip [I]nstalls [P]ackages",
+      "zh": "Python 官方包安装器",
+      "flags": {
+        "install": [
+          "install",
+          "安装依赖包"
+        ],
+        "uninstall": [
+          "uninstall",
+          "卸载包"
+        ],
+        "freeze": [
+          "freeze",
+          "导出当前环境全部精确版本依赖"
+        ],
+        "list": [
+          "list",
+          "查看已安装包列表"
+        ],
+        "show": [
+          "show",
+          "查看某包安装路径与元数据"
+        ],
+        "-r": [
+          "[r]equirement",
+          "从 requirements.txt 批量安装"
+        ],
+        "-e": [
+          "[e]ditable",
+          "可编辑开发模式安装本地包"
+        ],
+        "-U": [
+          "[U]pgrade",
+          "升级到最新版本"
+        ],
+        "-i": [
+          "[i]ndex-url",
+          "临时指定国内镜像源"
+        ],
+        "--no-cache-dir": [
+          "no cache",
+          "跳过本地缓存（Docker 构建瘦身常用）"
+        ]
+      },
+      "examples": [
+        [
+          "pip install -r requirements.txt --no-cache-dir",
+          "容器构建时安装依赖且不留缓存"
+        ]
+      ]
+    },
+    "uv": {
+      "etymology": "[uv] (ultra-fast Python)",
+      "zh": "Rust 编写的极速 Python 包管理、虚拟环境与版本工具",
+      "flags": {
+        "init": [
+          "init",
+          "初始化新项目"
+        ],
+        "add": [
+          "add",
+          "添加依赖并自动更新 uv.lock"
+        ],
+        "remove": [
+          "remove",
+          "移除依赖"
+        ],
+        "sync": [
+          "sync",
+          "按锁文件极速同步环境"
+        ],
+        "run": [
+          "run",
+          "在项目隔离环境中直接运行命令"
+        ],
+        "venv": [
+          "venv",
+          "极速创建虚拟环境"
+        ],
+        "pip": [
+          "pip",
+          "兼容 pip 子命令（uv pip install）"
+        ],
+        "tool": [
+          "tool",
+          "全局隔离运行 CLI 工具（同 uvx）"
+        ],
+        "python": [
+          "python",
+          "下载/切换多版本 Python"
+        ]
+      },
+      "examples": [
+        [
+          "uv run pytest",
+          "自动激活虚拟环境并跑测试"
+        ]
+      ]
+    },
+    "poetry": {
+      "etymology": "[Poetry]",
+      "zh": "Python 项目依赖、锁定与打包发布工具",
+      "flags": {
+        "install": [
+          "install",
+          "按 poetry.lock 安装依赖"
+        ],
+        "add": [
+          "add",
+          "新增依赖"
+        ],
+        "run": [
+          "run",
+          "在虚拟环境中执行命令"
+        ],
+        "shell": [
+          "shell",
+          "激活项目虚拟环境"
+        ],
+        "build": [
+          "build",
+          "构建 wheel/sdist 包"
+        ],
+        "publish": [
+          "publish",
+          "发布到 PyPI"
+        ]
+      },
+      "examples": [
+        [
+          "poetry install --no-root",
+          "只安装依赖不安装当前项目本身"
+        ]
+      ]
+    },
+    "conda": {
+      "etymology": "Ana[conda]",
+      "zh": "数据科学/AI 常用的跨语言环境与包管理器",
+      "flags": {
+        "create": [
+          "create",
+          "创建指定 Python 版本的环境"
+        ],
+        "activate": [
+          "activate",
+          "激活环境"
+        ],
+        "deactivate": [
+          "deactivate",
+          "退出当前环境"
+        ],
+        "env": [
+          "env",
+          "管理环境导出/导入（conda env list）"
+        ],
+        "install": [
+          "install",
+          "安装包"
+        ],
+        "-n": [
+          "[n]ame",
+          "指定环境名"
+        ],
+        "-y": [
+          "[y]es",
+          "免确认直接执行"
+        ]
+      },
+      "examples": [
+        [
+          "conda create -n ml python=3.11 -y",
+          "新建名为 ml 的 Python 3.11 环境"
+        ]
+      ]
+    },
+    "pytest": {
+      "etymology": "[py] + [test]",
+      "zh": "Python 最流行的自动化单元测试框架",
+      "flags": {
+        "-v": [
+          "[v]erbose",
+          "显示每个测试函数详情"
+        ],
+        "-s": [
+          "no capture",
+          "允许打印 print() 输出到终端"
+        ],
+        "-k": [
+          "[k]eyword",
+          "按名称关键词过滤用例"
+        ],
+        "-x": [
+          "e[x]itfirst",
+          "遇到第一个失败用例立刻停止"
+        ],
+        "--tb": [
+          "traceback",
+          "回溯样式（short/line/no）"
+        ],
+        "--lf": [
+          "last-failed",
+          "只重跑上次失败的用例"
+        ]
+      },
+      "examples": [
+        [
+          "pytest -vx -k login --tb=short",
+          "只跑含 login 的用例并在首个失败处停下"
+        ]
+      ]
+    },
+    "ruff": {
+      "etymology": "[Ruff]",
+      "zh": "Rust 编写的极速 Python 代码检查与格式化器（替代 flake8/isort/black）",
+      "flags": {
+        "check": [
+          "check",
+          "执行 Lint 代码规则检查"
+        ],
+        "format": [
+          "format",
+          "自动格式化代码"
+        ],
+        "--fix": [
+          "fix",
+          "自动修复可安全修正的 lint 问题"
+        ]
+      },
+      "examples": [
+        [
+          "ruff check --fix . && ruff format .",
+          "一键修复检查问题并统一格式化"
+        ]
+      ]
+    },
+    "black": {
+      "etymology": "[Black] formatter",
+      "zh": "Python 强制统一风格的代码格式化器",
+      "flags": {
+        "--check": [
+          "check",
+          "只检测不改文件（CI 常用）"
+        ],
+        "--diff": [
+          "diff",
+          "预览格式差异"
+        ],
+        "-l": [
+          "[l]ine length",
+          "设置行宽上限（默认 88）"
+        ]
+      },
+      "examples": [
+        [
+          "black --check src/",
+          "CI 流水线检查代码格式是否合规"
+        ]
+      ]
+    },
+    "mypy": {
+      "etymology": "[my][py]",
+      "zh": "Python 静态类型注解检查器",
+      "flags": {
+        "--strict": [
+          "strict",
+          "启用最严格类型检查"
+        ],
+        "--ignore-missing-imports": [
+          "ignore missing",
+          "忽略第三方库缺少 stub"
+        ]
+      },
+      "examples": [
+        [
+          "mypy src/",
+          "检查 Python 类型注解潜在 bug"
+        ]
+      ]
+    },
+    "uvicorn": {
+      "etymology": "[u]vicorn (ASGI)",
+      "zh": "FastAPI/Starlette 首选的高性能异步 ASGI 服务器",
+      "flags": {
+        "--reload": [
+          "reload",
+          "开发模式热重载代码"
+        ],
+        "--host": [
+          "host",
+          "监听地址（0.0.0.0 允许外网访问）"
+        ],
+        "--port": [
+          "port",
+          "监听端口"
+        ],
+        "--workers": [
+          "workers",
+          "生产多进程 worker 数"
+        ]
+      },
+      "examples": [
+        [
+          "uvicorn main:app --reload --port 8000",
+          "本地热重载启动 FastAPI"
+        ]
+      ]
+    },
+    "gunicorn": {
+      "etymology": "[G]reen [Unicorn]",
+      "zh": "Python 生产级 WSGI HTTP 服务器（Django/Flask 常用）",
+      "flags": {
+        "-w": [
+          "[w]orkers",
+          "工作进程数"
+        ],
+        "-b": [
+          "[b]ind",
+          "绑定监听 IP:端口"
+        ],
+        "-k": [
+          "worker [k]lass",
+          "切换 worker 类型（如 uvicorn.workers.UvicornWorker）"
+        ]
+      },
+      "examples": [
+        [
+          "gunicorn -w 4 -b 0.0.0.0:8000 app:app",
+          "4 进程生产部署 WSGI 应用"
+        ]
+      ]
+    },
+    "node": {
+      "etymology": "[Node].js",
+      "zh": "JavaScript 服务端运行时",
+      "flags": {
+        "-e": [
+          "[e]val",
+          "直接执行一段 JS 表达式"
+        ],
+        "-v": [
+          "[v]ersion",
+          "查看版本"
+        ],
+        "--watch": [
+          "watch",
+          "文件改动自动重启（原生热重载）"
+        ],
+        "--inspect": [
+          "inspect",
+          "开启 Chrome DevTools 调试端口"
+        ]
+      },
+      "examples": [
+        [
+          "node --watch server.js",
+          "免 nodemon 直接监听改动重启服务"
+        ]
+      ]
+    },
+    "npm": {
+      "etymology": "[N]ode [P]ackage [M]anager",
+      "zh": "Node.js 官方包管理器与脚本运行器",
+      "flags": {
+        "install": [
+          "install (i)",
+          "安装依赖"
+        ],
+        "ci": [
+          "clean install",
+          "按 lockfile 严格干净安装（CI 必用）"
+        ],
+        "run": [
+          "run",
+          "执行 package.json 中的 scripts"
+        ],
+        "test": [
+          "test",
+          "运行测试脚本"
+        ],
+        "audit": [
+          "audit",
+          "扫描依赖安全漏洞"
+        ],
+        "-D": [
+          "save-[D]ev",
+          "写入 devDependencies"
+        ],
+        "-g": [
+          "[g]lobal",
+          "全局安装 CLI 工具"
+        ],
+        "--legacy-peer-deps": [
+          "legacy peer",
+          "忽略 peer 依赖版本冲突强装"
+        ]
+      },
+      "examples": [
+        [
+          "npm ci && npm run build",
+          "CI 环境严格还原依赖并打包前端"
+        ]
+      ]
+    },
+    "npx": {
+      "etymology": "[n]pm e[x]ecute",
+      "zh": "免全局安装直接临时下载并执行 npm CLI 包",
+      "flags": {
+        "-y": [
+          "[y]es",
+          "自动跳过下载确认提示"
+        ]
+      },
+      "examples": [
+        [
+          "npx create-vite@latest my-app",
+          "免全局安装直接初始化 Vite 项目"
+        ]
+      ]
+    },
+    "pnpm": {
+      "etymology": "[p]erformant [npm]",
+      "zh": "使用硬链接全局仓库节省磁盘的极速包管理器",
+      "flags": {
+        "install": [
+          "install",
+          "安装依赖"
+        ],
+        "add": [
+          "add",
+          "新增依赖"
+        ],
+        "dev": [
+          "dev",
+          "运行开发服务器脚本"
+        ],
+        "build": [
+          "build",
+          "运行生产构建"
+        ],
+        "store": [
+          "store",
+          "管理全局硬链接缓存（store prune）"
+        ],
+        "-D": [
+          "dev dep",
+          "开发依赖"
+        ],
+        "-r": [
+          "[r]ecursive",
+          "在 monorepo 所有子包中递归执行"
+        ],
+        "--filter": [
+          "filter",
+          "只针对 monorepo 指定子包执行"
+        ]
+      },
+      "examples": [
+        [
+          "pnpm --filter web dev",
+          "只启动 monorepo 中的 web 子应用"
+        ]
+      ]
+    },
+    "yarn": {
+      "etymology": "[Yarn]",
+      "zh": "Meta 出品的 JS 包管理器",
+      "flags": {
+        "install": [
+          "install",
+          "安装依赖"
+        ],
+        "add": [
+          "add",
+          "新增依赖"
+        ],
+        "dev": [
+          "dev",
+          "启动开发脚本"
+        ],
+        "build": [
+          "build",
+          "构建"
+        ]
+      },
+      "examples": [
+        [
+          "yarn add -D typescript",
+          "添加 TypeScript 开发依赖"
+        ]
+      ]
+    },
+    "bun": {
+      "etymology": "[Bun]",
+      "zh": "集运行时、打包器、测试器与包管理于一体的超快 JS 工具",
+      "flags": {
+        "run": [
+          "run",
+          "极速运行脚本/TS 文件"
+        ],
+        "install": [
+          "install",
+          "极速安装 npm 依赖"
+        ],
+        "test": [
+          "test",
+          "内置单元测试运行器"
+        ],
+        "build": [
+          "build",
+          "打包构建 JS/TS"
+        ],
+        "x": [
+          "bunx",
+          "等效 npx 临时运行包"
+        ]
+      },
+      "examples": [
+        [
+          "bun run index.ts",
+          "无需额外编译直接运行 TypeScript"
+        ]
+      ]
+    },
+    "deno": {
+      "etymology": "[De]structuring [No]de（反转字母）",
+      "zh": "默认安全权限沙箱的现代 TypeScript/JS 运行时",
+      "flags": {
+        "run": [
+          "run",
+          "运行脚本"
+        ],
+        "test": [
+          "test",
+          "运行测试"
+        ],
+        "check": [
+          "check",
+          "类型检查"
+        ],
+        "--allow-net": [
+          "allow net",
+          "显式授予网络访问权限"
+        ],
+        "--allow-read": [
+          "allow read",
+          "显式授予文件读取权限"
+        ]
+      },
+      "examples": [
+        [
+          "deno run --allow-net server.ts",
+          "最小权限运行 TS 网络服务"
+        ]
+      ]
+    },
+    "tsc": {
+      "etymology": "[T]ype[S]cript [C]ompiler",
+      "zh": "TypeScript 官方编译器与静态类型检查工具",
+      "flags": {
+        "--noEmit": [
+          "no emit",
+          "只做类型检查不输出 JS 文件"
+        ],
+        "--watch": [
+          "watch",
+          "监听改动增量检查（-w）"
+        ],
+        "--init": [
+          "init",
+          "生成 tsconfig.json"
+        ],
+        "-p": [
+          "[p]roject",
+          "指定 tsconfig 路径"
+        ]
+      },
+      "examples": [
+        [
+          "npx tsc --noEmit",
+          "构建前做全量 TypeScript 类型校验"
+        ]
+      ]
+    },
+    "vite": {
+      "etymology": "[Vite]（法语：快）",
+      "zh": "新一代极速前端开发服务器与构建工具",
+      "flags": {
+        "build": [
+          "build",
+          "生产环境 Rollup 打包"
+        ],
+        "preview": [
+          "preview",
+          "本地预览构建后的 dist 产物"
+        ],
+        "--host": [
+          "host",
+          "暴露到局域网供手机真机调试"
+        ],
+        "--port": [
+          "port",
+          "指定端口"
+        ]
+      },
+      "examples": [
+        [
+          "vite --host 0.0.0.0",
+          "开启局域网访问方便手机真机测试"
+        ]
+      ]
+    },
+    "eslint": {
+      "etymology": "[E]CMA[S]cript [Lint]",
+      "zh": "JS/TS 代码质量与潜在缺陷静态检查工具",
+      "flags": {
+        "--fix": [
+          "fix",
+          "自动修复可修问题"
+        ],
+        "--ext": [
+          "extensions",
+          "指定检查后缀"
+        ]
+      },
+      "examples": [
+        [
+          "npx eslint . --fix",
+          "自动修复前端 Lint 报错"
+        ]
+      ]
+    },
+    "prettier": {
+      "etymology": "[Prettier]",
+      "zh": "前端多语言（JS/TS/CSS/JSON/MD）代码格式化器",
+      "flags": {
+        "--write": [
+          "write",
+          "原地格式化写入（-w）"
+        ],
+        "--check": [
+          "check",
+          "检查是否已格式化（CI 用）"
+        ]
+      },
+      "examples": [
+        [
+          "npx prettier --write 'src/**/*.{ts,tsx,css}'",
+          "一键美化前端源码"
+        ]
+      ]
+    },
+    "vitest": {
+      "etymology": "[Vite] + [test]",
+      "zh": "兼容 Vite 配置的极速前端单元测试框架",
+      "flags": {
+        "run": [
+          "run",
+          "单次运行后退出（非监听）"
+        ],
+        "--coverage": [
+          "coverage",
+          "生成代码覆盖率报告"
+        ],
+        "--ui": [
+          "ui",
+          "启动浏览器测试面板"
+        ]
+      },
+      "examples": [
+        [
+          "npx vitest run --coverage",
+          "CI 单次跑测并统计覆盖率"
+        ]
+      ]
+    },
+    "playwright": {
+      "etymology": "[Playwright]",
+      "zh": "跨浏览器端到端（E2E）自动化测试工具",
+      "flags": {
+        "test": [
+          "test",
+          "运行 E2E 用例"
+        ],
+        "install": [
+          "install",
+          "下载 Chromium/Firefox/WebKit 浏览器"
+        ],
+        "codegen": [
+          "codegen",
+          "录制浏览器操作自动生成测试代码"
+        ],
+        "--headed": [
+          "headed",
+          "显示浏览器窗口观察执行过程"
+        ]
+      },
+      "examples": [
+        [
+          "npx playwright test --headed",
+          "有界面回放 E2E 自动化测试"
+        ]
+      ]
+    },
+    "pm2": {
+      "etymology": "[P]rocess [M]anager [2]",
+      "zh": "Node.js / 任意脚本生产级进程守护、聚类与开机自启管理器",
+      "flags": {
+        "start": [
+          "start",
+          "启动并托管应用"
+        ],
+        "stop": [
+          "stop",
+          "停止应用"
+        ],
+        "restart": [
+          "restart",
+          "重启应用"
+        ],
+        "reload": [
+          "reload",
+          "零停机平滑重载"
+        ],
+        "logs": [
+          "logs",
+          "实时查看日志"
+        ],
+        "list": [
+          "list",
+          "查看全部托管进程状态"
+        ],
+        "save": [
+          "save",
+          "保存当前进程列表用于开机恢复"
+        ],
+        "startup": [
+          "startup",
+          "生成 systemd 开机自启脚本"
+        ],
+        "-i": [
+          "[i]nstances",
+          "集群模式实例数（-i max 自动铺满核）"
+        ],
+        "--name": [
+          "name",
+          "指定进程名称"
+        ]
+      },
+      "examples": [
+        [
+          "pm2 start app.js -i max --name api",
+          "按 CPU 核数启动多实例 Node API"
+        ]
+      ]
+    },
+    "rustc": {
+      "etymology": "[Rust] [c]ompiler",
+      "zh": "Rust 官方原生编译器",
+      "flags": {
+        "-O": [
+          "[O]ptimize",
+          "开启优化编译"
+        ],
+        "-o": [
+          "[o]utput",
+          "指定输出二进制文件名"
+        ],
+        "--edition": [
+          "edition",
+          "指定 Rust 版本规范（如 2024）"
+        ],
+        "--print": [
+          "print",
+          "打印目标三元组/库路径等内部信息"
+        ]
+      },
+      "examples": [
+        [
+          "rustc -O main.rs -o app",
+          "手动优化编译单个 Rust 文件"
+        ]
+      ]
+    },
+    "cargo": {
+      "etymology": "[Cargo]（货物/装运）",
+      "zh": "Rust 官方构建系统、包管理器与测试工具",
+      "flags": {
+        "new": [
+          "new",
+          "创建新 Rust 项目"
+        ],
+        "init": [
+          "init",
+          "在当前目录初始化 Cargo.toml"
+        ],
+        "build": [
+          "build",
+          "编译项目"
+        ],
+        "run": [
+          "run",
+          "编译并运行"
+        ],
+        "check": [
+          "check",
+          "极速语法/类型检查（不生成二进制）"
+        ],
+        "test": [
+          "test",
+          "运行单元/集成测试"
+        ],
+        "clippy": [
+          "clippy",
+          "强力 Lint 代码建议检查"
+        ],
+        "fmt": [
+          "format",
+          "使用 rustfmt 格式化代码"
+        ],
+        "add": [
+          "add",
+          "添加 crates.io 依赖"
+        ],
+        "remove": [
+          "remove",
+          "移除依赖"
+        ],
+        "update": [
+          "update",
+          "更新 Cargo.lock 依赖版本"
+        ],
+        "doc": [
+          "doc",
+          "生成项目 HTML API 文档"
+        ],
+        "clean": [
+          "clean",
+          "删除 target 编译缓存"
+        ],
+        "--release": [
+          "release",
+          "开启 O3 优化编译发布版"
+        ],
+        "--offline": [
+          "offline",
+          "完全离线使用本地缓存构建"
+        ],
+        "--locked": [
+          "locked",
+          "严格按 Cargo.lock 不更新版本"
+        ]
+      },
+      "examples": [
+        [
+          "cargo build --release",
+          "编译带全量优化的发布二进制"
+        ],
+        [
+          "cargo clippy --all-targets",
+          "检查代码与测试中的潜在隐患"
+        ]
+      ]
+    },
+    "rustup": {
+      "etymology": "[Rust] [up]date",
+      "zh": "Rust 工具链（stable/nightly/交叉编译目标）管理器",
+      "flags": {
+        "update": [
+          "update",
+          "升级已安装工具链"
+        ],
+        "target": [
+          "target",
+          "添加交叉编译目标（如 aarch64-unknown-linux-gnu）"
+        ],
+        "component": [
+          "component",
+          "添加 clippy/rustfmt/rust-src 组件"
+        ],
+        "show": [
+          "show",
+          "查看当前激活工具链"
+        ]
+      },
+      "examples": [
+        [
+          "rustup target add wasm32-unknown-unknown",
+          "添加 WebAssembly 编译目标"
+        ]
+      ]
+    },
+    "go": {
+      "etymology": "[Go]lang",
+      "zh": "Go 语言官方全能工具链（构建/测试/格式化/模块管理）",
+      "flags": {
+        "run": [
+          "run",
+          "编译并直接运行"
+        ],
+        "build": [
+          "build",
+          "编译生成单文件静态二进制"
+        ],
+        "test": [
+          "test",
+          "运行测试（常用 ./...）"
+        ],
+        "mod": [
+          "mod",
+          "管理 go.mod 依赖（go mod tidy）"
+        ],
+        "get": [
+          "get",
+          "添加/升级依赖包"
+        ],
+        "fmt": [
+          "fmt",
+          "格式化 Go 源码"
+        ],
+        "vet": [
+          "vet",
+          "静态检查常见逻辑错误"
+        ],
+        "install": [
+          "install",
+          "编译安装 CLI 到 $GOPATH/bin"
+        ],
+        "-v": [
+          "[v]erbose",
+          "详细输出"
+        ],
+        "-o": [
+          "[o]utput",
+          "指定输出文件名"
+        ],
+        "-race": [
+          "race detector",
+          "开启数据竞态检测器"
+        ]
+      },
+      "examples": [
+        [
+          "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o app .",
+          "交叉编译纯静态 Linux 二进制"
+        ]
+      ]
+    },
+    "gcc": {
+      "etymology": "[G]NU [C] [C]ompiler",
+      "zh": "Linux 最核心的 C 语言编译器",
+      "flags": {
+        "-o": [
+          "[o]utput",
+          "指定输出可执行文件"
+        ],
+        "-O2": [
+          "[O]ptimize 2",
+          "常用生产优化级别"
+        ],
+        "-O3": [
+          "[O]ptimize 3",
+          "激进性能优化"
+        ],
+        "-g": [
+          "debu[g] info",
+          "写入调试符号（供 gdb 使用）"
+        ],
+        "-Wall": [
+          "[W]arn [all]",
+          "开启全部常用编译警告"
+        ],
+        "-Wextra": [
+          "extra warnings",
+          "开启更严格警告"
+        ],
+        "-I": [
+          "[I]nclude dir",
+          "添加头文件搜索路径"
+        ],
+        "-L": [
+          "[L]ibrary dir",
+          "添加库文件搜索路径"
+        ],
+        "-l": [
+          "[l]ink lib",
+          "链接共享库（如 -lpthread -lm）"
+        ],
+        "-c": [
+          "[c]ompile only",
+          "只编译成 .o 目标文件不链接"
+        ],
+        "-shared": [
+          "shared lib",
+          "生成 .so 动态库"
+        ],
+        "-fPIC": [
+          "Position Independent",
+          "位置无关代码（编译动态库必加）"
+        ]
+      },
+      "examples": [
+        [
+          "gcc -O2 -Wall -Wextra main.c -o app -lpthread",
+          "带警告和线程库编译 C 程序"
+        ]
+      ]
+    },
+    "g++": {
+      "etymology": "[G]NU C[++] Compiler",
+      "zh": "GNU C++ 语言编译器",
+      "flags": {
+        "-std=c++20": [
+          "standard C++20",
+          "指定 C++20 标准"
+        ],
+        "-O2": [
+          "[O]ptimize 2",
+          "生产优化"
+        ],
+        "-g": [
+          "debu[g]",
+          "包含调试符号"
+        ],
+        "-Wall": [
+          "[W]arn all",
+          "开启警告"
+        ],
+        "-o": [
+          "[o]utput",
+          "指定输出文件"
+        ]
+      },
+      "examples": [
+        [
+          "g++ -std=c++20 -O2 -Wall main.cpp -o app",
+          "编译现代 C++20 程序"
+        ]
+      ]
+    },
+    "clang": {
+      "etymology": "[C] [lang]uage (LLVM)",
+      "zh": "LLVM 体系的高速 C/C++ 编译器，报错提示极友好",
+      "flags": {
+        "-O2": [
+          "optimize",
+          "优化级别 2"
+        ],
+        "-fsanitize=address": [
+          "ASan",
+          "启用内存越界/泄漏消毒器检测"
+        ],
+        "-o": [
+          "output",
+          "指定输出文件"
+        ]
+      },
+      "examples": [
+        [
+          "clang -g -fsanitize=address main.c -o app",
+          "编译带 AddressSanitizer 内存检测的程序"
+        ]
+      ]
+    },
+    "make": {
+      "etymology": "[make]",
+      "zh": "按 Makefile 依赖规则自动化增量构建的工具",
+      "flags": {
+        "-j": [
+          "[j]obs",
+          "并行编译任务数（常用 -j$(nproc)）"
+        ],
+        "-f": [
+          "[f]ile",
+          "指定非默认 Makefile 路径"
+        ],
+        "-n": [
+          "dry-run",
+          "只打印将执行的命令不实际运行"
+        ],
+        "-C": [
+          "[C]hange dir",
+          "先切换目录再执行 make"
+        ]
+      },
+      "examples": [
+        [
+          "make -j$(nproc)",
+          "打满全部 CPU 核心加速编译"
+        ]
+      ]
+    },
+    "cmake": {
+      "etymology": "[C]ross-platform [Make]",
+      "zh": "跨平台 C/C++ 项目构建脚本生成器",
+      "flags": {
+        "-S": [
+          "[S]ource dir",
+          "源码根目录"
+        ],
+        "-B": [
+          "[B]uild dir",
+          "构建产物目录"
+        ],
+        "-G": [
+          "[G]enerator",
+          "指定后端生成器（如 Ninja）"
+        ],
+        "-D": [
+          "[D]efine var",
+          "传入构建变量（如 -DCMAKE_BUILD_TYPE=Release）"
+        ],
+        "--build": [
+          "build",
+          "调用底层生成器执行编译"
+        ],
+        "--install": [
+          "install",
+          "执行安装目标"
+        ]
+      },
+      "examples": [
+        [
+          "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build",
+          "用 Ninja 快速构建 Release 版"
+        ]
+      ]
+    },
+    "ninja": {
+      "etymology": "[Ninja]",
+      "zh": "专为极致增量构建速度设计的底层构建执行器",
+      "flags": {
+        "-C": [
+          "[C]hange dir",
+          "指定构建目录"
+        ],
+        "-j": [
+          "[j]obs",
+          "并发数"
+        ],
+        "-v": [
+          "[v]erbose",
+          "打印完整编译命令"
+        ]
+      },
+      "examples": [
+        [
+          "ninja -C build",
+          "执行 Ninja 增量编译"
+        ]
+      ]
+    },
+    "gdb": {
+      "etymology": "[G]NU [D]e[b]ugger",
+      "zh": "C/C++/Rust 原生程序断点调试与崩溃 Core 栈分析器",
+      "flags": {
+        "-ex": [
+          "[ex]ecute",
+          "启动后自动执行的 gdb 命令（如 bt）"
+        ],
+        "--args": [
+          "args",
+          "向被调试程序传递命令行参数"
+        ],
+        "-p": [
+          "[p]id",
+          "附着到正在运行的进程"
+        ],
+        "-batch": [
+          "batch",
+          "非交互批处理模式"
+        ]
+      },
+      "examples": [
+        [
+          "gdb -batch -ex 'bt full' ./app core",
+          "非交互打印崩溃转储完整调用栈"
+        ]
+      ]
+    },
+    "valgrind": {
+      "etymology": "[Val]halla + [grind]",
+      "zh": "C/C++ 内存泄漏、越界读写与未初始化内存检测神器",
+      "flags": {
+        "--leak-check=full": [
+          "leak check",
+          "详细追踪每一处内存泄漏源头"
+        ],
+        "--show-leak-kinds=all": [
+          "all leaks",
+          "报告所有类型泄漏"
+        ],
+        "--track-origins=yes": [
+          "track origins",
+          "追踪未初始化值来源"
+        ]
+      },
+      "examples": [
+        [
+          "valgrind --leak-check=full ./app",
+          "排查程序是否存在内存泄漏"
+        ]
+      ]
+    },
+    "objdump": {
+      "etymology": "[obj]ect [dump]",
+      "zh": "反汇编并查看目标文件/可执行文件的机器码与段信息",
+      "flags": {
+        "-d": [
+          "[d]isassemble",
+          "反汇编代码段"
+        ],
+        "-S": [
+          "[S]ource",
+          "混排 C/C++ 源码与汇编"
+        ],
+        "-h": [
+          "[h]eaders",
+          "显示各 ELF 节头摘要"
+        ]
+      },
+      "examples": [
+        [
+          "objdump -dS ./app | head -n 50",
+          "源码对照查看反汇编指令"
+        ]
+      ]
+    },
+    "readelf": {
+      "etymology": "[read] [ELF]",
+      "zh": "深度解析 Linux ELF 二进制文件头、符号表与动态段",
+      "flags": {
+        "-h": [
+          "[h]eader",
+          "查看 ELF 文件头与架构"
+        ],
+        "-d": [
+          "[d]ynamic",
+          "查看动态库 NEEDED 依赖"
+        ],
+        "-s": [
+          "[s]ymbols",
+          "查看符号表"
+        ],
+        "-S": [
+          "[S]ections",
+          "查看段表"
+        ]
+      },
+      "examples": [
+        [
+          "readelf -d ./app | grep NEEDED",
+          "列出二进制直接依赖的共享库"
+        ]
+      ]
+    },
+    "nm": {
+      "etymology": "[n]a[m]e list",
+      "zh": "列出目标文件或动态库导出/引用的函数符号",
+      "flags": {
+        "-D": [
+          "[D]ynamic",
+          "查看动态符号（针对 .so）"
+        ],
+        "-C": [
+          "[C]++ demangle",
+          "还原 C++ 混淆后的可读函数名"
+        ],
+        "-u": [
+          "[u]ndefined",
+          "仅列出未定义外部依赖符号"
+        ]
+      },
+      "examples": [
+        [
+          "nm -DC libfoo.so | grep ' T '",
+          "查看动态库对外导出的 C++ 函数"
+        ]
+      ]
+    },
+    "java": {
+      "etymology": "[Java]",
+      "zh": "JVM 运行时启动器",
+      "flags": {
+        "-jar": [
+          "JAR",
+          "运行打包好的 .jar 应用"
+        ],
+        "-cp": [
+          "classpath",
+          "指定类路径"
+        ],
+        "-Xmx": [
+          "max heap",
+          "设置最大堆内存（如 -Xmx2g）"
+        ],
+        "-Xms": [
+          "start heap",
+          "设置初始堆内存（如 -Xms512m）"
+        ],
+        "-D": [
+          "property",
+          "设置系统属性 -Dkey=val"
+        ],
+        "-version": [
+          "version",
+          "打印 JVM 版本"
+        ]
+      },
+      "examples": [
+        [
+          "java -Xms512m -Xmx2g -jar app.jar",
+          "限制堆内存启动 Spring Boot 服务"
+        ]
+      ]
+    },
+    "javac": {
+      "etymology": "[Java] [c]ompiler",
+      "zh": "Java 源码编译器（生成 .class 字节码）",
+      "flags": {
+        "-d": [
+          "[d]estination",
+          "指定 .class 输出目录"
+        ],
+        "-encoding": [
+          "encoding",
+          "指定源文件编码（UTF-8）"
+        ]
+      },
+      "examples": [
+        [
+          "javac -encoding UTF-8 -d out Main.java",
+          "编译 UTF-8 源码到 out 目录"
+        ]
+      ]
+    },
+    "mvn": {
+      "etymology": "[M]a[v]e[n]",
+      "zh": "Java 经典项目构建与依赖管理工具",
+      "flags": {
+        "clean": [
+          "clean",
+          "删除 target 目录"
+        ],
+        "package": [
+          "package",
+          "编译测试并打包 JAR/WAR"
+        ],
+        "install": [
+          "install",
+          "打包并安装到本地 .m2 仓库"
+        ],
+        "-DskipTests": [
+          "skip tests",
+          "打包时跳过单元测试执行"
+        ],
+        "-o": [
+          "[o]ffline",
+          "离线模式构建"
+        ]
+      },
+      "examples": [
+        [
+          "mvn clean package -DskipTests",
+          "快速打生产包跳过测试"
+        ]
+      ]
+    },
+    "gradle": {
+      "etymology": "[Gradle]",
+      "zh": "Android 与现代 Java/Kotlin 灵活构建工具",
+      "flags": {
+        "build": [
+          "build",
+          "执行完整编译测试与打包"
+        ],
+        "clean": [
+          "clean",
+          "清理 build 目录"
+        ],
+        "--no-daemon": [
+          "no daemon",
+          "不留后台守护进程（CI 省内存）"
+        ],
+        "--offline": [
+          "offline",
+          "离线构建"
+        ]
+      },
+      "examples": [
+        [
+          "./gradlew assembleRelease",
+          "打包 Android Release APK"
+        ]
+      ]
+    },
+    "adb": {
+      "etymology": "[A]ndroid [D]ebug [B]ridge",
+      "zh": "Android 真机/模拟器连接、安装、传文件与日志调试神器",
+      "flags": {
+        "devices": [
+          "devices",
+          "列出所有已连接设备与状态"
+        ],
+        "shell": [
+          "shell",
+          "进入设备 Linux Shell"
+        ],
+        "install": [
+          "install",
+          "安装 APK（-r 覆盖保留数据）"
+        ],
+        "uninstall": [
+          "uninstall",
+          "按包名卸载应用"
+        ],
+        "push": [
+          "push",
+          "电脑 → 手机 传文件"
+        ],
+        "pull": [
+          "pull",
+          "手机 → 电脑 拉文件"
+        ],
+        "logcat": [
+          "logcat",
+          "实时查看 Android 系统与应用日志"
+        ],
+        "connect": [
+          "connect",
+          "通过 Wi-Fi TCP/IP 无线调试连接"
+        ],
+        "forward": [
+          "forward",
+          "端口转发"
+        ],
+        "-s": [
+          "[s]erial",
+          "多设备时指定目标序列号"
+        ],
+        "-r": [
+          "[r]einstall",
+          "覆盖安装保留应用数据"
+        ]
+      },
+      "examples": [
+        [
+          "adb install -r app-release.apk",
+          "覆盖安装保留数据"
+        ],
+        [
+          "adb logcat -s Unity:V",
+          "只过滤查看 Unity 游戏运行日志"
+        ]
+      ]
+    },
+    "fastboot": {
+      "etymology": "[fast] + [boot]",
+      "zh": "Android Bootloader 底层刷机与分区镜像写入工具",
+      "flags": {
+        "devices": [
+          "devices",
+          "查看处于 fastboot 模式的设备"
+        ],
+        "flash": [
+          "flash",
+          "刷入分区镜像（boot/recovery/system）"
+        ],
+        "reboot": [
+          "reboot",
+          "重启设备"
+        ]
+      },
+      "examples": [
+        [
+          "fastboot devices",
+          "确认设备已进入 Bootloader 连接状态"
+        ]
+      ]
+    },
+    "scrcpy": {
+      "etymology": "[scr]een [c]o[py]",
+      "zh": "超低延迟免 Root 的 Android 手机投屏与键鼠控制工具",
+      "flags": {
+        "-m": [
+          "[m]ax size",
+          "限制长边分辨率（如 -m 1080 提速）"
+        ],
+        "-b": [
+          "[b]it-rate",
+          "设置视频码率（如 -b 8M）"
+        ],
+        "-S": [
+          "turn [S]creen off",
+          "熄灭手机屏幕但电脑照常操作"
+        ],
+        "-w": [
+          "stay a[w]ake",
+          "连接期间保持手机常亮"
+        ],
+        "--record": [
+          "record",
+          "投屏同时录制成 MP4"
+        ]
+      },
+      "examples": [
+        [
+          "scrcpy -Sw -m 1280",
+          "手机熄屏常亮并流畅投屏到电脑"
+        ]
+      ]
+    },
+    "flutter": {
+      "etymology": "[Flutter]",
+      "zh": "Google 跨平台 UI 框架（Android/iOS/Desktop/Web）CLI",
+      "flags": {
+        "doctor": [
+          "doctor",
+          "一键体检 SDK/环境缺失项"
+        ],
+        "run": [
+          "run",
+          "调试运行并支持热重载"
+        ],
+        "build": [
+          "build",
+          "打包 APK/IPA/Linux/Web"
+        ],
+        "pub": [
+          "pub",
+          "管理依赖（flutter pub get）"
+        ],
+        "clean": [
+          "clean",
+          "清理构建缓存"
+        ]
+      },
+      "examples": [
+        [
+          "flutter doctor -v",
+          "详查跨平台编译环境依赖状态"
+        ]
+      ]
+    },
+    "gh": {
+      "etymology": "[G]it[H]ub CLI",
+      "zh": "在终端直接管理 GitHub 仓库、PR、Issue 与 Actions 的官方工具",
+      "flags": {
+        "auth": [
+          "auth",
+          "登录/检查认证状态（gh auth status）"
+        ],
+        "repo": [
+          "repo",
+          "创建/克隆/查看仓库"
+        ],
+        "pr": [
+          "pull request",
+          "创建/查看/合并 PR"
+        ],
+        "issue": [
+          "issue",
+          "查看/新建 Issue"
+        ],
+        "run": [
+          "workflow run",
+          "查看/重跑 GitHub Actions 流水线"
+        ],
+        "release": [
+          "release",
+          "发布版本与上传附件"
+        ],
+        "--public": [
+          "public",
+          "创建公开仓库"
+        ],
+        "--private": [
+          "private",
+          "创建私有仓库"
+        ]
+      },
+      "examples": [
+        [
+          "gh repo create easy-terminal --public --source=. --push",
+          "一键建仓并推送当前目录代码"
+        ]
+      ]
+    },
+    "glab": {
+      "etymology": "[G]it[Lab] CLI",
+      "zh": "GitLab 官方终端 CLI（MR/Issue/CI 流水线）",
+      "flags": {
+        "mr": [
+          "merge request",
+          "管理合并请求"
+        ],
+        "ci": [
+          "CI",
+          "查看 CI 管道日志"
+        ]
+      },
+      "examples": [
+        [
+          "glab mr list",
+          "列出当前仓库待处理的合并请求"
+        ]
+      ]
+    },
+    "git-lfs": {
+      "etymology": "[Git] [L]arge [F]ile [S]torage",
+      "zh": "用指针管理 Git 中的大模型/贴图/音视频大文件",
+      "flags": {
+        "install": [
+          "install",
+          "在本地启用 LFS 钩子"
+        ],
+        "track": [
+          "track",
+          "追踪某后缀大文件（如 '*.pak'）"
+        ],
+        "pull": [
+          "pull",
+          "拉取真正的大文件内容"
+        ],
+        "ls-files": [
+          "ls-files",
+          "列出受 LFS 管理的文件"
+        ]
+      },
+      "examples": [
+        [
+          "git lfs track '*.uasset' '*.pak'",
+          "避免 UE 资产直接塞爆 Git 仓库"
+        ]
+      ]
+    },
+    "fd": {
+      "etymology": "[f]in[d] (fast rust)",
+      "zh": "比 find 更快更人性化、默认忽略 .gitignore 的文件查找工具",
+      "flags": {
+        "-e": [
+          "[e]xtension",
+          "按扩展名过滤（如 -e rs）"
+        ],
+        "-t": [
+          "[t]ype",
+          "按类型过滤（f 文件 / d 目录）"
+        ],
+        "-H": [
+          "[H]idden",
+          "包括隐藏文件"
+        ],
+        "-I": [
+          "no-[I]gnore",
+          "不忽略 .gitignore 里排除的文件"
+        ],
+        "-x": [
+          "e[x]ec",
+          "对每个结果并行执行命令"
+        ]
+      },
+      "examples": [
+        [
+          "fd -e json -H",
+          "秒搜包括隐藏目录在内的全部 JSON 文件"
+        ]
+      ]
+    },
+    "bat": {
+      "etymology": "[bat] (cat with wings)",
+      "zh": "带语法高亮、行号与 Git 变更标记的现代版 cat",
+      "flags": {
+        "-n": [
+          "[n]umber",
+          "仅显示行号无边框"
+        ],
+        "-p": [
+          "[p]lain",
+          "纯高亮不显示边框行号"
+        ],
+        "--paging": [
+          "paging",
+          "控制是否分页（never/always/auto）"
+        ]
+      },
+      "examples": [
+        [
+          "bat --paging=never src/main.rs",
+          "直接彩色高亮打印源码不进分页"
+        ]
+      ]
+    },
+    "eza": {
+      "etymology": "[eza] (modern ls)",
+      "zh": "带图标、颜色、树形与 Git 状态显示的现代版 ls（exa 继任）",
+      "flags": {
+        "-l": [
+          "[l]ong",
+          "详细列表视图"
+        ],
+        "-a": [
+          "[a]ll",
+          "显示隐藏文件"
+        ],
+        "--tree": [
+          "tree",
+          "树状展开目录"
+        ],
+        "--icons": [
+          "icons",
+          "显示文件类型图标"
+        ],
+        "--git": [
+          "git",
+          "标出文件 Git 修改状态"
+        ]
+      },
+      "examples": [
+        [
+          "eza -la --icons --git",
+          "带图标和 Git 状态的清爽目录清单"
+        ]
+      ]
+    },
+    "fzf": {
+      "etymology": "[f]u[z]zy [f]inder",
+      "zh": "通用终端模糊搜索过滤器",
+      "flags": {
+        "-m": [
+          "[m]ulti",
+          "允许 Tab 多选"
+        ],
+        "--preview": [
+          "preview",
+          "右侧实时预览命令输出"
+        ]
+      },
+      "examples": [
+        [
+          "history | fzf",
+          "模糊检索历史命令"
+        ]
+      ]
+    },
+    "lazygit": {
+      "etymology": "[lazy] + [git]",
+      "zh": "轻量高效的终端 Git 可视化操作面板",
+      "flags": {},
+      "examples": [
+        [
+          "lazygit",
+          "在当前仓库打开 Git 快捷操作界面"
+        ]
+      ]
+    },
+    "hyperfine": {
+      "etymology": "[hyper] + [fine]",
+      "zh": "命令行程序的统计学基准测速对比工具（Rust）",
+      "flags": {
+        "--warmup": [
+          "warmup",
+          "预热次数（消除冷磁盘缓存干扰）"
+        ],
+        "-r": [
+          "[r]uns",
+          "正式运行采样次数"
+        ],
+        "-i": [
+          "[i]gnore-failure",
+          "忽略非零退出码"
+        ]
+      },
+      "examples": [
+        [
+          "hyperfine --warmup 5 'lx-py tar -xzvf' 'lx tar -xzvf'",
+          "科学对比 Python 与 Rust 启动耗时"
+        ]
+      ]
+    },
+    "just": {
+      "etymology": "[just] run it",
+      "zh": "语法比 Make 更清爽的项目命令任务运行器（justfile）",
+      "flags": {
+        "--list": [
+          "list",
+          "列出当前项目所有可用任务"
+        ]
+      },
+      "examples": [
+        [
+          "just --list",
+          "查看项目封装好的快捷命令清单"
+        ]
+      ]
+    },
+    "direnv": {
+      "etymology": "[dir]ectory [env]",
+      "zh": "进入目录自动加载 .envrc 环境变量、离开自动卸载",
+      "flags": {
+        "allow": [
+          "allow",
+          "信任并激活当前目录 .envrc"
+        ],
+        "deny": [
+          "deny",
+          "撤销信任"
+        ]
+      },
+      "examples": [
+        [
+          "direnv allow",
+          "允许当前项目目录自动注入环境变量"
+        ]
+      ]
+    },
+    "nvm": {
+      "etymology": "[N]ode [V]ersion [M]anager",
+      "zh": "多版本 Node.js 快速切换工具",
+      "flags": {
+        "install": [
+          "install",
+          "下载安装指定版本（如 --lts）"
+        ],
+        "use": [
+          "use",
+          "切换到指定版本"
+        ],
+        "ls": [
+          "ls",
+          "列出本地已安装的 Node 版本"
+        ]
+      },
+      "examples": [
+        [
+          "nvm install --lts && nvm use --lts",
+          "安装并切到最新长期支持版 Node"
+        ]
+      ]
+    },
+    "mise": {
+      "etymology": "[mise]-en-place",
+      "zh": "统一管理 Node/Python/Rust/Go/Java 多版本的极速工具（asdf 替代）",
+      "flags": {
+        "use": [
+          "use",
+          "安装并写入项目 .mise.toml 版本锁"
+        ],
+        "install": [
+          "install",
+          "安装配置文件中的全部运行时"
+        ],
+        "ls": [
+          "list",
+          "列出已安装的所有工具版本"
+        ]
+      },
+      "examples": [
+        [
+          "mise use node@22 python@3.12",
+          "为当前目录锁定多语言版本"
+        ]
+      ]
+    }
+  }
+}

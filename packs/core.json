@@ -909,6 +909,62 @@
         "-C": [
           "[C]ontext",
           "顺便把匹配行上下各 N 行上下文一起打印出来（还有 -B Before 前几行、-A After 后几行）"
+        ],
+        "-R": [
+          "dereference [R]ecursive",
+          "递归搜索并跟随符号链接"
+        ],
+        "-P": [
+          "[P]erl regex",
+          "启用 PCRE 正则（支持 \\d、前瞻等）"
+        ],
+        "-o": [
+          "[o]nly-matching",
+          "只打印命中的片段而不是整行"
+        ],
+        "-c": [
+          "[c]ount",
+          "只统计匹配行数"
+        ],
+        "-L": [
+          "files-without-match",
+          "只列出不包含匹配项的文件名"
+        ],
+        "-x": [
+          "line-regexp",
+          "仅匹配整行完全一致"
+        ],
+        "-A": [
+          "[A]fter context",
+          "同时显示匹配行之后 N 行"
+        ],
+        "-B": [
+          "[B]efore context",
+          "同时显示匹配行之前 N 行"
+        ],
+        "-q": [
+          "[q]uiet",
+          "静默模式，仅用退出码判断是否存在"
+        ],
+        "--include": [
+          "include glob",
+          "只搜索符合通配符的文件"
+        ],
+        "--exclude": [
+          "exclude glob",
+          "跳过符合通配符的文件"
+        ],
+        "--exclude-dir": [
+          "exclude dir",
+          "跳过指定目录（如 .git / node_modules）"
+        ],
+        "--color": [
+          "color",
+          "高亮显示命中关键词"
+        ],
+        "--line-buffered": [
+          "line buffered",
+          "逐行刷新输出（实时管道 tail -f 常用）"
         ]
       },
       "examples": [
@@ -1003,6 +1059,78 @@
         "-delete": [
           "[Delete]",
           "直接删除前面条件匹配到的文件（务必先不加 -delete 跑一遍看准列表再加！）"
+        ],
+        "-exec": [
+          "execute",
+          "对每个匹配文件执行后续命令（以 \\; 结尾）"
+        ],
+        "-execdir": [
+          "execute in dir",
+          "在文件所在目录执行命令（更安全）"
+        ],
+        "-ok": [
+          "ok (confirm)",
+          "执行命令前逐个询问确认"
+        ],
+        "-print": [
+          "print",
+          "打印匹配路径"
+        ],
+        "-print0": [
+          "print NUL",
+          "用 \\0 分隔结果（配合 xargs -0 防空格）"
+        ],
+        "-prune": [
+          "prune",
+          "剪枝跳过整个目录不递归进去"
+        ],
+        "-path": [
+          "path",
+          "按完整路径通配符匹配"
+        ],
+        "-regex": [
+          "regex",
+          "按正则表达式匹配完整路径"
+        ],
+        "-perm": [
+          "permissions",
+          "按文件权限位筛选"
+        ],
+        "-user": [
+          "user",
+          "按文件所有者筛选"
+        ],
+        "-group": [
+          "group",
+          "按所属组筛选"
+        ],
+        "-empty": [
+          "empty",
+          "筛选空文件或空目录"
+        ],
+        "-mindepth": [
+          "min depth",
+          "最小递归深度"
+        ],
+        "-mmin": [
+          "modified minutes",
+          "按最近 N 分钟修改筛选"
+        ],
+        "-newer": [
+          "newer than",
+          "比指定参考文件更新的文件"
+        ],
+        "-not": [
+          "logical NOT",
+          "逻辑取反（等价于 !）"
+        ],
+        "-o": [
+          "logical [o]r",
+          "逻辑或条件"
+        ],
+        "-a": [
+          "logical [a]nd",
+          "逻辑与条件"
         ]
       },
       "examples": [
@@ -1017,6 +1145,18 @@
         [
           "find ./logs -name '*.log' -mtime +7",
           "找出 logs 目录下超过 7 天未修改的旧日志"
+        ],
+        [
+          "find . -name '*.log' -mtime +7 -delete",
+          "删除 7 天前的旧日志文件"
+        ],
+        [
+          "find . -type f -name '*.py' -print0 | xargs -0 wc -l",
+          "安全统计含空格路径的 Python 行数"
+        ],
+        [
+          "find . -path ./node_modules -prune -o -name '*.ts' -print",
+          "跳过 node_modules 查找所有 ts 文件"
         ]
       ]
     },
@@ -1086,6 +1226,10 @@
         "-v": [
           "[V]ariable",
           "从外部向 awk 脚本里传入变量值"
+        ],
+        "-f": [
+          "program [f]ile",
+          "从文件读取 awk 脚本"
         ]
       },
       "examples": [
@@ -1125,6 +1269,18 @@
         "-e": [
           "[E]xpression",
           "串联执行多条编辑指令"
+        ],
+        "-r": [
+          "extended [r]egex",
+          "GNU 扩展正则模式"
+        ],
+        "-f": [
+          "script [f]ile",
+          "从文件加载 sed 脚本"
+        ],
+        "-z": [
+          "null-data",
+          "按 \\0 分隔记录（可跨行替换）"
         ]
       },
       "examples": [
@@ -1269,6 +1425,22 @@
         "-P": [
           "max-[P]rocs",
           "开启多进程并行加速执行（如 -P 8 八核并行压缩/转换！）"
+        ],
+        "-n": [
+          "max-args",
+          "每次调用命令最多传 N 个参数"
+        ],
+        "-d": [
+          "delimiter",
+          "自定义输入分隔符"
+        ],
+        "-r": [
+          "no-run-if-empty",
+          "输入为空时不执行命令"
+        ],
+        "-t": [
+          "trace / print",
+          "执行前先把完整命令打印到 stderr"
         ]
       },
       "examples": [
@@ -1325,6 +1497,38 @@
         "-c": [
           "[C]ompact-output",
           "压缩成单行紧凑 JSON"
+        ],
+        "-s": [
+          "[s]lurp",
+          "把多条 JSON 读取合并为一个数组"
+        ],
+        "-n": [
+          "[n]ull input",
+          "不读取输入（用来从零构造 JSON）"
+        ],
+        "-e": [
+          "[e]xit-status",
+          "结果为 false/null 时返回非零退出码"
+        ],
+        "-S": [
+          "[S]ort keys",
+          "按键名字母序排序输出"
+        ],
+        "--arg": [
+          "string arg",
+          "注入字符串变量（$name）"
+        ],
+        "--argjson": [
+          "JSON arg",
+          "注入 JSON 类型变量"
+        ],
+        "--rawfile": [
+          "raw file",
+          "把文件内容作为字符串注入变量"
+        ],
+        "--tab": [
+          "tab indent",
+          "使用 Tab 缩进"
         ]
       },
       "examples": [
@@ -1383,6 +1587,46 @@
         "-C": [
           "[C]hange-directory",
           "解压到指定的目标文件夹（大写 -C，相当于先 cd 过去再解包）"
+        ],
+        "-p": [
+          "[p]reserve permissions",
+          "解包时保留原有文件权限"
+        ],
+        "-k": [
+          "[k]eep old files",
+          "解包时不覆盖已存在的同名文件"
+        ],
+        "-T": [
+          "files-from",
+          "从指定文本文件读取待打包路径清单"
+        ],
+        "-r": [
+          "append ([r]eplace)",
+          "向已有未压缩 tar 包追加文件"
+        ],
+        "--exclude": [
+          "exclude",
+          "排除匹配的文件或目录"
+        ],
+        "--strip-components": [
+          "strip components",
+          "解包时剥离前 N 层顶层目录"
+        ],
+        "--numeric-owner": [
+          "numeric owner",
+          "保留数字 UID/GID（跨机器备份常用）"
+        ],
+        "--zstd": [
+          "Zstandard",
+          "使用极速高压缩比 zstd 算法"
+        ],
+        "--one-file-system": [
+          "one filesystem",
+          "不跨挂载点打包"
+        ],
+        "--totals": [
+          "totals",
+          "结束后输出总读写字节数"
         ]
       },
       "examples": [
@@ -1397,6 +1641,14 @@
         [
           "tar -czvf backup.tar.gz ./project",
           "把 project 目录打包并用 gzip 压缩成 backup.tar.gz"
+        ],
+        [
+          "tar --exclude='node_modules' --exclude='.git' -czvf app.tar.gz .",
+          "排除依赖与 Git 目录后打包"
+        ],
+        [
+          "tar -xzf release.tar.gz -C /opt/app --strip-components=1",
+          "剥离顶层目录直接解压到目标路径"
         ]
       ]
     },
@@ -1540,6 +1792,14 @@
         "777": [
           "rwxrwxrwx (ALL OPEN)",
           "⚠️ 所有人皆可读写执行，极不安全，排障也尽量别用！"
+        ],
+        "-c": [
+          "[c]hanges",
+          "仅打印实际发生改变的条目"
+        ],
+        "--reference": [
+          "reference file",
+          "直接照抄另一个文件的权限"
         ]
       },
       "examples": [
@@ -1976,6 +2236,82 @@
         "--user": [
           "[User] instance",
           "管理当前用户自己的后台服务（无需 sudo）"
+        ],
+        "reload": [
+          "reload",
+          "平滑重载配置不中断服务"
+        ],
+        "reload-or-restart": [
+          "reload or restart",
+          "优先重载，不支持则重启"
+        ],
+        "daemon-reload": [
+          "daemon reload",
+          "修改 .service 文件后重新加载单元配置"
+        ],
+        "is-active": [
+          "is active",
+          "检查服务当前是否正在运行"
+        ],
+        "is-enabled": [
+          "is enabled",
+          "检查服务是否开机自启"
+        ],
+        "is-failed": [
+          "is failed",
+          "检查服务是否处于失败状态"
+        ],
+        "list-units": [
+          "list units",
+          "列出当前加载的服务单元"
+        ],
+        "list-unit-files": [
+          "list unit files",
+          "列出所有单元文件与开机自启状态"
+        ],
+        "list-timers": [
+          "list timers",
+          "查看 systemd 定时器计划任务"
+        ],
+        "mask": [
+          "mask",
+          "彻底屏蔽服务（防止被手动或依赖拉起）"
+        ],
+        "unmask": [
+          "unmask",
+          "解除屏蔽"
+        ],
+        "cat": [
+          "cat",
+          "查看单元配置文件内容"
+        ],
+        "edit": [
+          "edit",
+          "用 override 片段安全覆写单元配置"
+        ],
+        "show": [
+          "show",
+          "输出单元的底层属性键值对"
+        ],
+        "reset-failed": [
+          "reset failed",
+          "清除 failed 标记状态"
+        ],
+        "--now": [
+          "now",
+          "enable/disable 的同时立即启动/停止"
+        ],
+        "--no-pager": [
+          "no pager",
+          "直接输出到终端，不进 less 分页"
+        ],
+        "--failed": [
+          "failed",
+          "仅显示失败状态的单元"
+        ],
+        "--type": [
+          "type",
+          "过滤单元类型（如 service/timer/socket）"
         ]
       },
       "examples": [
@@ -2023,6 +2359,46 @@
         "-p": [
           "[P]riority",
           "按严重级别过滤（如 `-p err` 只看错误及以上，过滤掉普通废话）"
+        ],
+        "-n": [
+          "li[n]es",
+          "只显示最近 N 条日志"
+        ],
+        "-x": [
+          "e[x]plain",
+          "附带错误说明目录文本"
+        ],
+        "-k": [
+          "[k]ernel",
+          "仅查看内核日志（替代 dmesg）"
+        ],
+        "--since": [
+          "since time",
+          "起始时间（如 '1 hour ago' / '2026-01-01'）"
+        ],
+        "--until": [
+          "until time",
+          "结束时间"
+        ],
+        "--no-pager": [
+          "no pager",
+          "不分页直接打印"
+        ],
+        "--disk-usage": [
+          "disk usage",
+          "查看日志占用磁盘空间"
+        ],
+        "--vacuum-time": [
+          "vacuum time",
+          "清理超过指定时间的旧日志"
+        ],
+        "--vacuum-size": [
+          "vacuum size",
+          "将日志总量压缩到指定大小以内"
+        ],
+        "-o": [
+          "output format",
+          "输出格式（json/short-iso/cat）"
         ]
       },
       "examples": [
@@ -2400,6 +2776,22 @@
         "-a": [
           "[A]ll",
           "同时显示监听中和已建立连接（ESTAB / TIME-WAIT）的所有套接字"
+        ],
+        "-x": [
+          "uni[x]",
+          "只看 Unix Domain Socket"
+        ],
+        "-s": [
+          "[s]ummary",
+          "打印全局套接字统计汇总"
+        ],
+        "-H": [
+          "no [H]eader",
+          "隐藏表头（方便脚本处理）"
+        ],
+        "-K": [
+          "[K]ill",
+          "强制关闭匹配的套接字（需 root）"
         ]
       },
       "examples": [
@@ -2477,6 +2869,50 @@
         "r": [
           "[R]oute",
           "查看默认网关与路由表"
+        ],
+        "addr": [
+          "address",
+          "查看或管理网卡 IP 地址（简写 a）"
+        ],
+        "link": [
+          "link",
+          "查看/启停网卡与修改 MTU（简写 l）"
+        ],
+        "route": [
+          "route",
+          "查看或操作内核路由表（简写 r）"
+        ],
+        "neigh": [
+          "neighbor (ARP)",
+          "查看 ARP/邻居缓存表（简写 n）"
+        ],
+        "rule": [
+          "rule",
+          "策略路由规则"
+        ],
+        "netns": [
+          "network namespace",
+          "管理容器/虚拟网络命名空间"
+        ],
+        "tuntap": [
+          "TUN/TAP",
+          "管理虚拟网卡设备"
+        ],
+        "-4": [
+          "IPv4",
+          "只显示 IPv4 信息"
+        ],
+        "-6": [
+          "IPv6",
+          "只显示 IPv6 信息"
+        ],
+        "-s": [
+          "statistics",
+          "显示收发包与错误计数统计"
+        ],
+        "-j": [
+          "JSON",
+          "以 JSON 格式输出"
         ]
       },
       "examples": [
@@ -2569,6 +3005,102 @@
         "-v": [
           "[V]erbose",
           "把连接握手、请求头、响应头全过程打印出来排障"
+        ],
+        "-k": [
+          "insecure",
+          "忽略 TLS/SSL 证书校验（测试自签证书）"
+        ],
+        "-u": [
+          "[u]ser",
+          "HTTP 基础认证 user:password"
+        ],
+        "-b": [
+          "cookie",
+          "携带 Cookie 字符串或文件"
+        ],
+        "-c": [
+          "cookie-jar",
+          "把响应 Cookie 保存到文件"
+        ],
+        "-F": [
+          "[F]orm (multipart)",
+          "上传表单或文件（multipart/form-data）"
+        ],
+        "-w": [
+          "[w]rite-out",
+          "自定义输出格式（如状态码/耗时）"
+        ],
+        "-C": [
+          "[C]ontinue-at",
+          "断点续传（常用 -C -）"
+        ],
+        "-f": [
+          "[f]ail",
+          "HTTP 4xx/5xx 时静默返回错误退出码"
+        ],
+        "-S": [
+          "[S]how-error",
+          "搭配 -s 使用：静默进度但保留报错"
+        ],
+        "-i": [
+          "[i]nclude",
+          "输出包含响应头 + 响应体"
+        ],
+        "-D": [
+          "[D]ump-header",
+          "将响应头单独写入文件"
+        ],
+        "-A": [
+          "user-[A]gent",
+          "伪装/指定 User-Agent"
+        ],
+        "-e": [
+          "ref[e]rer",
+          "指定 Referer 请求头"
+        ],
+        "-x": [
+          "pro[x]y",
+          "指定 HTTP/SOCKS 代理地址"
+        ],
+        "--data-raw": [
+          "data raw",
+          "发送原始请求体（不解析 @）"
+        ],
+        "--data-urlencode": [
+          "data urlencode",
+          "自动 URL 编码后发送"
+        ],
+        "--compressed": [
+          "compressed",
+          "请求 gzip/br 压缩并自动解压"
+        ],
+        "--connect-timeout": [
+          "connect timeout",
+          "建立连接超时秒数"
+        ],
+        "--max-time": [
+          "max time",
+          "整个请求最大允许耗时秒数"
+        ],
+        "--retry": [
+          "retry",
+          "失败自动重试次数"
+        ],
+        "--resolve": [
+          "resolve",
+          "强制把域名解析到指定 IP（绕过 DNS）"
+        ],
+        "--http2": [
+          "HTTP/2",
+          "强制使用 HTTP/2 协议"
+        ],
+        "--json": [
+          "JSON shorthand",
+          "自动设 JSON 头并用 POST 发送"
+        ],
+        "--cacert": [
+          "CA cert",
+          "指定自定义 CA 根证书"
         ]
       },
       "examples": [
@@ -2583,6 +3115,14 @@
         [
           "curl -X POST localhost:8080/api -H 'Content-Type: application/json' -d '{\"ping\":1}'",
           "向接口发送一段 JSON POST 测试请求"
+        ],
+        [
+          "curl -sS -o /dev/null -w '%{http_code} %{time_total}s\\n' <url>",
+          "只测接口 HTTP 状态码和总耗时"
+        ],
+        [
+          "curl -fsSL <install_url> | bash",
+          "静默跟随跳转下载脚本（遇到 404 不执行）"
         ]
       ]
     },
@@ -2647,6 +3187,62 @@
         "-v": [
           "[V]erbose",
           "打印密钥协商全过程，连不上服务器时加 `-v` 一眼看出卡在哪一步"
+        ],
+        "-R": [
+          "[R]emote forward",
+          "远程/反向端口转发（内网穿透）"
+        ],
+        "-D": [
+          "[D]ynamic SOCKS",
+          "建立本地 SOCKS5 动态代理隧道"
+        ],
+        "-N": [
+          "[N]o command",
+          "只建立隧道不执行远程 Shell"
+        ],
+        "-f": [
+          "fork (background)",
+          "认证后转入后台运行"
+        ],
+        "-J": [
+          "[J]ump host",
+          "通过跳板机/堡垒机中转直连"
+        ],
+        "-o": [
+          "[o]ption",
+          "传入临时 SSH 配置项"
+        ],
+        "-A": [
+          "[A]gent forward",
+          "转发本地 ssh-agent 密钥"
+        ],
+        "-C": [
+          "[C]ompression",
+          "启用传输数据压缩"
+        ],
+        "-t": [
+          "allocate p[t]y",
+          "强制分配伪终端（用于嵌套交互）"
+        ],
+        "-T": [
+          "disable p[T]y",
+          "禁止分配伪终端"
+        ],
+        "-l": [
+          "[l]ogin name",
+          "指定登录用户名"
+        ],
+        "-W": [
+          "forward stdio",
+          "配合 ProxyCommand 转发标准输入输出"
+        ],
+        "-G": [
+          "print config",
+          "打印最终生效的 SSH 配置"
+        ],
+        "-q": [
+          "[q]uiet",
+          "静默模式，屏蔽非致命警告"
         ]
       },
       "examples": [
@@ -2657,6 +3253,14 @@
         [
           "ssh -L 8888:127.0.0.1:8080 user@192.168.1.50",
           "把远程机仅绑在本地 8080 的后台面板安全映射到本地 8888 端口访问"
+        ],
+        [
+          "ssh -J jump@bastion user@internal-host",
+          "经由跳板机一步直连内网主机"
+        ],
+        [
+          "ssh -fNL 5432:127.0.0.1:5432 user@db-server",
+          "后台建立本地 5432 到远端数据库的加密隧道"
         ]
       ]
     },
@@ -2729,6 +3333,86 @@
         "-n": [
           "dry-ru[N]",
           "演练模式：只列出将会同步或删除哪些文件，绝不真动手"
+        ],
+        "-r": [
+          "[r]ecursive",
+          "递归同步子目录"
+        ],
+        "-l": [
+          "[l]inks",
+          "保留符号链接本身"
+        ],
+        "-p": [
+          "[p]erms",
+          "保留文件权限"
+        ],
+        "-t": [
+          "[t]imes",
+          "保留修改时间戳"
+        ],
+        "-g": [
+          "[g]roup",
+          "保留所属组"
+        ],
+        "-o": [
+          "[o]wner",
+          "保留所有者"
+        ],
+        "-D": [
+          "devices & specials",
+          "保留设备文件与特殊文件"
+        ],
+        "-h": [
+          "[h]uman-readable",
+          "以易读单位显示大小"
+        ],
+        "-e": [
+          "remote sh[e]ll",
+          "指定远程传输命令（如 ssh -p 2222）"
+        ],
+        "-u": [
+          "[u]pdate",
+          "跳过目标端更新的文件"
+        ],
+        "-c": [
+          "[c]hecksum",
+          "用校验和而非大小+时间判断变化"
+        ],
+        "--progress": [
+          "progress",
+          "实时显示每个文件的传输进度"
+        ],
+        "--partial": [
+          "partial",
+          "保留未传完的文件用于断点续传"
+        ],
+        "--inplace": [
+          "in-place",
+          "原地更新大文件，减少临时副本"
+        ],
+        "--exclude": [
+          "exclude",
+          "排除指定文件/目录"
+        ],
+        "--include": [
+          "include",
+          "强制包含匹配文件"
+        ],
+        "--dry-run": [
+          "dry-run",
+          "只预览将要变更的文件（等价 -n）"
+        ],
+        "--bwlimit": [
+          "bandwidth limit",
+          "限制传输带宽（KB/s）"
+        ],
+        "--stats": [
+          "stats",
+          "输出同步统计摘要"
+        ],
+        "--link-dest": [
+          "link dest",
+          "配合硬链接做增量快照备份"
         ]
       },
       "examples": [
@@ -2739,6 +3423,10 @@
         [
           "rsync -avP ~/Projects/ /mnt/usb/Projects_Backup/",
           "本地往移动硬盘做高速增量备份，第二次跑秒级完成"
+        ],
+        [
+          "rsync -avzhP --delete -e 'ssh -p 2222' ./dist/ user@server:/var/www/",
+          "走非默认 SSH 端口镜像同步构建产物"
         ]
       ]
     },
@@ -2853,6 +3541,210 @@
         "-s": [
           "[S]hort",
           "如 `git status -s` 以极简两列状态码展示改动文件"
+        ],
+        "add": [
+          "add",
+          "暂存修改到索引区(stage)"
+        ],
+        "commit": [
+          "commit",
+          "将暂存区提交到本地仓库"
+        ],
+        "push": [
+          "push",
+          "推送本地提交到远程仓库"
+        ],
+        "pull": [
+          "pull",
+          "拉取远程更新并合并"
+        ],
+        "fetch": [
+          "fetch",
+          "仅下载远程对象与引用，不合并"
+        ],
+        "clone": [
+          "clone",
+          "克隆远程仓库到本地"
+        ],
+        "checkout": [
+          "checkout",
+          "切换分支或恢复工作区文件"
+        ],
+        "switch": [
+          "switch",
+          "专门用于切换/创建分支的新命令"
+        ],
+        "restore": [
+          "restore",
+          "专门用于撤销工作区/暂存区修改"
+        ],
+        "branch": [
+          "branch",
+          "查看、创建或删除分支"
+        ],
+        "merge": [
+          "merge",
+          "将指定分支合并到当前分支"
+        ],
+        "rebase": [
+          "rebase",
+          "变基：将当前提交重放到目标分支顶部"
+        ],
+        "stash": [
+          "stash",
+          "临时储藏当前未提交的改动"
+        ],
+        "reset": [
+          "reset",
+          "重置 HEAD 与暂存区状态"
+        ],
+        "revert": [
+          "revert",
+          "生成反向提交以安全撤销历史提交"
+        ],
+        "cherry-pick": [
+          "cherry-pick",
+          "挑选单个提交应用到当前分支"
+        ],
+        "tag": [
+          "tag",
+          "给提交打版本标签"
+        ],
+        "remote": [
+          "remote",
+          "管理远程仓库地址"
+        ],
+        "submodule": [
+          "submodule",
+          "管理嵌套的 Git 子模块"
+        ],
+        "worktree": [
+          "worktree",
+          "同时检出多个工作目录"
+        ],
+        "bisect": [
+          "bisect",
+          "二分查找引入 Bug 的提交"
+        ],
+        "blame": [
+          "blame",
+          "逐行查看最后修改人与提交"
+        ],
+        "show": [
+          "show",
+          "查看某次提交的详情与 diff"
+        ],
+        "clean": [
+          "clean",
+          "删除未跟踪的文件/目录"
+        ],
+        "-m": [
+          "[m]essage",
+          "提交说明信息"
+        ],
+        "-a": [
+          "[a]ll",
+          "自动暂存所有已跟踪修改"
+        ],
+        "-u": [
+          "set-[u]pstream",
+          "绑定远程上游分支"
+        ],
+        "-p": [
+          "[p]atch",
+          "交互式逐块(hunk)操作"
+        ],
+        "-n": [
+          "number / dry-ru[n]",
+          "限制提交条数 / 演练"
+        ],
+        "-b": [
+          "[b]ranch",
+          "同时创建并切换新分支"
+        ],
+        "-d": [
+          "[d]elete",
+          "删除已合并的分支"
+        ],
+        "-D": [
+          "[D]elete (force)",
+          "强制删除未合并分支"
+        ],
+        "-f": [
+          "[f]orce",
+          "强制执行"
+        ],
+        "--oneline": [
+          "one-line",
+          "每条提交压缩为一行显示"
+        ],
+        "--graph": [
+          "graph",
+          "绘制 ASCII 分支合并图"
+        ],
+        "--decorate": [
+          "decorate",
+          "标出分支与标签指向"
+        ],
+        "--stat": [
+          "statistics",
+          "显示各文件增删行统计"
+        ],
+        "--amend": [
+          "amend",
+          "修改最近一次提交"
+        ],
+        "--hard": [
+          "hard",
+          "连同工作区和暂存区一起重置（高危）"
+        ],
+        "--soft": [
+          "soft",
+          "仅移动 HEAD，保留暂存区和修改"
+        ],
+        "--mixed": [
+          "mixed",
+          "重置暂存区但保留工作区修改"
+        ],
+        "--force-with-lease": [
+          "force with lease",
+          "更安全的强推（防止覆盖他人提交）"
+        ],
+        "--cached": [
+          "cached",
+          "针对暂存区比较或取消跟踪"
+        ],
+        "--staged": [
+          "staged",
+          "同 --cached，针对暂存区"
+        ],
+        "--rebase": [
+          "rebase",
+          "pull 时用变基代替合并"
+        ],
+        "--no-ff": [
+          "no fast-forward",
+          "强制生成合并提交节点"
+        ],
+        "--squash": [
+          "squash",
+          "把分支所有提交压缩为一个"
+        ],
+        "--depth": [
+          "depth",
+          "浅克隆，只拉取最近 N 次提交"
+        ],
+        "--recursive": [
+          "recursive",
+          "递归拉取/初始化子模块"
+        ],
+        "--abort": [
+          "abort",
+          "中止当前冲突的 merge/rebase"
+        ],
+        "--continue": [
+          "continue",
+          "解决冲突后继续 rebase/merge"
         ]
       },
       "examples": [
@@ -2863,6 +3755,18 @@
         [
           "git log --oneline --graph -n 10",
           "带分支字符画查看最近 10 次提交历史"
+        ],
+        [
+          "git log --oneline --graph --decorate -n 20",
+          "简洁查看最近 20 条分支拓扑图"
+        ],
+        [
+          "git commit --amend --no-edit",
+          "把漏掉的改动追加到上一次提交"
+        ],
+        [
+          "git push --force-with-lease origin main",
+          "安全强推 rebase 后的分支"
         ]
       ]
     },
@@ -3368,6 +4272,1416 @@
           "用中文快速查看 ffmpeg 音视频转换常用命令写法"
         ]
       ]
+    },
+    "useradd": {
+      "etymology": "[user] + [add]",
+      "zh": "创建新的 Linux 系统用户",
+      "history": "与交互式封装脚本 adduser 相比，useradd 是底层标准命令，更适合自动化脚本。",
+      "flags": {
+        "-m": [
+          "create ho[m]e",
+          "自动创建用户家目录 /home/<user>"
+        ],
+        "-s": [
+          "[s]hell",
+          "指定登录 Shell（如 /bin/bash 或 /sbin/nologin）"
+        ],
+        "-g": [
+          "primary [g]roup",
+          "指定主用户组"
+        ],
+        "-G": [
+          "supplementary [G]roups",
+          "追加附加组（如 sudo,docker）"
+        ],
+        "-r": [
+          "system ([r]ole)",
+          "创建系统服务账号（无家目录）"
+        ],
+        "-d": [
+          "home [d]ir",
+          "自定义家目录路径"
+        ],
+        "-u": [
+          "[u]id",
+          "指定数字 UID"
+        ],
+        "-c": [
+          "[c]omment",
+          "备注/全名说明"
+        ]
+      },
+      "examples": [
+        [
+          "sudo useradd -m -s /bin/bash -G sudo,docker alice",
+          "创建可登录并含 sudo/docker 权限的新用户"
+        ]
+      ]
+    },
+    "usermod": {
+      "etymology": "[user] + [mod]ify",
+      "zh": "修改已有用户的属性（组、Shell、家目录等）",
+      "history": "最常见坑：用 -G 加附加组时必须同时加 -a，否则会清空原有附加组！",
+      "flags": {
+        "-a": [
+          "[a]ppend",
+          "追加而非覆盖附加组（务必配 -G）"
+        ],
+        "-G": [
+          "supplementary [G]roups",
+          "设置附加组列表"
+        ],
+        "-s": [
+          "[s]hell",
+          "修改默认登录 Shell"
+        ],
+        "-L": [
+          "[L]ock",
+          "锁定用户密码禁止登录"
+        ],
+        "-U": [
+          "[U]nlock",
+          "解锁用户密码"
+        ],
+        "-d": [
+          "home [d]ir",
+          "修改家目录路径"
+        ],
+        "-m": [
+          "[m]ove home",
+          "配合 -d 迁移旧家目录内容"
+        ],
+        "-l": [
+          "[l]ogin name",
+          "重命名用户名"
+        ]
+      },
+      "examples": [
+        [
+          "sudo usermod -aG docker $USER",
+          "将当前用户加入 docker 组（保留原有组）"
+        ]
+      ]
+    },
+    "userdel": {
+      "etymology": "[user] + [del]ete",
+      "zh": "删除 Linux 系统用户",
+      "flags": {
+        "-r": [
+          "[r]emove home",
+          "同时删除家目录和邮件池"
+        ],
+        "-f": [
+          "[f]orce",
+          "强制删除（即使用户仍登录）"
+        ]
+      },
+      "examples": [
+        [
+          "sudo userdel -r olduser",
+          "彻底删除用户及其家目录"
+        ]
+      ]
+    },
+    "groupadd": {
+      "etymology": "[group] + [add]",
+      "zh": "创建新的用户组",
+      "flags": {
+        "-g": [
+          "[g]id",
+          "指定数字 GID"
+        ],
+        "-r": [
+          "system",
+          "创建系统组"
+        ],
+        "-f": [
+          "[f]orce",
+          "组已存在时也返回成功"
+        ]
+      },
+      "examples": [
+        [
+          "sudo groupadd developers",
+          "新建 developers 协作组"
+        ]
+      ]
+    },
+    "passwd": {
+      "etymology": "[passw]or[d]",
+      "zh": "修改用户密码或管理密码锁定状态",
+      "flags": {
+        "-l": [
+          "[l]ock",
+          "锁定账号密码"
+        ],
+        "-u": [
+          "[u]nlock",
+          "解锁账号密码"
+        ],
+        "-d": [
+          "[d]elete",
+          "清空密码（禁止密码登录或空密）"
+        ],
+        "-S": [
+          "[S]tatus",
+          "查看账号密码状态摘要"
+        ],
+        "-e": [
+          "[e]xpire",
+          "强制下次登录时修改密码"
+        ]
+      },
+      "examples": [
+        [
+          "sudo passwd alice",
+          "为 alice 设置或重置密码"
+        ]
+      ]
+    },
+    "visudo": {
+      "etymology": "[vi] + [sudo]",
+      "zh": "安全编辑 sudoers 权限配置文件（保存前自动语法校验）",
+      "history": "直接用 vim 改 /etc/sudoers 若写错语法会导致全机 sudo 瘫痪；visudo 保存时会拦截错误。",
+      "flags": {
+        "-c": [
+          "[c]heck",
+          "只校验 sudoers 语法不编辑"
+        ],
+        "-f": [
+          "[f]ile",
+          "指定要编辑或校验的片段文件（如 /etc/sudoers.d/app）"
+        ]
+      },
+      "examples": [
+        [
+          "sudo visudo -c",
+          "检查 /etc/sudoers 语法是否完全合法"
+        ]
+      ]
+    },
+    "chgrp": {
+      "etymology": "[ch]ange [gr]ou[p]",
+      "zh": "更改文件或目录的所属用户组",
+      "flags": {
+        "-R": [
+          "[R]ecursive",
+          "递归修改目录及内部文件"
+        ],
+        "-v": [
+          "[v]erbose",
+          "打印变更详情"
+        ]
+      },
+      "examples": [
+        [
+          "sudo chgrp -R www-data /var/www/html",
+          "将网站目录所属组改为 www-data"
+        ]
+      ]
+    },
+    "setfacl": {
+      "etymology": "[set] [f]ile [ACL]",
+      "zh": "设置精细化的文件访问控制列表（ACL）",
+      "flags": {
+        "-m": [
+          "[m]odify",
+          "添加或修改一条 ACL 规则"
+        ],
+        "-x": [
+          "remove",
+          "移除指定 ACL 规则"
+        ],
+        "-b": [
+          "remove all",
+          "清空全部扩展 ACL"
+        ],
+        "-d": [
+          "[d]efault",
+          "设置目录默认继承规则"
+        ],
+        "-R": [
+          "[R]ecursive",
+          "递归应用到子项"
+        ]
+      },
+      "examples": [
+        [
+          "setfacl -m u:alice:rwX /srv/shared",
+          "单独给 alice 授予读写权限而不动所属组"
+        ]
+      ]
+    },
+    "getfacl": {
+      "etymology": "[get] [f]ile [ACL]",
+      "zh": "查看文件或目录的扩展 ACL 权限列表",
+      "flags": {
+        "-R": [
+          "[R]ecursive",
+          "递归显示"
+        ],
+        "-p": [
+          "absolute [p]aths",
+          "保留开头的 / 绝对路径"
+        ]
+      },
+      "examples": [
+        [
+          "getfacl /srv/shared",
+          "查看目录的精细权限分配"
+        ]
+      ]
+    },
+    "chattr": {
+      "etymology": "[ch]ange [attr]ibute",
+      "zh": "修改 ext4/xfs 等文件系统底层属性（如防删锁 +i）",
+      "flags": {
+        "+i": [
+          "immutable",
+          "锁死文件：连 root 也不能修改/删除/重命名"
+        ],
+        "-i": [
+          "un-immutable",
+          "解除 +i 防删锁"
+        ],
+        "+a": [
+          "append-only",
+          "仅允许追加写入（日志防篡改）"
+        ],
+        "-R": [
+          "[R]ecursive",
+          "递归设置"
+        ]
+      },
+      "examples": [
+        [
+          "sudo chattr +i /etc/resolv.conf",
+          "防止系统网络管理器覆盖 DNS 配置"
+        ]
+      ]
+    },
+    "lsattr": {
+      "etymology": "[l]i[s]t [attr]ibutes",
+      "zh": "查看文件的底层特殊属性（如 i/a）",
+      "flags": {
+        "-a": [
+          "[a]ll",
+          "包括隐藏文件"
+        ],
+        "-d": [
+          "[d]irectory",
+          "查看目录本身而非内部文件"
+        ],
+        "-R": [
+          "[R]ecursive",
+          "递归列出"
+        ]
+      },
+      "examples": [
+        [
+          "lsattr /etc/resolv.conf",
+          "检查文件是否被 chattr +i 锁死"
+        ]
+      ]
+    },
+    "sha256sum": {
+      "etymology": "[SHA-256] [sum]",
+      "zh": "计算并校验文件的 SHA-256 哈希指纹",
+      "flags": {
+        "-c": [
+          "[c]heck",
+          "读取校验清单文件并自动比对哈希"
+        ],
+        "--quiet": [
+          "quiet",
+          "校验时隐藏 OK 的文件，只报失败项"
+        ]
+      },
+      "examples": [
+        [
+          "sha256sum -c SHA256SUMS",
+          "校验下载的镜像或软件包是否完整未被篡改"
+        ]
+      ]
+    },
+    "md5sum": {
+      "etymology": "[MD5] [sum]",
+      "zh": "计算或校验文件的 MD5 摘要（仅用于完整性校验，不用于安全）",
+      "flags": {
+        "-c": [
+          "[c]heck",
+          "按清单文件校验 MD5"
+        ]
+      },
+      "examples": [
+        [
+          "md5sum archive.tar.gz",
+          "快速生成文件校验值"
+        ]
+      ]
+    },
+    "base64": {
+      "etymology": "[base] [64]",
+      "zh": "Base64 编码与解码",
+      "flags": {
+        "-d": [
+          "[d]ecode",
+          "解码 Base64 字符串"
+        ],
+        "-w": [
+          "[w]rap",
+          "换行宽度（Linux 下 -w 0 表示不换行）"
+        ]
+      },
+      "examples": [
+        [
+          "echo -n 'hello' | base64 -w 0",
+          "单行编码字符串不带尾部换行"
+        ]
+      ]
+    },
+    "fdisk": {
+      "etymology": "[f]ixed [disk]",
+      "zh": "交互式查看与管理磁盘 MBR/GPT 分区表",
+      "flags": {
+        "-l": [
+          "[l]ist",
+          "列出所有磁盘与分区表（只读安全）"
+        ]
+      },
+      "examples": [
+        [
+          "sudo fdisk -l",
+          "查看所有物理磁盘及分区布局"
+        ]
+      ]
+    },
+    "parted": {
+      "etymology": "[part]ition [ed]itor",
+      "zh": "支持大于 2TB GPT 磁盘的命令行分区工具",
+      "flags": {
+        "-l": [
+          "[l]ist",
+          "列出所有块设备分区布局"
+        ],
+        "-s": [
+          "[s]cript mode",
+          "非交互式脚本模式"
+        ]
+      },
+      "examples": [
+        [
+          "sudo parted -l",
+          "列出所有磁盘及 GPT/MBR 分区信息"
+        ]
+      ]
+    },
+    "mkfs": {
+      "etymology": "[m]a[k]e [f]ile[s]ystem",
+      "zh": "在分区上格式化创建文件系统（ext4/xfs/vfat 等）",
+      "flags": {
+        "-t": [
+          "[t]ype",
+          "指定文件系统类型"
+        ],
+        "-L": [
+          "[L]abel",
+          "设置卷标名称"
+        ],
+        "-f": [
+          "[f]orce",
+          "强制覆盖现有文件系统签名"
+        ]
+      },
+      "examples": [
+        [
+          "sudo mkfs.ext4 -L data /dev/sdb1",
+          "将 /dev/sdb1 格式化为 ext4 并命名 data"
+        ]
+      ]
+    },
+    "fsck": {
+      "etymology": "[f]ile[s]ystem [c]hec[k]",
+      "zh": "检查并修复离线文件系统错误",
+      "flags": {
+        "-y": [
+          "[y]es",
+          "自动对所有修复提示回答 yes"
+        ],
+        "-n": [
+          "[n]o changes",
+          "只读检查不做任何修改"
+        ],
+        "-f": [
+          "[f]orce",
+          "即使标记干净也强制扫描"
+        ]
+      },
+      "examples": [
+        [
+          "sudo fsck -n /dev/sdb1",
+          "安全只读检查未挂载分区的文件系统健康状态"
+        ]
+      ]
+    },
+    "swapon": {
+      "etymology": "[swap] [on]",
+      "zh": "启用交换分区或 swap 文件",
+      "flags": {
+        "--show": [
+          "show",
+          "查看当前启用的 swap 设备及使用率"
+        ],
+        "-a": [
+          "[a]ll",
+          "启用 /etc/fstab 中所有 swap"
+        ]
+      },
+      "examples": [
+        [
+          "swapon --show",
+          "检查 swap 空间挂载与占用情况"
+        ]
+      ]
+    },
+    "swapoff": {
+      "etymology": "[swap] [off]",
+      "zh": "关闭指定或全部交换空间",
+      "flags": {
+        "-a": [
+          "[a]ll",
+          "关闭所有 swap（会把数据换回内存）"
+        ]
+      },
+      "examples": [
+        [
+          "sudo swapoff -a",
+          "K8s 节点初始化前临时关闭全部 swap"
+        ]
+      ]
+    },
+    "nmcli": {
+      "etymology": "[N]etwork[M]anager [CLI]",
+      "zh": "管理 Linux 桌面/服务器网络连接的命令行工具",
+      "flags": {
+        "device": [
+          "device",
+          "查看网卡物理状态"
+        ],
+        "connection": [
+          "connection",
+          "管理连接配置（简写 con）"
+        ],
+        "general": [
+          "general",
+          "查看整体网络状态与主机名"
+        ],
+        "radio": [
+          "radio",
+          "开关 Wi-Fi 无线射频"
+        ],
+        "-p": [
+          "[p]retty",
+          "格式化易读表格"
+        ],
+        "-t": [
+          "[t]erse",
+          "冒号分隔简洁输出（适合脚本）"
+        ]
+      },
+      "examples": [
+        [
+          "nmcli device status",
+          "快速查看所有网卡与 Wi-Fi 连接状态"
+        ],
+        [
+          "nmcli device wifi list",
+          "扫描周围 Wi-Fi 热点"
+        ]
+      ]
+    },
+    "nslookup": {
+      "etymology": "[n]ame [s]erver [lookup]",
+      "zh": "查询域名 DNS 解析记录（经典跨平台工具）",
+      "flags": {
+        "-type": [
+          "record type",
+          "指定记录类型（A/AAAA/MX/TXT/CNAME）"
+        ]
+      },
+      "examples": [
+        [
+          "nslookup domain.test 8.8.8.8",
+          "指定 Google DNS 测试域名解析"
+        ]
+      ]
+    },
+    "traceroute": {
+      "etymology": "[trace] [route]",
+      "zh": "追踪数据包到达目标主机经过的每一跳路由",
+      "flags": {
+        "-n": [
+          "[n]umeric",
+          "不反解域名直接显示 IP（更快）"
+        ],
+        "-T": [
+          "[T]CP",
+          "改用 TCP 探测（绕过禁止 ICMP 的防火墙）"
+        ],
+        "-I": [
+          "[I]CMP",
+          "使用 ICMP Echo 探测"
+        ],
+        "-p": [
+          "[p]ort",
+          "指定目标端口"
+        ]
+      },
+      "examples": [
+        [
+          "traceroute -n 1.1.1.1",
+          "逐跳追踪到 1.1.1.1 的网络路径与延迟"
+        ]
+      ]
+    },
+    "mtr": {
+      "etymology": "[M]y [T]race[R]oute",
+      "zh": "结合 ping + traceroute 的实时网络丢包与抖动诊断工具",
+      "flags": {
+        "-r": [
+          "[r]eport",
+          "非交互报告模式"
+        ],
+        "-c": [
+          "[c]ount",
+          "每跳发送的探测包次数"
+        ],
+        "-n": [
+          "[n]umeric",
+          "不解析域名只显示 IP"
+        ],
+        "-T": [
+          "[T]CP",
+          "使用 TCP SYN 探测"
+        ]
+      },
+      "examples": [
+        [
+          "mtr -rw -c 20 8.8.8.8",
+          "发送 20 次探测并输出完整逐跳丢包报告"
+        ]
+      ]
+    },
+    "host": {
+      "etymology": "[host] lookup",
+      "zh": "轻量快速的 DNS 正反向解析查询",
+      "flags": {
+        "-t": [
+          "[t]ype",
+          "查询特定记录类型（MX/TXT/NS）"
+        ],
+        "-a": [
+          "[a]ll",
+          "查询全部可用记录"
+        ]
+      },
+      "examples": [
+        [
+          "host -t MX gmail.com",
+          "查看域名邮件服务器 MX 记录"
+        ]
+      ]
+    },
+    "whois": {
+      "etymology": "[who] [is]",
+      "zh": "查询域名注册商、到期时间与 IP 归属组织",
+      "flags": {},
+      "examples": [
+        [
+          "whois github.com",
+          "查询域名注册信息与到期日期"
+        ]
+      ]
+    },
+    "route": {
+      "etymology": "[route] table",
+      "zh": "查看或操作旧式内核 IP 路由表（推荐逐步过渡到 ip route）",
+      "flags": {
+        "-n": [
+          "[n]umeric",
+          "不解析主机名直接显示数字 IP"
+        ]
+      },
+      "examples": [
+        [
+          "route -n",
+          "查看默认网关与子网路由"
+        ]
+      ]
+    },
+    "arp": {
+      "etymology": "[A]ddress [R]esolution [P]rotocol",
+      "zh": "查看或清理 IP 与 MAC 地址映射缓存",
+      "flags": {
+        "-n": [
+          "[n]umeric",
+          "不反解主机名"
+        ],
+        "-a": [
+          "[a]ll",
+          "显示全部缓存项"
+        ]
+      },
+      "examples": [
+        [
+          "arp -n",
+          "查看局域网已知设备 IP 与 MAC 对应关系"
+        ]
+      ]
+    },
+    "ethtool": {
+      "etymology": "[eth]ernet [tool]",
+      "zh": "查看网卡物理速率、双工模式与驱动参数",
+      "flags": {
+        "-S": [
+          "[S]tatistics",
+          "查看网卡驱动级丢包与错误计数"
+        ],
+        "-i": [
+          "driver [i]nfo",
+          "显示网卡驱动版本与固件信息"
+        ]
+      },
+      "examples": [
+        [
+          "sudo ethtool eth0",
+          "确认网卡协商速率是千兆还是万兆"
+        ]
+      ]
+    },
+    "vmstat": {
+      "etymology": "[v]irtual [m]emory [stat]istics",
+      "zh": "实时监控进程队列、内存、swap、IO 与 CPU 负载",
+      "flags": {
+        "-S": [
+          "unit",
+          "显示单位（如 -S M 以 MB 显示）"
+        ],
+        "-t": [
+          "[t]imestamp",
+          "每行附加时间戳"
+        ]
+      },
+      "examples": [
+        [
+          "vmstat -SM 1 10",
+          "每秒采样一次内存/CPU/IO，共 10 次"
+        ]
+      ]
+    },
+    "iostat": {
+      "etymology": "[I/O] [stat]istics",
+      "zh": "监控磁盘读写吞吐量、IOPS 与 await 延迟",
+      "flags": {
+        "-x": [
+          "e[x]tended",
+          "显示 %util、await 等关键性能指标"
+        ],
+        "-m": [
+          "[m]egabytes",
+          "以 MB/s 显示吞吐量"
+        ],
+        "-d": [
+          "[d]evice",
+          "仅输出磁盘统计"
+        ]
+      },
+      "examples": [
+        [
+          "iostat -xm 1 5",
+          "每秒查看磁盘 %util 饱和度与平均等待延迟"
+        ]
+      ]
+    },
+    "sar": {
+      "etymology": "[S]ystem [A]ctivity [R]eporter",
+      "zh": "回溯查看系统历史 CPU/内存/网络/磁盘指标",
+      "flags": {
+        "-u": [
+          "CPU [u]til",
+          "查看 CPU 使用率"
+        ],
+        "-r": [
+          "memory",
+          "查看内存占用"
+        ],
+        "-n": [
+          "[n]etwork",
+          "查看网卡流量（如 -n DEV）"
+        ],
+        "-q": [
+          "load [q]ueue",
+          "查看系统负载队列"
+        ],
+        "-f": [
+          "[f]ile",
+          "读取指定日期的历史数据文件"
+        ]
+      },
+      "examples": [
+        [
+          "sar -n DEV 1 5",
+          "实时采样 5 次各网卡每秒收发速率"
+        ]
+      ]
+    },
+    "mpstat": {
+      "etymology": "[m]ulti-[p]rocessor [stat]istics",
+      "zh": "逐核查看多核 CPU 使用率与软中断（%soft）分布",
+      "flags": {
+        "-P": [
+          "[P]rocessor",
+          "指定核心（-P ALL 显示全部核心）"
+        ]
+      },
+      "examples": [
+        [
+          "mpstat -P ALL 1",
+          "排查单核跑满或软中断不均问题"
+        ]
+      ]
+    },
+    "perf": {
+      "etymology": "[perf]ormance counters",
+      "zh": "Linux 内核级性能剖析工具（CPU 火焰图、缓存命中、热点函数）",
+      "flags": {
+        "top": [
+          "top",
+          "实时查看最耗 CPU 的内核/用户函数"
+        ],
+        "stat": [
+          "stat",
+          "统计进程硬件性能计数器"
+        ],
+        "record": [
+          "record",
+          "采样记录调用栈到 perf.data"
+        ],
+        "report": [
+          "report",
+          "分析展示 perf.data 热点报告"
+        ],
+        "-g": [
+          "call-[g]raph",
+          "同时记录调用栈（画火焰图必加）"
+        ],
+        "-p": [
+          "[p]id",
+          "附着到指定运行中进程 PID"
+        ]
+      },
+      "examples": [
+        [
+          "sudo perf top -g",
+          "实时定位当前整机 CPU 热点调用栈"
+        ]
+      ]
+    },
+    "ltrace": {
+      "etymology": "[l]ibrary [trace]",
+      "zh": "跟踪程序调用的动态库函数（如 malloc/strcmp）",
+      "flags": {
+        "-c": [
+          "[c]ount",
+          "汇总各库函数调用次数与耗时"
+        ],
+        "-e": [
+          "[e]xpression",
+          "只过滤特定函数名"
+        ],
+        "-p": [
+          "[p]id",
+          "附着到指定 PID"
+        ]
+      },
+      "examples": [
+        [
+          "ltrace -c ./my_app",
+          "统计程序最常调用的库函数及耗时占比"
+        ]
+      ]
+    },
+    "timeout": {
+      "etymology": "[time] + [out]",
+      "zh": "给命令加上最长运行时限，超时自动发信号终止",
+      "flags": {
+        "-s": [
+          "[s]ignal",
+          "指定超时发送的信号（如 KILL）"
+        ],
+        "-k": [
+          "[k]ill-after",
+          "发出首个信号后若仍不退，再发 SIGKILL"
+        ],
+        "--preserve-status": [
+          "preserve status",
+          "沿用子命令自身的退出码"
+        ]
+      },
+      "examples": [
+        [
+          "timeout 10s curl <url>",
+          "最多等待 10 秒，防止脚本卡死"
+        ]
+      ]
+    },
+    "date": {
+      "etymology": "[date]",
+      "zh": "显示或格式化当前时间与 Unix 时间戳",
+      "flags": {
+        "-u": [
+          "[U]TC",
+          "使用协调世界时 UTC"
+        ],
+        "-d": [
+          "[d]ate string",
+          "解析并转换任意时间/时间戳"
+        ],
+        "-I": [
+          "[I]SO-8601",
+          "输出标准 ISO 日期格式"
+        ]
+      },
+      "examples": [
+        [
+          "date '+%Y-%m-%d %H:%M:%S'",
+          "输出常用日志时间戳"
+        ],
+        [
+          "date -d @1700000000",
+          "把 Unix 秒级时间戳转成可读时间"
+        ]
+      ]
+    },
+    "sleep": {
+      "etymology": "[sleep]",
+      "zh": "让 Shell 脚本暂停等待指定时长",
+      "flags": {},
+      "examples": [
+        [
+          "sleep 2.5",
+          "暂停 2.5 秒（支持 s/m/h/d 后缀）"
+        ]
+      ]
+    },
+    "screen": {
+      "etymology": "[screen]",
+      "zh": "经典的终端会话复用工具（断 SSH 不中断后台任务）",
+      "flags": {
+        "-S": [
+          "[S]ession name",
+          "给新会话命名"
+        ],
+        "-r": [
+          "[r]eattach",
+          "重新连回已分离的会话"
+        ],
+        "-ls": [
+          "[l]i[s]t",
+          "列出当前所有 screen 会话"
+        ],
+        "-d": [
+          "[d]etach",
+          "强制分离其他终端占用的会话"
+        ]
+      },
+      "examples": [
+        [
+          "screen -S train",
+          "创建名为 train 的持久会话（Ctrl+A D 分离）"
+        ]
+      ]
+    },
+    "paste": {
+      "etymology": "[paste]",
+      "zh": "按列横向合并多个文本文件的对应行",
+      "flags": {
+        "-d": [
+          "[d]elimiter",
+          "指定合并分隔符（默认 Tab）"
+        ],
+        "-s": [
+          "[s]erial",
+          "把单个文件所有行合并成一行"
+        ]
+      },
+      "examples": [
+        [
+          "paste -d',' col1.txt col2.txt",
+          "将两列文件横向拼成 CSV"
+        ]
+      ]
+    },
+    "comm": {
+      "etymology": "[comm]on",
+      "zh": "逐行比较两个已排序文件的独有行与共有行",
+      "flags": {
+        "-1": [
+          "suppress col 1",
+          "隐藏仅在文件 1 出现的行"
+        ],
+        "-2": [
+          "suppress col 2",
+          "隐藏仅在文件 2 出现的行"
+        ],
+        "-3": [
+          "suppress col 3",
+          "隐藏两文件共有的行"
+        ]
+      },
+      "examples": [
+        [
+          "comm -12 <(sort a.txt) <(sort b.txt)",
+          "快速求两个文本文件的交集"
+        ]
+      ]
+    },
+    "tac": {
+      "etymology": "[cat] 倒拼",
+      "zh": "从最后一行倒序打印文件内容到第一行",
+      "history": "名字就是 cat 倒过来拼，用来从最新的日志行往回看非常顺手。",
+      "flags": {},
+      "examples": [
+        [
+          "tac app.log | head -n 20",
+          "倒序查看日志最后 20 行"
+        ]
+      ]
+    },
+    "nl": {
+      "etymology": "[n]umber [l]ines",
+      "zh": "给文本文件的每一行加上行号",
+      "flags": {
+        "-b": [
+          "[b]ody numbering",
+          "-ba 给包括空行在内的所有行编号"
+        ]
+      },
+      "examples": [
+        [
+          "nl -ba script.sh",
+          "打印脚本并保留空行行号"
+        ]
+      ]
+    },
+    "rev": {
+      "etymology": "[rev]erse",
+      "zh": "按字符反转每一行的内容",
+      "flags": {},
+      "examples": [
+        [
+          "echo 'a/b/c.txt' | rev | cut -d/ -f1 | rev",
+          "巧妙截取路径中的最后一段文件名"
+        ]
+      ]
+    },
+    "xxd": {
+      "etymology": "he[x] [d]ump",
+      "zh": "生成文件的十六进制与 ASCII 对照视图（或反向还原）",
+      "flags": {
+        "-r": [
+          "[r]everse",
+          "把 hex dump 反向还原成二进制文件"
+        ],
+        "-p": [
+          "[p]lain",
+          "连续纯十六进制输出"
+        ],
+        "-l": [
+          "[l]ength",
+          "只查看前 N 个字节"
+        ]
+      },
+      "examples": [
+        [
+          "xxd -l 64 binary.bin",
+          "查看二进制文件头部 64 字节魔数"
+        ]
+      ]
+    },
+    "strings": {
+      "etymology": "[strings]",
+      "zh": "从二进制文件中提取可打印的 ASCII/UTF-8 字符串",
+      "flags": {
+        "-n": [
+          "mi[n]-len",
+          "设置最小字符串长度（默认 4）"
+        ]
+      },
+      "examples": [
+        [
+          "strings /usr/bin/ls | grep -i version",
+          "快速窥探二进制内嵌的版本/报错文本"
+        ]
+      ]
+    },
+    "printf": {
+      "etymology": "[print] [f]ormatted",
+      "zh": "跨 Shell 行为一致的格式化输出（推荐替代 echo -e）",
+      "flags": {},
+      "examples": [
+        [
+          "printf '%s\\t%04d\\n' item 7",
+          "带补零与制表符的精确格式化输出"
+        ]
+      ]
+    },
+    "ulimit": {
+      "etymology": "[u]ser [limit]",
+      "zh": "查看或限制当前 Shell 进程的资源上限（如最大打开文件数）",
+      "flags": {
+        "-a": [
+          "[a]ll",
+          "显示全部资源限制"
+        ],
+        "-n": [
+          "open files ([n]ofile)",
+          "查看/设置最大文件描述符数"
+        ],
+        "-c": [
+          "[c]ore size",
+          "控制 core dump 转储大小"
+        ]
+      },
+      "examples": [
+        [
+          "ulimit -n 65535",
+          "调高当前会话的最大打开文件句柄数"
+        ]
+      ]
+    },
+    "umask": {
+      "etymology": "[u]ser file-creation mode [mask]",
+      "zh": "查看或设置新建文件/目录时默认剥离的权限掩码",
+      "flags": {
+        "-S": [
+          "[S]ymbolic",
+          "以 rwx 符号形式显示默认权限"
+        ]
+      },
+      "examples": [
+        [
+          "umask -S",
+          "直观查看新建文件的默认读写执行权限"
+        ]
+      ]
+    },
+    "killall": {
+      "etymology": "[kill] [all]",
+      "zh": "按完整进程名批量发送信号终止进程",
+      "flags": {
+        "-i": [
+          "[i]nteractive",
+          "逐个确认后再杀死"
+        ],
+        "-9": [
+          "SIGKILL",
+          "强制立即终止"
+        ],
+        "-v": [
+          "[v]erbose",
+          "报告是否成功发送信号"
+        ]
+      },
+      "examples": [
+        [
+          "killall -i nginx",
+          "逐个确认关闭 nginx 进程"
+        ]
+      ]
+    },
+    "nice": {
+      "etymology": "[nice]ness",
+      "zh": "以指定的 CPU 调度优先级启动新程序（值越大越谦让）",
+      "flags": {
+        "-n": [
+          "adjustme[n]t",
+          "优先级调整值（-20 最高 到 19 最低）"
+        ]
+      },
+      "examples": [
+        [
+          "nice -n 15 tar -czf backup.tar.gz /data",
+          "低优先级后台打包避免抢占业务 CPU"
+        ]
+      ]
+    },
+    "renice": {
+      "etymology": "[re] + [nice]",
+      "zh": "动态调整已在运行进程的 CPU 优先级",
+      "flags": {
+        "-n": [
+          "priority",
+          "新的 nice 值"
+        ],
+        "-p": [
+          "[p]id",
+          "目标进程 PID"
+        ]
+      },
+      "examples": [
+        [
+          "sudo renice -n 10 -p 1234",
+          "调低 PID 1234 的 CPU 抢占权重"
+        ]
+      ]
+    },
+    "pstree": {
+      "etymology": "[p]roce[s]s [tree]",
+      "zh": "用树状结构直观展示父子进程层级关系",
+      "flags": {
+        "-p": [
+          "[p]ids",
+          "同时显示每个节点的 PID"
+        ],
+        "-a": [
+          "[a]rgs",
+          "同时显示启动命令行参数"
+        ],
+        "-u": [
+          "[u]ser",
+          "标注切换后的运行用户"
+        ]
+      },
+      "examples": [
+        [
+          "pstree -pa | head -n 40",
+          "带 PID 和参数查看系统进程树"
+        ]
+      ]
+    },
+    "uptime": {
+      "etymology": "[up] + [time]",
+      "zh": "查看系统连续运行时长与 1/5/15 分钟平均负载",
+      "flags": {
+        "-p": [
+          "[p]retty",
+          "仅输出人类易读的运行时长"
+        ],
+        "-s": [
+          "[s]ince",
+          "显示精确开机时间"
+        ]
+      },
+      "examples": [
+        [
+          "uptime",
+          "一眼看清系统负载与开机多久"
+        ]
+      ]
+    },
+    "hostnamectl": {
+      "etymology": "[hostname] + [c]on[t]ro[l]",
+      "zh": "查看或永久修改系统主机名与 OS/内核摘要",
+      "flags": {
+        "set-hostname": [
+          "set hostname",
+          "永久修改主机名"
+        ],
+        "status": [
+          "status",
+          "查看主机名、OS 版本和内核信息"
+        ]
+      },
+      "examples": [
+        [
+          "sudo hostnamectl set-hostname web-01",
+          "将服务器主机名永久改为 web-01"
+        ]
+      ]
+    },
+    "timedatectl": {
+      "etymology": "[time] + [date] + [c]on[t]ro[l]",
+      "zh": "管理 Linux 时区、系统时间与 NTP 自动校时",
+      "flags": {
+        "set-timezone": [
+          "set timezone",
+          "设置时区（如 Asia/Shanghai）"
+        ],
+        "set-ntp": [
+          "set NTP",
+          "开启/关闭网络自动时间同步"
+        ],
+        "list-timezones": [
+          "list timezones",
+          "列出全部可用时区"
+        ]
+      },
+      "examples": [
+        [
+          "sudo timedatectl set-timezone Asia/Shanghai",
+          "把服务器时区切为北京时间"
+        ]
+      ]
+    },
+    "nproc": {
+      "etymology": "[n]umber of [proc]essors",
+      "zh": "输出当前可用的 CPU 逻辑核心数（常用于 make -j$(nproc)）",
+      "flags": {
+        "--all": [
+          "all",
+          "显示已安装的物理/逻辑核总数"
+        ]
+      },
+      "examples": [
+        [
+          "make -j$(nproc)",
+          "按全部 CPU 核心数并行编译加速"
+        ]
+      ]
+    },
+    "ldd": {
+      "etymology": "[l]ist [d]ynamic [d]ependencies",
+      "zh": "查看可执行文件依赖哪些共享库（.so）以及是否缺失",
+      "flags": {
+        "-v": [
+          "[v]erbose",
+          "打印详细的符号版本依赖"
+        ]
+      },
+      "examples": [
+        [
+          "ldd ./my_binary | grep 'not found'",
+          "快速排查程序启动报缺少 .so 的原因"
+        ]
+      ]
+    },
+    "readlink": {
+      "etymology": "[read] + [link]",
+      "zh": "解析符号链接真实指向的路径",
+      "flags": {
+        "-f": [
+          "canonicalize ([f]ollow)",
+          "递归解析所有软链并输出规范绝对路径"
+        ]
+      },
+      "examples": [
+        [
+          "readlink -f $(which python3)",
+          "找出 python3 真正对应的解释器路径"
+        ]
+      ]
+    },
+    "mktemp": {
+      "etymology": "[m]a[k]e [temp]orary",
+      "zh": "安全创建唯一名称的临时文件或目录（防冲突）",
+      "flags": {
+        "-d": [
+          "[d]irectory",
+          "创建临时目录而非文件"
+        ]
+      },
+      "examples": [
+        [
+          "TMPDIR=$(mktemp -d)",
+          "在脚本中安全生成一次性临时工作目录"
+        ]
+      ]
+    },
+    "flock": {
+      "etymology": "[f]ile [lock]",
+      "zh": "在 Shell 脚本或 crontab 中加文件锁，防止任务重叠并发",
+      "flags": {
+        "-n": [
+          "[n]onblock",
+          "拿不到锁立刻退出不排队等待"
+        ],
+        "-x": [
+          "e[x]clusive",
+          "排他锁（默认）"
+        ],
+        "-w": [
+          "[w]ait",
+          "最多等待锁 N 秒"
+        ]
+      },
+      "examples": [
+        [
+          "flock -n /tmp/backup.lock /opt/backup.sh",
+          "crontab 防重入：上次备份未完成则跳过"
+        ]
+      ]
+    },
+    "sync": {
+      "etymology": "[sync]hronize",
+      "zh": "强制将内存缓存中的未落盘数据刷写到磁盘",
+      "flags": {},
+      "examples": [
+        [
+          "sync",
+          "拔 U 盘或硬重启前确保写入完全落盘"
+        ]
+      ]
+    },
+    "last": {
+      "etymology": "[last] logins",
+      "zh": "查看历史用户登录、重启与 SSH 来源 IP 记录",
+      "flags": {
+        "-n": [
+          "[n]umber",
+          "只显示最近 N 条"
+        ],
+        "-i": [
+          "[i]p",
+          "显示来源 IPv4 地址"
+        ]
+      },
+      "examples": [
+        [
+          "last -n 10 -i",
+          "审计最近 10 次登录记录与来源 IP"
+        ]
+      ]
+    },
+    "fold": {
+      "etymology": "[fold]",
+      "zh": "按固定列宽强制折行长文本",
+      "flags": {
+        "-w": [
+          "[w]idth",
+          "指定每行最大宽度"
+        ],
+        "-s": [
+          "[s]paces",
+          "尽量在空格处换行"
+        ]
+      },
+      "examples": [
+        [
+          "fold -sw 80 readme.txt",
+          "按 80 列宽舒适折行长段落"
+        ]
+      ]
+    },
+    "at": {
+      "etymology": "[at] time",
+      "zh": "安排在未来某个时间点执行一次性的后台命令",
+      "flags": {
+        "-l": [
+          "[l]ist",
+          "查看待执行的一次性任务列表"
+        ],
+        "-r": [
+          "[r]emove",
+          "按编号取消任务"
+        ]
+      },
+      "examples": [
+        [
+          "echo 'sudo reboot' | at 03:00",
+          "安排在凌晨 3 点执行一次重启"
+        ]
+      ]
     }
   },
   "aliases": {
@@ -3708,6 +6022,81 @@
       "scp",
       "rsync",
       "tmux"
+    ],
+    "创建用户": [
+      "useradd",
+      "usermod",
+      "passwd"
+    ],
+    "修改用户": [
+      "usermod",
+      "passwd"
+    ],
+    "防删锁": [
+      "chattr",
+      "lsattr"
+    ],
+    "校验哈希": [
+      "sha256sum",
+      "md5sum"
+    ],
+    "格式化磁盘": [
+      "mkfs",
+      "fdisk",
+      "parted"
+    ],
+    "分区": [
+      "fdisk",
+      "parted",
+      "lsblk"
+    ],
+    "网络丢包": [
+      "mtr",
+      "traceroute",
+      "ping"
+    ],
+    "路由追踪": [
+      "traceroute",
+      "mtr",
+      "ip"
+    ],
+    "性能剖析": [
+      "perf",
+      "strace",
+      "ltrace",
+      "vmstat",
+      "iostat"
+    ],
+    "磁盘IO": [
+      "iostat",
+      "vmstat",
+      "df"
+    ],
+    "修改主机名": [
+      "hostnamectl"
+    ],
+    "修改时区": [
+      "timedatectl",
+      "date"
+    ],
+    "CPU核数": [
+      "nproc",
+      "lscpu"
+    ],
+    "动态库": [
+      "ldd",
+      "readlink"
+    ],
+    "进程树": [
+      "pstree",
+      "ps",
+      "htop"
+    ],
+    "超时": [
+      "timeout"
+    ],
+    "文件锁": [
+      "flock"
     ]
   }
 }

@@ -449,6 +449,126 @@
         "-t": [
           "[T]ag / [T]TY",
           "在 `docker build -t app:v1` 中是打镜像标签（Tag），在 `run -it` 中是分配伪终端"
+        ],
+        "cp": [
+          "copy",
+          "在宿主机与容器之间双向拷贝文件"
+        ],
+        "pull": [
+          "pull",
+          "从镜像仓库拉取镜像"
+        ],
+        "push": [
+          "push",
+          "推送本地镜像到仓库"
+        ],
+        "tag": [
+          "tag",
+          "给镜像打新标签/仓库地址"
+        ],
+        "login": [
+          "login",
+          "登录 Docker Registry 仓库"
+        ],
+        "logout": [
+          "logout",
+          "退出镜像仓库登录"
+        ],
+        "save": [
+          "save",
+          "把镜像导出为离线 tar 包"
+        ],
+        "load": [
+          "load",
+          "从离线 tar 包导入镜像"
+        ],
+        "commit": [
+          "commit",
+          "把运行/修改后的容器固化为新镜像"
+        ],
+        "restart": [
+          "restart",
+          "重启容器"
+        ],
+        "stop": [
+          "stop",
+          "优雅停止容器"
+        ],
+        "start": [
+          "start",
+          "启动已停止的容器"
+        ],
+        "rm": [
+          "remove",
+          "删除容器"
+        ],
+        "rmi": [
+          "remove image",
+          "删除镜像"
+        ],
+        "stats": [
+          "stats",
+          "实时查看容器 CPU/内存/网络占用"
+        ],
+        "top": [
+          "top",
+          "查看容器内运行的进程列表"
+        ],
+        "port": [
+          "port",
+          "查看容器端口映射"
+        ],
+        "network": [
+          "network",
+          "管理 Docker 虚拟网络"
+        ],
+        "volume": [
+          "volume",
+          "管理持久化数据卷"
+        ],
+        "system": [
+          "system",
+          "查看磁盘占用/清理无用资源（df / prune）"
+        ],
+        "buildx": [
+          "buildx",
+          "跨架构构建镜像（amd64/arm64）"
+        ],
+        "--name": [
+          "name",
+          "为容器指定自定义名称"
+        ],
+        "--network": [
+          "network",
+          "加入指定 Docker 网络"
+        ],
+        "--restart": [
+          "restart policy",
+          "重启策略（always / unless-stopped）"
+        ],
+        "--build-arg": [
+          "build arg",
+          "向 Dockerfile ARG 传入构建参数"
+        ],
+        "--no-cache": [
+          "no cache",
+          "构建镜像时跳过缓存层"
+        ],
+        "--tail": [
+          "tail",
+          "docker logs 只看最后 N 行"
+        ],
+        "--follow": [
+          "follow",
+          "实时跟踪日志（同 -f）"
+        ],
+        "-a": [
+          "[a]ll",
+          "包括已停止的容器/全部镜像"
+        ],
+        "-q": [
+          "[q]uiet",
+          "只输出容器/镜像 ID（方便管道批处理）"
         ]
       },
       "examples": [
@@ -463,6 +583,14 @@
         [
           "docker compose up -d --build",
           "重新构建并一键在后台拉起整套多容器服务栈"
+        ],
+        [
+          "docker logs -f --tail 100 app",
+          "实时跟踪最近 100 行容器日志"
+        ],
+        [
+          "docker stats --no-stream",
+          "快照查看所有容器当前内存/CPU 占用"
         ]
       ]
     },
@@ -671,6 +799,102 @@
         "-l": [
           "[L]abel selector",
           "按标签键值对精准筛选一组资源（如 `-l app=game-server`）"
+        ],
+        "create": [
+          "create",
+          "命令式创建资源"
+        ],
+        "replace": [
+          "replace",
+          "替换更新已有资源"
+        ],
+        "edit": [
+          "edit",
+          "直接在线编辑线上 YAML（慎用）"
+        ],
+        "patch": [
+          "patch",
+          "局部补丁更新资源字段"
+        ],
+        "rollout": [
+          "rollout",
+          "管理滚动发布（status/restart/undo）"
+        ],
+        "scale": [
+          "scale",
+          "快速扩缩容副本数"
+        ],
+        "autoscale": [
+          "autoscale",
+          "配置 HPA 自动扩缩容"
+        ],
+        "cordon": [
+          "cordon",
+          "标记节点不可调度（维护前）"
+        ],
+        "uncordon": [
+          "uncordon",
+          "恢复节点可调度"
+        ],
+        "drain": [
+          "drain",
+          "安全驱逐节点上的 Pod 以便维护"
+        ],
+        "taint": [
+          "taint",
+          "给节点打污点"
+        ],
+        "label": [
+          "label",
+          "增删改资源标签"
+        ],
+        "annotate": [
+          "annotate",
+          "增删改资源注解"
+        ],
+        "top": [
+          "top",
+          "查看 Node/Pod 实时 CPU 和内存"
+        ],
+        "cp": [
+          "copy",
+          "在本地与 Pod 容器间拷文件"
+        ],
+        "config": [
+          "config",
+          "切换 kubeconfig 上下文/集群"
+        ],
+        "auth": [
+          "auth",
+          "检查 RBAC 权限（如 auth can-i）"
+        ],
+        "events": [
+          "events",
+          "查看集群最新事件与调度报错"
+        ],
+        "--all-namespaces": [
+          "all namespaces",
+          "跨全部命名空间查询（简写 -A）"
+        ],
+        "--previous": [
+          "previous",
+          "查看容器崩溃重启前的上一份日志（-p）"
+        ],
+        "--tail": [
+          "tail",
+          "日志仅看末尾 N 行"
+        ],
+        "--dry-run": [
+          "dry-run",
+          "演练模式（如 --dry-run=client -o yaml）"
+        ],
+        "--replicas": [
+          "replicas",
+          "目标副本数量"
+        ],
+        "--force": [
+          "force",
+          "强制执行（谨慎使用）"
         ]
       },
       "examples": [
@@ -685,6 +909,14 @@
         [
           "kubectl logs -f my-pod --previous",
           "容器反复重启（CrashLoopBackOff）时，抓取它上一轮崩溃瞬间的报错堆栈"
+        ],
+        [
+          "kubectl rollout restart deployment/api -n prod",
+          "无损滚动重启线上 api 服务"
+        ],
+        [
+          "kubectl logs -f -l app=web --tail=50",
+          "按标签实时聚合跟踪多 Pod 日志"
         ]
       ]
     },
@@ -730,6 +962,38 @@
         "--dry-run": [
           "[Dry]-[Run] render",
           "不真正往集群里装，先把渲染生成出来的最终 YAML 打印出来检查对不对"
+        ],
+        "repo": [
+          "repo",
+          "管理 Helm Chart 仓库"
+        ],
+        "search": [
+          "search",
+          "搜索可用 Chart"
+        ],
+        "template": [
+          "template",
+          "本地渲染最终 YAML 不下发集群"
+        ],
+        "history": [
+          "history",
+          "查看版本发布历史"
+        ],
+        "pull": [
+          "pull",
+          "下载 Chart 压缩包到本地"
+        ],
+        "-n": [
+          "[n]amespace",
+          "目标命名空间"
+        ],
+        "--create-namespace": [
+          "create ns",
+          "若命名空间不存在则自动创建"
+        ],
+        "--atomic": [
+          "atomic",
+          "升级失败自动回滚"
         ]
       },
       "examples": [
@@ -1028,6 +1292,14 @@
         "-r": [
           "[R]ead pcap file",
           "在终端读取回放之前 `-w` 存下来的 `.pcap` 抓包文件"
+        ],
+        "-n": [
+          "[n]umeric",
+          "不反解域名/服务名（大幅提升抓包速度）"
+        ],
+        "-s": [
+          "[s]naplen",
+          "抓包截断长度（-s 0 抓完整包）"
         ]
       },
       "examples": [
@@ -1138,6 +1410,14 @@
         "-s": [
           "[S]ignal master",
           "向主进程发控制信号：`nginx -s reload`（零断连平滑热加载新配置）、`stop`、`quit`"
+        ],
+        "-c": [
+          "[c]onfig",
+          "指定自定义 nginx.conf 路径"
+        ],
+        "-V": [
+          "[V]ersion + args",
+          "打印版本与所有编译模块参数"
         ]
       },
       "examples": [
@@ -1365,6 +1645,42 @@
         "destroy": [
           "[Destroy] all managed",
           "⚠️ 一键销毁退订当前工程创建的全部云资源（实验做完省钱利器，生产环境严防误触！）"
+        ],
+        "validate": [
+          "validate",
+          "校验 HCL 配置语法与类型"
+        ],
+        "fmt": [
+          "format",
+          "自动格式化 .tf 文件"
+        ],
+        "output": [
+          "output",
+          "读取输出变量（如公网 IP）"
+        ],
+        "state": [
+          "state",
+          "查看/迁移 Terraform 状态资源"
+        ],
+        "import": [
+          "import",
+          "把已有云资源纳管进 state"
+        ],
+        "-auto-approve": [
+          "auto-approve",
+          "跳过交互确认直接执行"
+        ],
+        "-var": [
+          "variable",
+          "命令行传入变量值"
+        ],
+        "-var-file": [
+          "var file",
+          "指定 .tfvars 变量文件"
+        ],
+        "-target": [
+          "target",
+          "仅针对特定资源执行"
         ]
       },
       "examples": [
@@ -1404,6 +1720,22 @@
         "--check": [
           "[Check] dry-run",
           "预测演练模式：不真改远端服务器配置，只预测哪些机器会发生状态变更"
+        ],
+        "-u": [
+          "[u]ser",
+          "指定远程 SSH 用户"
+        ],
+        "-k": [
+          "ask pass",
+          "交互输入 SSH 登录密码"
+        ],
+        "-K": [
+          "ask become pass",
+          "交互输入 sudo 密码"
+        ],
+        "--diff": [
+          "diff",
+          "显示文件内容变更差异"
         ]
       },
       "examples": [
@@ -1569,6 +1901,878 @@
         [
           "tmux a -t cloud-deploy",
           "SSH 断线重连后，一键无缝回到刚才的部署现场"
+        ]
+      ]
+    },
+    "firewall-cmd": {
+      "etymology": "[firewall] + [c]o[m]man[d]",
+      "zh": "RHEL / CentOS / Fedora 的 firewalld 动态防火墙管理工具",
+      "flags": {
+        "--permanent": [
+          "permanent",
+          "永久写入配置（需 --reload 生效）"
+        ],
+        "--reload": [
+          "reload",
+          "重载防火墙规则不中断现有连接"
+        ],
+        "--add-port": [
+          "add port",
+          "放行指定端口（如 8080/tcp）"
+        ],
+        "--remove-port": [
+          "remove port",
+          "关闭已放行端口"
+        ],
+        "--add-service": [
+          "add service",
+          "按服务名放行（http/https/ssh）"
+        ],
+        "--list-all": [
+          "list all",
+          "查看当前区域全部规则"
+        ],
+        "--zone": [
+          "zone",
+          "指定安全区域（默认 public）"
+        ],
+        "--state": [
+          "state",
+          "检查 firewalld 是否运行"
+        ]
+      },
+      "examples": [
+        [
+          "sudo firewall-cmd --permanent --add-port=8080/tcp && sudo firewall-cmd --reload",
+          "永久放行 8080 端口并生效"
+        ]
+      ]
+    },
+    "openssl": {
+      "etymology": "[Open] [SSL]",
+      "zh": "SSL/TLS 证书生成、检测、加密解密与哈希瑞士军刀",
+      "flags": {
+        "s_client": [
+          "SSL client",
+          "连接远端 TLS 服务检查证书链与到期日"
+        ],
+        "x509": [
+          "X.509 cert",
+          "解析/转换/查看 SSL 证书详情"
+        ],
+        "req": [
+          "request (CSR)",
+          "生成证书签名请求或自签证书"
+        ],
+        "genrsa": [
+          "generate RSA",
+          "生成 RSA 私钥"
+        ],
+        "rand": [
+          "random",
+          "生成密码学安全随机串（如 JWT Secret）"
+        ],
+        "dgst": [
+          "digest",
+          "计算文件签名摘要"
+        ],
+        "-connect": [
+          "connect",
+          "指定 host:port"
+        ],
+        "-servername": [
+          "SNI name",
+          "指定 TLS SNI 域名"
+        ],
+        "-text": [
+          "text",
+          "以人类可读格式展开证书字段"
+        ],
+        "-noout": [
+          "no out",
+          "不打印原始 PEM base64 块"
+        ],
+        "-dates": [
+          "dates",
+          "只看证书生效/过期时间"
+        ],
+        "-base64": [
+          "base64",
+          "以 Base64 输出随机密钥"
+        ]
+      },
+      "examples": [
+        [
+          "openssl x509 -in fullchain.pem -noout -dates",
+          "查看本地证书的生效和到期时间"
+        ],
+        [
+          "openssl rand -base64 32",
+          "生成 32 字节安全随机密钥"
+        ]
+      ]
+    },
+    "certbot": {
+      "etymology": "[cert]ificate + [bot]",
+      "zh": "Let's Encrypt 免费 HTTPS 证书自动申请与续期工具",
+      "flags": {
+        "certonly": [
+          "cert only",
+          "只申请证书不自动改 Web 配置"
+        ],
+        "renew": [
+          "renew",
+          "续期所有即将过期的证书"
+        ],
+        "--nginx": [
+          "nginx plugin",
+          "自动配置 Nginx HTTPS"
+        ],
+        "--standalone": [
+          "standalone",
+          "临时起 80 端口完成验证"
+        ],
+        "--dry-run": [
+          "dry run",
+          "模拟续期测试（不消耗配额）"
+        ],
+        "-d": [
+          "[d]omain",
+          "指定要签发的域名"
+        ]
+      },
+      "examples": [
+        [
+          "sudo certbot renew --dry-run",
+          "测试自动续期定时任务是否正常"
+        ]
+      ]
+    },
+    "openstack": {
+      "etymology": "[Open] [Stack] CLI",
+      "zh": "OpenStack 私有云/实验环境统一命令行管理工具",
+      "flags": {
+        "server": [
+          "server (Nova)",
+          "管理云主机实例（list/create/delete）"
+        ],
+        "network": [
+          "network (Neutron)",
+          "管理虚拟网络"
+        ],
+        "subnet": [
+          "subnet",
+          "管理子网与 DHCP 网段"
+        ],
+        "router": [
+          "router",
+          "管理虚拟路由器"
+        ],
+        "image": [
+          "image (Glance)",
+          "管理镜像列表与上传"
+        ],
+        "flavor": [
+          "flavor",
+          "查看云主机规格模板"
+        ],
+        "volume": [
+          "volume (Cinder)",
+          "管理云硬盘卷"
+        ],
+        "security group": [
+          "security group",
+          "管理安全组防火墙规则"
+        ],
+        "floating ip": [
+          "floating ip",
+          "管理公网浮动 IP"
+        ],
+        "keypair": [
+          "keypair",
+          "管理 SSH 密钥对"
+        ],
+        "project": [
+          "project (Keystone)",
+          "管理租户项目"
+        ],
+        "user": [
+          "user",
+          "管理身份用户"
+        ],
+        "token": [
+          "token",
+          "申请/校验身份令牌"
+        ],
+        "catalog": [
+          "catalog",
+          "查看所有云服务端点地址"
+        ],
+        "-f": [
+          "[f]ormat",
+          "输出格式（table/json/value/yaml）"
+        ],
+        "-c": [
+          "[c]olumn",
+          "仅输出指定列"
+        ],
+        "--fit-width": [
+          "fit width",
+          "自动适配终端宽度不折行"
+        ]
+      },
+      "examples": [
+        [
+          "openstack server list --fit-width",
+          "查看全部云主机实例状态与 IP"
+        ],
+        [
+          "openstack service list",
+          "确认 Keystone/Nova/Neutron/Glance 服务是否就绪"
+        ]
+      ]
+    },
+    "yum": {
+      "etymology": "[Y]ellowdog [U]pdater, [M]odified",
+      "zh": "CentOS 7/RHEL 旧版 RPM 软件包管理器",
+      "flags": {
+        "install": [
+          "install",
+          "安装软件包"
+        ],
+        "remove": [
+          "remove",
+          "卸载软件包"
+        ],
+        "update": [
+          "update",
+          "更新系统或指定包"
+        ],
+        "search": [
+          "search",
+          "搜索可用软件包"
+        ],
+        "provides": [
+          "provides",
+          "反查某命令/文件属于哪个包"
+        ],
+        "-y": [
+          "[y]es",
+          "自动回答 yes 免确认"
+        ]
+      },
+      "examples": [
+        [
+          "sudo yum install -y nginx",
+          "一键安装 Nginx"
+        ]
+      ]
+    },
+    "dnf": {
+      "etymology": "[D]a[n]di[f]ied YUM",
+      "zh": "Fedora / RHEL 8+ / Rocky Linux 默认包管理器（YUM 继任者）",
+      "flags": {
+        "install": [
+          "install",
+          "安装软件包"
+        ],
+        "remove": [
+          "remove",
+          "卸载软件包"
+        ],
+        "upgrade": [
+          "upgrade",
+          "升级全部已安装包"
+        ],
+        "search": [
+          "search",
+          "检索软件仓库"
+        ],
+        "autoremove": [
+          "autoremove",
+          "清理无用的孤儿依赖"
+        ],
+        "-y": [
+          "[y]es",
+          "自动确认安装"
+        ]
+      },
+      "examples": [
+        [
+          "sudo dnf upgrade --refresh",
+          "强制刷新元数据并升级系统"
+        ]
+      ]
+    },
+    "rpm": {
+      "etymology": "[R]PM [P]ackage [M]anager",
+      "zh": "底层 .rpm 软件包安装、查询与校验工具",
+      "flags": {
+        "-q": [
+          "[q]uery",
+          "查询已安装包"
+        ],
+        "-a": [
+          "[a]ll",
+          "全部已安装包（常用 rpm -qa）"
+        ],
+        "-l": [
+          "[l]ist files",
+          "列出某包安装的全部文件路径"
+        ],
+        "-f": [
+          "[f]ile owner",
+          "反查文件来自哪个包"
+        ],
+        "-i": [
+          "[i]nstall / info",
+          "安装或查看包详情"
+        ],
+        "-v": [
+          "[v]erbose",
+          "详细输出"
+        ],
+        "-h": [
+          "[h]ash marks",
+          "打印进度条（rpm -ivh）"
+        ],
+        "-e": [
+          "[e]rase",
+          "卸载包"
+        ]
+      },
+      "examples": [
+        [
+          "rpm -qa | grep openssl",
+          "检查已安装的 OpenSSL 包版本"
+        ]
+      ]
+    },
+    "snap": {
+      "etymology": "[snap] package",
+      "zh": "Ubuntu 沙箱化通用软件包管理器",
+      "flags": {
+        "install": [
+          "install",
+          "安装 Snap 应用"
+        ],
+        "remove": [
+          "remove",
+          "卸载 Snap 应用"
+        ],
+        "list": [
+          "list",
+          "列出已安装 Snap"
+        ],
+        "refresh": [
+          "refresh",
+          "更新全部或指定 Snap"
+        ]
+      },
+      "examples": [
+        [
+          "snap list",
+          "查看本机所有 Snap 包及版本"
+        ]
+      ]
+    },
+    "flatpak": {
+      "etymology": "[flat] + [pack]",
+      "zh": "跨发行版的 Linux 桌面应用沙箱打包与管理器",
+      "flags": {
+        "install": [
+          "install",
+          "安装应用"
+        ],
+        "uninstall": [
+          "uninstall",
+          "卸载应用"
+        ],
+        "update": [
+          "update",
+          "更新全部应用"
+        ],
+        "list": [
+          "list",
+          "列出已安装应用"
+        ],
+        "run": [
+          "run",
+          "从命令行启动 Flatpak 应用"
+        ]
+      },
+      "examples": [
+        [
+          "flatpak update -y",
+          "一键更新全部桌面 Flatpak 应用"
+        ]
+      ]
+    },
+    "service": {
+      "etymology": "[service] control",
+      "zh": "兼容 SysVinit 的旧式服务启停入口（底层转交 systemctl）",
+      "flags": {
+        "status": [
+          "status",
+          "查看服务状态"
+        ],
+        "start": [
+          "start",
+          "启动服务"
+        ],
+        "stop": [
+          "stop",
+          "停止服务"
+        ],
+        "restart": [
+          "restart",
+          "重启服务"
+        ],
+        "--status-all": [
+          "status all",
+          "列出所有传统服务状态"
+        ]
+      },
+      "examples": [
+        [
+          "sudo service nginx restart",
+          "重启 Nginx 服务"
+        ]
+      ]
+    },
+    "k9s": {
+      "etymology": "[K]ubernetes + [9] + [s]",
+      "zh": "极速交互式 Kubernetes 终端集群监控与管理面板",
+      "flags": {
+        "-n": [
+          "[n]amespace",
+          "启动时直接进入指定命名空间"
+        ],
+        "-A": [
+          "[A]ll namespaces",
+          "全局命名空间视图"
+        ],
+        "--context": [
+          "context",
+          "指定 kubeconfig 集群上下文"
+        ],
+        "--readonly": [
+          "read-only",
+          "只读模式防止误删线上资源"
+        ]
+      },
+      "examples": [
+        [
+          "k9s -n prod --readonly",
+          "只读安全巡检生产命名空间"
+        ]
+      ]
+    },
+    "minikube": {
+      "etymology": "[mini] + [kube]rnetes",
+      "zh": "本地一键启动单节点 Kubernetes 学习集群",
+      "flags": {
+        "start": [
+          "start",
+          "创建并启动本地集群"
+        ],
+        "stop": [
+          "stop",
+          "暂停集群"
+        ],
+        "delete": [
+          "delete",
+          "销毁本地集群"
+        ],
+        "status": [
+          "status",
+          "检查集群健康状态"
+        ],
+        "dashboard": [
+          "dashboard",
+          "打开 Web 可视化控制台"
+        ],
+        "--driver": [
+          "driver",
+          "指定底层驱动（docker/kvm2）"
+        ]
+      },
+      "examples": [
+        [
+          "minikube start --driver=docker",
+          "使用 Docker 驱动启动本地 K8s"
+        ]
+      ]
+    },
+    "k3s": {
+      "etymology": "[k3s] (lightweight k8s)",
+      "zh": "Rancher 推出的超轻量单二进制 Kubernetes 发行版",
+      "flags": {
+        "server": [
+          "server",
+          "以控制面节点启动"
+        ],
+        "agent": [
+          "agent",
+          "以工作节点加入集群"
+        ],
+        "kubectl": [
+          "kubectl",
+          "使用内置的 kubectl"
+        ]
+      },
+      "examples": [
+        [
+          "sudo k3s kubectl get nodes",
+          "查看 k3s 节点就绪状态"
+        ]
+      ]
+    },
+    "istioctl": {
+      "etymology": "[istio] + [c]on[t]ro[l]",
+      "zh": "Istio 服务网格诊断、安装与流量治理 CLI",
+      "flags": {
+        "analyze": [
+          "analyze",
+          "静态分析网格配置错误与警告"
+        ],
+        "proxy-status": [
+          "proxy status",
+          "查看 Envoy sidecar 同步状态"
+        ],
+        "install": [
+          "install",
+          "安装或升级 Istio 控制面"
+        ]
+      },
+      "examples": [
+        [
+          "istioctl analyze -A",
+          "一键扫描全集群 Istio 规则问题"
+        ]
+      ]
+    },
+    "aws": {
+      "etymology": "[A]mazon [W]eb [S]ervices CLI",
+      "zh": "AWS 公有云统一命令行管理工具",
+      "flags": {
+        "s3": [
+          "S3",
+          "对象存储文件同步与管理"
+        ],
+        "ec2": [
+          "EC2",
+          "云服务器实例管理"
+        ],
+        "eks": [
+          "EKS",
+          "托管 Kubernetes 服务"
+        ],
+        "iam": [
+          "IAM",
+          "权限与身份策略管理"
+        ],
+        "configure": [
+          "configure",
+          "配置 AccessKey 与默认区域"
+        ],
+        "--region": [
+          "region",
+          "指定操作区域"
+        ],
+        "--profile": [
+          "profile",
+          "切换命名凭据配置"
+        ],
+        "--output": [
+          "output",
+          "输出格式（json/table/text）"
+        ]
+      },
+      "examples": [
+        [
+          "aws s3 ls s3://my-bucket/",
+          "列出 S3 存储桶内的对象"
+        ]
+      ]
+    },
+    "gcloud": {
+      "etymology": "[G]oogle [Cloud] CLI",
+      "zh": "Google Cloud Platform (GCP) 统一命令行工具",
+      "flags": {
+        "auth": [
+          "auth",
+          "登录与管理凭据"
+        ],
+        "config": [
+          "config",
+          "设置默认项目与区域"
+        ],
+        "compute": [
+          "compute",
+          "管理 GCE 虚拟机"
+        ],
+        "container": [
+          "container",
+          "管理 GKE Kubernetes 集群"
+        ],
+        "run": [
+          "run",
+          "部署 Cloud Run 无服务器容器"
+        ],
+        "--project": [
+          "project",
+          "临时指定 GCP 项目 ID"
+        ]
+      },
+      "examples": [
+        [
+          "gcloud auth list",
+          "查看当前激活的 GCP 账号"
+        ]
+      ]
+    },
+    "az": {
+      "etymology": "[Az]ure CLI",
+      "zh": "Microsoft Azure 公有云命令行工具",
+      "flags": {
+        "login": [
+          "login",
+          "登录 Azure 账号"
+        ],
+        "vm": [
+          "vm",
+          "管理虚拟机"
+        ],
+        "aks": [
+          "AKS",
+          "管理 Kubernetes 集群"
+        ],
+        "group": [
+          "resource group",
+          "管理资源组"
+        ],
+        "-o": [
+          "[o]utput",
+          "输出格式（table/json/tsv）"
+        ]
+      },
+      "examples": [
+        [
+          "az group list -o table",
+          "以表格列出所有资源组"
+        ]
+      ]
+    },
+    "caddy": {
+      "etymology": "[caddy] server",
+      "zh": "自带自动 HTTPS 证书的现代化 Web 服务器 / 反向代理",
+      "flags": {
+        "run": [
+          "run",
+          "前台启动 Caddy 服务"
+        ],
+        "start": [
+          "start",
+          "后台守护启动"
+        ],
+        "reload": [
+          "reload",
+          "热重载 Caddyfile"
+        ],
+        "validate": [
+          "validate",
+          "校验 Caddyfile 语法"
+        ],
+        "fmt": [
+          "format",
+          "格式化 Caddyfile"
+        ],
+        "reverse-proxy": [
+          "reverse-proxy",
+          "一行命令临时起反代"
+        ]
+      },
+      "examples": [
+        [
+          "caddy reverse-proxy --from :8080 --to 127.0.0.1:3000",
+          "一行命令启动本地反向代理"
+        ]
+      ]
+    },
+    "haproxy": {
+      "etymology": "[H]igh [A]vailability [Proxy]",
+      "zh": "高性能四层/七层 TCP 与 HTTP 负载均衡器",
+      "flags": {
+        "-c": [
+          "[c]heck",
+          "校验配置文件语法"
+        ],
+        "-f": [
+          "[f]ile",
+          "指定 haproxy.cfg 路径"
+        ],
+        "-v": [
+          "[v]ersion",
+          "显示版本"
+        ]
+      },
+      "examples": [
+        [
+          "haproxy -c -f /etc/haproxy/haproxy.cfg",
+          "重载前校验 HAProxy 配置"
+        ]
+      ]
+    },
+    "socat": {
+      "etymology": "[SO]cket [CAT]",
+      "zh": "超级网络/文件描述符双向数据转发瑞士军刀（强化版 nc）",
+      "flags": {
+        "-d": [
+          "[d]ebug",
+          "增加调试输出级别（-dd）"
+        ]
+      },
+      "examples": [
+        [
+          "socat TCP-LISTEN:8080,fork TCP:127.0.0.1:3000",
+          "轻量级 TCP 端口转发"
+        ]
+      ]
+    },
+    "iperf3": {
+      "etymology": "[i]nternet [perf]ormance v[3]",
+      "zh": "测量两台主机之间真实 TCP/UDP 最大带宽的工具",
+      "flags": {
+        "-s": [
+          "[s]erver",
+          "以接收端服务器模式启动"
+        ],
+        "-c": [
+          "[c]lient",
+          "连接目标 IP 开始测速"
+        ],
+        "-t": [
+          "[t]ime",
+          "测试持续秒数（默认 10s）"
+        ],
+        "-P": [
+          "[P]arallel",
+          "并行流数量"
+        ],
+        "-R": [
+          "[R]everse",
+          "反向测速（测下行带宽）"
+        ],
+        "-u": [
+          "[u]dp",
+          "使用 UDP 协议测试"
+        ]
+      },
+      "examples": [
+        [
+          "iperf3 -c 10.0.0.2 -P 4 -t 10",
+          "4 并发流压测内网吞吐带宽"
+        ]
+      ]
+    },
+    "nmap": {
+      "etymology": "[N]etwork [Map]per",
+      "zh": "网络端口扫描、存活主机探测与服务指纹识别工具",
+      "flags": {
+        "-p": [
+          "[p]orts",
+          "指定端口范围（如 -p 22,80,443 或 -p-）"
+        ],
+        "-sV": [
+          "service [V]ersion",
+          "探测端口背后的服务版本"
+        ],
+        "-sn": [
+          "ping scan ([n]o port)",
+          "只扫存活主机不扫端口"
+        ],
+        "-Pn": [
+          "skip ping",
+          "跳过主机存活探测直接扫端口"
+        ],
+        "-A": [
+          "[A]ggressive",
+          "综合探测 OS/版本/脚本/路由"
+        ],
+        "-T4": [
+          "timing 4",
+          "加速扫描节奏"
+        ]
+      },
+      "examples": [
+        [
+          "nmap -sn 192.168.1.0/24",
+          "快速扫描局域网内所有在线设备"
+        ]
+      ]
+    },
+    "wg": {
+      "etymology": "[W]ire[G]uard",
+      "zh": "现代高性能内核级 VPN 隧道管理与密钥生成工具",
+      "flags": {
+        "show": [
+          "show",
+          "查看当前隧道接口、对端与握手状态"
+        ],
+        "genkey": [
+          "genkey",
+          "生成私钥"
+        ],
+        "pubkey": [
+          "pubkey",
+          "从私钥推导公钥"
+        ]
+      },
+      "examples": [
+        [
+          "sudo wg show",
+          "查看 WireGuard 连接与最新握手时间"
+        ]
+      ]
+    },
+    "wg-quick": {
+      "etymology": "[W]ire[G]uard [quick]",
+      "zh": "按配置文件一键拉起或关闭 WireGuard 隧道",
+      "flags": {
+        "up": [
+          "up",
+          "启动指定 VPN 配置"
+        ],
+        "down": [
+          "down",
+          "关闭指定 VPN 配置"
+        ]
+      },
+      "examples": [
+        [
+          "sudo wg-quick up wg0",
+          "一键连接 wg0 隧道"
+        ]
+      ]
+    },
+    "openvpn": {
+      "etymology": "[Open] [VPN]",
+      "zh": "经典的跨平台 SSL/TLS 虚拟专用网络客户端/服务端",
+      "flags": {
+        "--config": [
+          "config",
+          "指定 .ovpn 配置文件"
+        ],
+        "--daemon": [
+          "daemon",
+          "后台守护运行"
+        ]
+      },
+      "examples": [
+        [
+          "sudo openvpn --config client.ovpn",
+          "使用 .ovpn 文件建立 VPN 连接"
         ]
       ]
     }
@@ -1813,6 +3017,43 @@
       "sysctl",
       "lsmod",
       "modprobe"
+    ],
+    "防火墙": [
+      "ufw",
+      "firewall-cmd",
+      "iptables",
+      "nft"
+    ],
+    "证书": [
+      "openssl",
+      "certbot"
+    ],
+    "HTTPS": [
+      "certbot",
+      "openssl",
+      "nginx",
+      "caddy"
+    ],
+    "OpenStack": [
+      "openstack"
+    ],
+    "测带宽": [
+      "iperf3"
+    ],
+    "端口扫描": [
+      "nmap",
+      "nc",
+      "ss"
+    ],
+    "VPN": [
+      "wg",
+      "wg-quick",
+      "openvpn"
+    ],
+    "反代": [
+      "nginx",
+      "caddy",
+      "haproxy"
     ]
   }
 }
