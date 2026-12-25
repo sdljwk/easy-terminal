@@ -1,0 +1,566 @@
+{
+  "name": "data",
+  "description": "Databases and storage",
+  "version": "1.0.0",
+  "commands": {
+    "mysql": {
+      "etymology": "[My][SQL]",
+      "desc": "Run SQL queries against MySQL or MariaDB",
+      "flags": {
+        "-h": [
+          "[h]ost",
+          "Choose the target host"
+        ],
+        "-P": [
+          "[P]ort",
+          "Specify the port number"
+        ],
+        "-u": [
+          "[u]ser",
+          "Specify the user name"
+        ],
+        "-p": [
+          "[p]assword",
+          ""
+        ],
+        "-D": [
+          "[D]atabase",
+          ""
+        ],
+        "-e": [
+          "[e]xecute",
+          ""
+        ],
+        "-B": [
+          "[B]atch",
+          ""
+        ],
+        "--default-character-set": [
+          "charset",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mysql -h 127.0.0.1 -u root -p -e 'SHOW DATABASES;'",
+          ""
+        ]
+      ]
+    },
+    "mysqldump": {
+      "etymology": "[MySQL] + [dump]",
+      "desc": "Export MySQL databases as SQL",
+      "flags": {
+        "-u": [
+          "[u]ser",
+          "Specify the user name"
+        ],
+        "-p": [
+          "[p]assword",
+          ""
+        ],
+        "-h": [
+          "[h]ost",
+          "Choose the target host"
+        ],
+        "-P": [
+          "[P]ort",
+          "Specify the port number"
+        ],
+        "--all-databases": [
+          "all DBs",
+          ""
+        ],
+        "--single-transaction": [
+          "single tx",
+          ""
+        ],
+        "--routines": [
+          "routines",
+          ""
+        ],
+        "--no-data": [
+          "no data",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mysqldump -u root -p --single-transaction mydb > mydb.sql",
+          ""
+        ]
+      ]
+    },
+    "psql": {
+      "etymology": "[P]ostgre[SQL] terminal",
+      "desc": "Query PostgreSQL interactively",
+      "flags": {
+        "-h": [
+          "[h]ost",
+          "Choose the target host"
+        ],
+        "-p": [
+          "[p]ort",
+          "Specify the port number"
+        ],
+        "-U": [
+          "[U]ser",
+          "Specify the user name"
+        ],
+        "-d": [
+          "[d]atabase",
+          ""
+        ],
+        "-c": [
+          "[c]ommand",
+          ""
+        ],
+        "-f": [
+          "[f]ile",
+          ""
+        ],
+        "-W": [
+          "password",
+          ""
+        ],
+        "-t": [
+          "[t]uples-only",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "psql -h 127.0.0.1 -U postgres -d app -c '\\dt'",
+          ""
+        ]
+      ]
+    },
+    "pg_dump": {
+      "etymology": "[P]ost[g]res [dump]",
+      "desc": "Back up a PostgreSQL database",
+      "flags": {
+        "-U": [
+          "[U]ser",
+          "Specify the user name"
+        ],
+        "-h": [
+          "[h]ost",
+          "Choose the target host"
+        ],
+        "-F": [
+          "[F]ormat",
+          ""
+        ],
+        "-f": [
+          "[f]ile",
+          ""
+        ],
+        "-s": [
+          "[s]chema-only",
+          ""
+        ],
+        "-t": [
+          "[t]able",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "pg_dump -U postgres -Fc -f backup.dump mydb",
+          ""
+        ]
+      ]
+    },
+    "pg_restore": {
+      "etymology": "[P]ost[g]res [restore]",
+      "desc": "Restore a PostgreSQL archive",
+      "flags": {
+        "-d": [
+          "[d]bname",
+          ""
+        ],
+        "-U": [
+          "[U]ser",
+          "Specify the user name"
+        ],
+        "-j": [
+          "[j]obs",
+          ""
+        ],
+        "-c": [
+          "[c]lean",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "pg_restore -U postgres -d mydb -j 4 backup.dump",
+          ""
+        ]
+      ]
+    },
+    "createdb": {
+      "etymology": "[create] [d]ata[b]ase",
+      "desc": "Create a PostgreSQL database",
+      "flags": {
+        "-U": [
+          "[U]ser",
+          "Specify the user name"
+        ],
+        "-O": [
+          "[O]wner",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "createdb -U postgres myapp",
+          ""
+        ]
+      ]
+    },
+    "dropdb": {
+      "etymology": "[drop] [d]ata[b]ase",
+      "desc": "Remove a PostgreSQL database",
+      "flags": {
+        "--if-exists": [
+          "if exists",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "dropdb --if-exists test_db",
+          ""
+        ]
+      ]
+    },
+    "sqlite3": {
+      "etymology": "[SQL] + [ite] + [3]",
+      "desc": "Query a local SQLite file",
+      "flags": {
+        "-header": [
+          "header",
+          "Set a header"
+        ],
+        "-column": [
+          "column",
+          ""
+        ],
+        "-csv": [
+          "CSV",
+          ""
+        ],
+        "-json": [
+          "JSON",
+          ""
+        ],
+        "-readonly": [
+          "readonly",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sqlite3 -header -column app.db 'SELECT * FROM users LIMIT 10;'",
+          ""
+        ]
+      ]
+    },
+    "redis-cli": {
+      "etymology": "[Redis] [CLI]",
+      "desc": "Run Redis commands",
+      "flags": {
+        "-h": [
+          "[h]ost",
+          "Choose the target host"
+        ],
+        "-p": [
+          "[p]ort",
+          "Specify the port number"
+        ],
+        "-a": [
+          "[a]uth",
+          ""
+        ],
+        "-n": [
+          "db [n]umber",
+          ""
+        ],
+        "--stat": [
+          "stat",
+          ""
+        ],
+        "--bigkeys": [
+          "bigkeys",
+          ""
+        ],
+        "--latency": [
+          "latency",
+          ""
+        ],
+        "--scan": [
+          "scan",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "redis-cli --stat",
+          ""
+        ],
+        [
+          "redis-cli --bigkeys",
+          ""
+        ]
+      ]
+    },
+    "redis-benchmark": {
+      "etymology": "[Redis] [benchmark]",
+      "desc": "Measure Redis performance",
+      "flags": {
+        "-c": [
+          "[c]lients",
+          ""
+        ],
+        "-n": [
+          "[n]um requests",
+          ""
+        ],
+        "-t": [
+          "[t]ests",
+          ""
+        ],
+        "-q": [
+          "[q]uiet",
+          "Suppress routine output"
+        ]
+      },
+      "examples": [
+        [
+          "redis-benchmark -t set,get -n 100000 -q",
+          ""
+        ]
+      ]
+    },
+    "mongosh": {
+      "etymology": "[Mongo]DB [sh]ell",
+      "desc": "Query MongoDB interactively",
+      "flags": {
+        "--eval": [
+          "eval",
+          ""
+        ],
+        "--quiet": [
+          "quiet",
+          "Suppress routine output"
+        ]
+      },
+      "examples": [
+        [
+          "mongosh mongodb://localhost:27017/mydb --eval 'db.stats()'",
+          ""
+        ]
+      ]
+    },
+    "mongodump": {
+      "etymology": "[Mongo]DB [dump]",
+      "desc": "Export MongoDB data as BSON",
+      "flags": {
+        "--uri": [
+          "URI",
+          ""
+        ],
+        "--out": [
+          "out",
+          ""
+        ],
+        "--gzip": [
+          "gzip",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mongodump --uri='mongodb://localhost:27017/mydb' --gzip --out=./bak",
+          ""
+        ]
+      ]
+    },
+    "mongorestore": {
+      "etymology": "[Mongo]DB [restore]",
+      "desc": "Restore a MongoDB dump",
+      "flags": {
+        "--gzip": [
+          "gzip",
+          ""
+        ],
+        "--drop": [
+          "drop",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mongorestore --gzip ./bak",
+          ""
+        ]
+      ]
+    },
+    "clickhouse-client": {
+      "etymology": "[ClickHouse] [client]",
+      "desc": "Query ClickHouse",
+      "flags": {
+        "-h": [
+          "[h]ost",
+          "Choose the target host"
+        ],
+        "-q": [
+          "[q]uery",
+          ""
+        ],
+        "--format": [
+          "format",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "clickhouse-client -q 'SELECT count() FROM events'",
+          ""
+        ]
+      ]
+    },
+    "duckdb": {
+      "etymology": "[Duck]DB",
+      "desc": "Analyze local files with SQL",
+      "flags": {
+        "-c": [
+          "[c]ommand",
+          ""
+        ],
+        "-readonly": [
+          "readonly",
+          ""
+        ],
+        "-json": [
+          "json",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "duckdb -c \"SELECT * FROM 'data.parquet' LIMIT 10\"",
+          ""
+        ]
+      ]
+    },
+    "rabbitmqctl": {
+      "etymology": "[RabbitMQ] + [c]on[t]ro[l]",
+      "desc": "Manage RabbitMQ queues and nodes",
+      "flags": {
+        "status": [
+          "status",
+          ""
+        ],
+        "list_queues": [
+          "list queues",
+          ""
+        ],
+        "list_users": [
+          "list users",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo rabbitmqctl list_queues name messages consumers",
+          ""
+        ]
+      ]
+    },
+    "kafka-topics.sh": {
+      "etymology": "[Kafka] [topics]",
+      "desc": "Manage Kafka topics",
+      "flags": {
+        "--bootstrap-server": [
+          "bootstrap server",
+          ""
+        ],
+        "--list": [
+          "list",
+          ""
+        ],
+        "--create": [
+          "create",
+          ""
+        ],
+        "--describe": [
+          "describe",
+          ""
+        ],
+        "--topic": [
+          "topic",
+          ""
+        ],
+        "--partitions": [
+          "partitions",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "kafka-topics.sh --bootstrap-server localhost:9092 --list",
+          ""
+        ]
+      ]
+    },
+    "mc": {
+      "etymology": "[M]inIO [C]lient",
+      "desc": "Manage MinIO and S3 objects",
+      "flags": {
+        "alias": [
+          "alias",
+          ""
+        ],
+        "ls": [
+          "list",
+          ""
+        ],
+        "cp": [
+          "copy",
+          ""
+        ],
+        "mirror": [
+          "mirror",
+          ""
+        ],
+        "mb": [
+          "make bucket",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mc mirror ./assets myminio/static-assets",
+          ""
+        ]
+      ]
+    }
+  },
+  "aliases": {
+    "redis": "redis-cli",
+    "mongo": "mongosh",
+    "sqlite": "sqlite3"
+  },
+  "danger_patterns": [
+    [
+      "\\bdropdb\\b",
+      "This removes a whole database. Check the database name and backups."
+    ],
+    [
+      "\\bredis-cli\\b.*\\b(FLUSHALL|FLUSHDB)\\b",
+      "This can erase all keys in one or more Redis databases."
+    ]
+  ]
+}

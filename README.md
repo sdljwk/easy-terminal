@@ -4,6 +4,21 @@
 
 告别死记硬背 Linux 与云计算命令！**简单终端**全程采用**纯终端内联**方式（无分屏、无全屏 TUI 接管），用 **英文原词词根高亮 + 中文释义 + 大小写规律 + 实战示例 + 历史冷知识 + Shell 符号拆解**，让你看懂每一条命令为什么这样写。
 
+## 2.2.0 新增内容
+
+新增 Shell 内置命令、SSH、系统诊断、性能监控、游戏兼容、图形诊断、文件与备份七个词包。用 `lx --packs` 查看。
+
+```sh
+lx SSH
+lx --abbr pid
+lx /usr
+lx --error 'bash: ./app: Permission denied'
+lx docker run -v
+lx docker compose down -v
+```
+
+大写缩写直接查含义，小写 `ssh` 仍然查询命令。可用 `--dir /var/log` 查询目录，或给完整报错加引号查询。参数规则匹配紧跟命令名的子命令，前置全局选项可能使结果回退到通用解释。
+
 ## 适用人群
 
 - **中文母语的 Linux / 运维 / 云计算学习者**：经常记不住 `-xzvf`、`ss -tulpn`、`virsh`、`kubectl` 等参数组合的由来
@@ -25,53 +40,47 @@
   - `lx --save-last [--local]`：收藏上一条命令到个人词库（加 `--local` 写入当前项目 `.lx.json`）
   - `lx --fix`：读取上一条命令与退出码，内联给出常见故障排查建议
 - **模块化词包与项目级词库**：
-  - 内置 `core`（90 条 Linux 核心命令）与 `cloud`（38 条 KVM / Docker / K8s / 网络 / 存储 / IaC 命令）
+  - 内置 12 个词包，共 356 条命令。
   - `lx --packs` 查看 / 启停词包
   - 自动向上查找最近的 `.lx.json`（截至 `.git` 根目录）并高优先级合并
 - **自定义词库 & 个人生词本**：
   - `lx --add` / `--edit` / `--del` / `--custom` / `--export` / `--import`
   - `lx -b` 查看高频生词榜，`lx -q` 随机词源闪卡抽查
-- **零依赖单文件打包**：`python3 scripts/build_zipapp.py` 生成独立可执行文件 `dist/lx`（内置全部 JSON 词包，纯 Python 标准库）。
+- **Rust 单文件构建**。词包在编译时嵌入程序。
 
-## 快速安装
+## 中文版构建与安装
 
-```bash
-git clone <你的仓库地址> easy-terminal
-cd easy-terminal
-bash install.sh
-source ~/.zshrc   # Bash 用户执行 source ~/.bashrc
+在仓库根目录执行以下命令，需要 Rust 和 Cargo。
+
+```sh
+cargo test
+cargo build --release
+install -Dm755 target/release/lx "$HOME/.local/bin/lx"
+export PATH="$HOME/.local/bin:$PATH"
+lx --help
 ```
 
-## 开发与测试
+## 查询示例
 
-```bash
-make test    # 运行全部单元测试
-make build   # 构建单文件 dist/lx
-make install # 构建并安装到 ~/.local/bin/lx
+```sh
+lx tar -xzvf archive.tar.gz
+lx 'ps aux | grep nginx 2>&1'
+lx chmod 755
+lx 查端口占用
+lx --packs
 ```
 
-## 目录结构
+整条管道要用单引号包住，避免当前 Shell 执行其中的操作。示例仅供学习，风险提示只能识别部分写法。
 
-```text
-easy-terminal/
-├── src/lx/
-│   ├── cli.py           # CLI 主调度与内联交互
-│   ├── parser.py        # 管道拆分、参数展开、高危检测、故障诊断与 AI 兜底
-│   ├── renderer.py      # ANSI 圆角卡片与 CJK 换行排版
-│   ├── shell_syntax.py  # Shell 符号/重定向/变量展开拆解
-│   ├── shell_init.py    # lx init zsh / bash 生成器
-│   ├── hotkeys.py       # 快捷键解析与热重绑
-│   └── store.py         # 词包加载、.lx.json 发现、自定义词库、生词本与历史读取
-├── packs/
-│   ├── core.json        # Linux 核心词包
-│   └── cloud.json       # 云计算与虚拟化词包
-├── scripts/
-│   └── build_zipapp.py  # 单文件可执行包构建脚本
-├── tests/test_lx.py     # 单元测试
-├── install.sh           # 一键安装脚本
-├── uninstall.sh         # 卸载脚本
-└── LICENSE              # MIT 开源协议
-```
+## 快捷键与词库
+
+Zsh 使用 `eval "$(lx init zsh)"`，Bash 使用 `eval "$(lx init bash)"`。输入命令后按 Alt+H 查看解释。原版集成可能调整 GNOME 终端菜单快捷键设置。
+
+生词本和词库默认存放在 `~/.local/share/lx`，项目词库使用 `.lx.json`。请勿输入含密码或令牌的命令。原版查询未收录内容时可能调用本机程序的帮助或已安装的 AI 工具。
+
+## 版本目录
+
+根目录的 Rust 项目构建中文版。独立的[英文版](english/README.md)位于 `english/`，拥有自己的构建清单、词库和配置。旧版 Python 实现保留在 `src/lx/`。
 
 ## 作者与协议
 

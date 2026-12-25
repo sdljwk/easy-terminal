@@ -1,0 +1,87 @@
+{
+  "name": "remote",
+  "description": "SSH and remote access",
+  "version": "2.2.0",
+  "commands": {
+    "ssh-keygen": {
+      "etymology": "SSH [Key] [Gen]erator",
+      "desc": "Generate or inspect SSH keys",
+      "flags": {
+        "-l": [
+          "List",
+          "Show the fingerprint"
+        ],
+        "-f": [
+          "File",
+          "Select a key file"
+        ],
+        "-t": [
+          "Type",
+          "Choose the key type"
+        ]
+      },
+      "examples": [
+        [
+          "ssh-keygen -lf ~/.ssh/id_ed25519.pub",
+          ""
+        ]
+      ]
+    },
+    "ssh-copy-id": {
+      "etymology": "SSH [Copy] [ID]entity",
+      "desc": "Add a public key to a remote account",
+      "flags": {
+        "-i": [
+          "Identity",
+          "Select a public key file"
+        ],
+        "-p": [
+          "Port",
+          "Choose the remote port"
+        ]
+      },
+      "examples": [
+        [
+          "ssh-copy-id -i ~/.ssh/id_ed25519.pub user@host",
+          ""
+        ]
+      ]
+    },
+    "ssh-agent": {
+      "etymology": "SSH authentication [Agent]",
+      "desc": "Start an agent that signs requests for SSH clients",
+      "flags": {
+        "-s": [
+          "Shell",
+          "Print Bourne shell environment commands"
+        ]
+      },
+      "examples": [
+        [
+          "ssh-agent -s",
+          ""
+        ]
+      ]
+    },
+    "ssh-add": {
+      "etymology": "SSH [Add]",
+      "desc": "Manage identities held by the SSH agent",
+      "flags": {
+        "-l": [
+          "List",
+          "List fingerprints"
+        ],
+        "-L": [
+          "List public keys",
+          "List public keys"
+        ]
+      },
+      "examples": [
+        [
+          "ssh-add -l",
+          ""
+        ]
+      ]
+    }
+  }
+}

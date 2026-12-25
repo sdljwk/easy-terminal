@@ -1,0 +1,2579 @@
+{
+  "name": "cloud",
+  "description": "Cloud, containers and networks",
+  "version": "2.0.0",
+  "commands": {
+    "kvm": {
+      "etymology": "[K]ernel-based [V]irtual [M]achine",
+      "desc": "Run a virtual machine with Linux hardware acceleration",
+      "flags": {
+        "-enable-kvm": [
+          "[Enable] [KVM] acceleration",
+          ""
+        ],
+        "-m": [
+          "[M]emory size",
+          ""
+        ],
+        "-smp": [
+          "[S]ymmetric [M]ulti-[P]rocessing",
+          ""
+        ],
+        "-cpu": [
+          "[CPU] model",
+          ""
+        ],
+        "-nographic": [
+          "[No] [Graphic] window",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "lsmod | grep kvm",
+          ""
+        ],
+        [
+          "kvm -m 4G -smp 4 -cpu host -drive file=ubuntu.qcow2,if=virtio -nographic",
+          ""
+        ]
+      ]
+    },
+    "qemu": {
+      "etymology": "[Q]uick [Emu]lator (usually invoked as qemu-system-x86_64 / aarch64)",
+      "desc": "Emulate hardware and run guest operating systems",
+      "flags": {
+        "-enable-kvm": [
+          "[Enable] [KVM]",
+          ""
+        ],
+        "-cpu": [
+          "[CPU] architecture",
+          ""
+        ],
+        "-m": [
+          "[M]emory",
+          ""
+        ],
+        "-smp": [
+          "[S]ymmetric [M]ulti-[P]rocessing",
+          ""
+        ],
+        "-drive": [
+          "[Drive] definition",
+          ""
+        ],
+        "-netdev": [
+          "[Net]work [Dev]ice",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "qemu-system-x86_64 -enable-kvm -cpu host -m 4G -smp 4 -hda vm.qcow2",
+          ""
+        ],
+        [
+          "qemu-system-aarch64 -M virt -cpu cortex-a72 -m 2G -nographic -kernel Image",
+          ""
+        ]
+      ]
+    },
+    "qemu-img": {
+      "etymology": "[Q]uick [Emu]lator disk [Im]a[g]e utility",
+      "desc": "Create, inspect and convert disk images",
+      "flags": {
+        "create": [
+          "[Create] image",
+          ""
+        ],
+        "convert": [
+          "[Convert] format",
+          ""
+        ],
+        "info": [
+          "image [Info]",
+          ""
+        ],
+        "resize": [
+          "[Resize] disk",
+          ""
+        ],
+        "-f": [
+          "source [F]ormat",
+          ""
+        ],
+        "-O": [
+          "[O]utput format",
+          ""
+        ],
+        "-b": [
+          "[B]acking file",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "qemu-img create -f qcow2 ubuntu-node1.qcow2 40G",
+          ""
+        ],
+        [
+          "qemu-img create -f qcow2 -F qcow2 -b base-ubuntu.qcow2 vm01.qcow2",
+          ""
+        ],
+        [
+          "qemu-img convert -f vmdk -O qcow2 -p vmware.vmdk kvm.qcow2",
+          ""
+        ]
+      ]
+    },
+    "virsh": {
+      "etymology": "[Vir]tualization [Sh]ell (libvirt management CLI)",
+      "desc": "Manage libvirt virtual machines",
+      "flags": {
+        "list": [
+          "[List] domains",
+          ""
+        ],
+        "--all": [
+          "[All] domains",
+          ""
+        ],
+        "start": [
+          "[Start] VM",
+          ""
+        ],
+        "shutdown": [
+          "graceful [Shutdown]",
+          ""
+        ],
+        "destroy": [
+          "force power-off ([Destroy] runtime)",
+          ""
+        ],
+        "undefine": [
+          "[Undefine] VM config",
+          ""
+        ],
+        "console": [
+          "serial [Console]",
+          ""
+        ],
+        "autostart": [
+          "[Autostart] with host",
+          ""
+        ],
+        "dumpxml": [
+          "[Dump] [XML] config",
+          ""
+        ],
+        "snapshot-create-as": [
+          "[Snapshot] [Create]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "virsh list --all",
+          ""
+        ],
+        [
+          "virsh console node01",
+          ""
+        ],
+        [
+          "virsh snapshot-create-as node01 clean-init",
+          ""
+        ]
+      ]
+    },
+    "virt-install": {
+      "etymology": "[Virt]ual machine [Install]er",
+      "desc": "Create a virtual machine from the terminal",
+      "flags": {
+        "--name": [
+          "VM [Name]",
+          ""
+        ],
+        "--memory": [
+          "[Memory] MiB",
+          ""
+        ],
+        "--vcpus": [
+          "[V]irtual [CPUs]",
+          ""
+        ],
+        "--disk": [
+          "[Disk] storage",
+          ""
+        ],
+        "--cdrom": [
+          "[CD-ROM] ISO path",
+          ""
+        ],
+        "--import": [
+          "[Import] existing disk",
+          ""
+        ],
+        "--network": [
+          "[Network] config",
+          ""
+        ],
+        "--os-variant": [
+          "[OS] [Variant]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "virt-install --name k8s-node1 --memory 4096 --vcpus 2 --disk path=./node1.qcow2 --import --os-variant ubuntu24.04 --graphics none",
+          ""
+        ]
+      ]
+    },
+    "cloud-init": {
+      "etymology": "[Cloud] instance [Init]ialization",
+      "desc": "Initialize a cloud instance on first boot",
+      "flags": {
+        "status": [
+          "init [Status]",
+          ""
+        ],
+        "clean": [
+          "[Clean] state",
+          ""
+        ],
+        "schema": [
+          "validate [Schema]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "cloud-init status --long",
+          ""
+        ]
+      ]
+    },
+    "lsmod": {
+      "etymology": "[L]i[s]t kernel [Mod]ules",
+      "desc": "List loaded kernel modules",
+      "flags": {},
+      "examples": [
+        [
+          "lsmod | grep -E 'kvm|vhost'",
+          ""
+        ],
+        [
+          "lsmod | grep br_netfilter",
+          ""
+        ]
+      ]
+    },
+    "modprobe": {
+      "etymology": "kernel [Mod]ule [Probe] (smart loader)",
+      "desc": "Load or remove kernel modules and their dependencies",
+      "flags": {
+        "-r": [
+          "[R]emove",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ]
+      },
+      "examples": [
+        [
+          "sudo modprobe overlay && sudo modprobe br_netfilter",
+          ""
+        ],
+        [
+          "sudo modprobe -r kvm_intel",
+          ""
+        ]
+      ]
+    },
+    "docker": {
+      "etymology": "[Docker] (shipping container dockworker)",
+      "desc": "Build images and run containers",
+      "flags": {
+        "run": [
+          "[Run] new container",
+          "Create and start a container"
+        ],
+        "exec": [
+          "[Exec]ute in running",
+          "Run a command inside a running container"
+        ],
+        "ps": [
+          "[P]rocess [S]tatus",
+          "List running containers"
+        ],
+        "images": [
+          "list [Images]",
+          "List local images"
+        ],
+        "logs": [
+          "container [Logs]",
+          "Read container output"
+        ],
+        "build": [
+          "[Build] image",
+          "Build an image from a build context"
+        ],
+        "compose": [
+          "[Compose] multi-container",
+          "Manage a multi-container application"
+        ],
+        "inspect": [
+          "[Inspect] metadata",
+          "Show detailed object configuration"
+        ],
+        "-d": [
+          "[D]etach",
+          "Run in the background"
+        ],
+        "-it": [
+          "[I]nteractive + [T]TY",
+          "Keep stdin open and allocate a terminal"
+        ],
+        "--rm": [
+          "auto-[R]e[m]ove",
+          "Remove the container when it exits"
+        ],
+        "-p": [
+          "[P]ublish port",
+          "Map a host port to a container port"
+        ],
+        "-v": [
+          "[V]olume / bind mount",
+          "Mount a volume or host path with run"
+        ],
+        "-e": [
+          "[E]nvironment var",
+          "Set an environment variable"
+        ],
+        "-f": [
+          "[F]ollow / [F]ile / [F]orce",
+          "Follow logs, select a file or force an action depending on the subcommand"
+        ],
+        "-t": [
+          "[T]ag / [T]TY",
+          "Tag a build or allocate a terminal"
+        ],
+        "cp": [
+          "copy",
+          ""
+        ],
+        "pull": [
+          "pull",
+          ""
+        ],
+        "push": [
+          "push",
+          ""
+        ],
+        "tag": [
+          "tag",
+          ""
+        ],
+        "login": [
+          "login",
+          ""
+        ],
+        "logout": [
+          "logout",
+          ""
+        ],
+        "save": [
+          "save",
+          ""
+        ],
+        "load": [
+          "load",
+          ""
+        ],
+        "commit": [
+          "commit",
+          ""
+        ],
+        "restart": [
+          "restart",
+          ""
+        ],
+        "stop": [
+          "stop",
+          ""
+        ],
+        "start": [
+          "start",
+          ""
+        ],
+        "rm": [
+          "remove",
+          ""
+        ],
+        "rmi": [
+          "remove image",
+          ""
+        ],
+        "stats": [
+          "stats",
+          ""
+        ],
+        "top": [
+          "top",
+          ""
+        ],
+        "port": [
+          "port",
+          "Specify the port number"
+        ],
+        "network": [
+          "network",
+          ""
+        ],
+        "volume": [
+          "volume",
+          ""
+        ],
+        "system": [
+          "system",
+          ""
+        ],
+        "buildx": [
+          "buildx",
+          ""
+        ],
+        "--name": [
+          "name",
+          ""
+        ],
+        "--network": [
+          "network",
+          ""
+        ],
+        "--restart": [
+          "restart policy",
+          ""
+        ],
+        "--build-arg": [
+          "build arg",
+          ""
+        ],
+        "--no-cache": [
+          "no cache",
+          ""
+        ],
+        "--tail": [
+          "tail",
+          ""
+        ],
+        "--follow": [
+          "follow",
+          "Keep reading new output"
+        ],
+        "-a": [
+          "[a]ll",
+          ""
+        ],
+        "-q": [
+          "[q]uiet",
+          "Suppress routine output"
+        ]
+      },
+      "examples": [
+        [
+          "docker run -d --name web -p 8080:80 --restart=always nginx:alpine",
+          ""
+        ],
+        [
+          "docker logs -f --tail 50 web",
+          ""
+        ],
+        [
+          "docker compose up -d --build",
+          ""
+        ],
+        [
+          "docker logs -f --tail 100 app",
+          ""
+        ],
+        [
+          "docker stats --no-stream",
+          ""
+        ]
+      ],
+      "history": "An image is a template. A container is an instance of that image."
+    },
+    "podman": {
+      "etymology": "[Pod] [Man]ager",
+      "desc": "Manage containers without a central daemon",
+      "flags": {
+        "pod": [
+          "[Pod] group",
+          ""
+        ],
+        "generate": [
+          "[Generate] systemd/kube",
+          ""
+        ],
+        "-d": [
+          "[D]etach",
+          ""
+        ],
+        "-it": [
+          "[I]nteractive + [T]TY",
+          ""
+        ],
+        "-p": [
+          "[P]ublish port",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "podman run --rm -it alpine sh",
+          ""
+        ],
+        [
+          "podman generate kube my_container > deploy.yaml",
+          ""
+        ]
+      ]
+    },
+    "nerdctl": {
+      "etymology": "contai[nerd] [C]on[t]ro[l]",
+      "desc": "Manage containers through containerd",
+      "flags": {
+        "-n": [
+          "[N]amespace",
+          ""
+        ],
+        "ps": [
+          "[P]rocess [S]tatus",
+          ""
+        ],
+        "images": [
+          "list [Images]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo nerdctl -n k8s.io ps",
+          ""
+        ]
+      ]
+    },
+    "crictl": {
+      "etymology": "[C]ontainer [R]untime [I]nterface [C]on[t]ro[l]",
+      "desc": "Inspect Kubernetes container runtimes",
+      "flags": {
+        "ps": [
+          "[P]rocess [S]tatus",
+          ""
+        ],
+        "pods": [
+          "list [Pods]",
+          ""
+        ],
+        "logs": [
+          "container [Logs]",
+          ""
+        ],
+        "images": [
+          "list [Images]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo crictl pods",
+          ""
+        ],
+        [
+          "sudo crictl ps -a",
+          ""
+        ]
+      ]
+    },
+    "skopeo": {
+      "etymology": "Greek '[Skopeō]' (to look at / inspect from afar)",
+      "desc": "Inspect and copy container images between registries",
+      "flags": {
+        "inspect": [
+          "[Inspect] remote manifest",
+          ""
+        ],
+        "copy": [
+          "[Copy] image across storages",
+          ""
+        ],
+        "--all": [
+          "[All] architectures",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "skopeo copy docker-archive:./app.tar oci-archive:./app-oci.tar",
+          ""
+        ]
+      ]
+    },
+    "kubectl": {
+      "etymology": "[Kub]ernetes [C]on[t]ro[l]",
+      "desc": "Manage Kubernetes resources and workloads",
+      "flags": {
+        "get": [
+          "[Get] resources",
+          "List resources"
+        ],
+        "describe": [
+          "[Describe] details & events",
+          "Show details and related events"
+        ],
+        "logs": [
+          "Pod [Logs]",
+          "Read container output"
+        ],
+        "apply": [
+          "[Apply] declarative YAML",
+          "Reconcile resources with a manifest"
+        ],
+        "exec": [
+          "[Exec]ute in Pod",
+          "Run a command inside a container"
+        ],
+        "delete": [
+          "[Delete] resources",
+          "Remove resources"
+        ],
+        "port-forward": [
+          "[Port]-[Forward]",
+          "Forward a local port to a workload"
+        ],
+        "-n": [
+          "[N]amespace",
+          "Choose a namespace"
+        ],
+        "-A": [
+          "[A]ll-namespaces",
+          "Include all namespaces"
+        ],
+        "-o": [
+          "[O]utput format",
+          "Choose an output format"
+        ],
+        "-f": [
+          "[F]ilename / [F]ollow",
+          "Read a manifest or follow logs"
+        ],
+        "-w": [
+          "[W]atch",
+          "Stream changes"
+        ],
+        "-l": [
+          "[L]abel selector",
+          "Filter resources by label"
+        ],
+        "create": [
+          "create",
+          ""
+        ],
+        "replace": [
+          "replace",
+          ""
+        ],
+        "edit": [
+          "edit",
+          ""
+        ],
+        "patch": [
+          "patch",
+          ""
+        ],
+        "rollout": [
+          "rollout",
+          ""
+        ],
+        "scale": [
+          "scale",
+          ""
+        ],
+        "autoscale": [
+          "autoscale",
+          ""
+        ],
+        "cordon": [
+          "cordon",
+          ""
+        ],
+        "uncordon": [
+          "uncordon",
+          ""
+        ],
+        "drain": [
+          "drain",
+          ""
+        ],
+        "taint": [
+          "taint",
+          ""
+        ],
+        "label": [
+          "label",
+          ""
+        ],
+        "annotate": [
+          "annotate",
+          ""
+        ],
+        "top": [
+          "top",
+          ""
+        ],
+        "cp": [
+          "copy",
+          ""
+        ],
+        "config": [
+          "config",
+          ""
+        ],
+        "auth": [
+          "auth",
+          ""
+        ],
+        "events": [
+          "events",
+          ""
+        ],
+        "--all-namespaces": [
+          "all namespaces",
+          ""
+        ],
+        "--previous": [
+          "previous",
+          ""
+        ],
+        "--tail": [
+          "tail",
+          ""
+        ],
+        "--dry-run": [
+          "dry-run",
+          "Preview changes without applying them"
+        ],
+        "--replicas": [
+          "replicas",
+          ""
+        ],
+        "--force": [
+          "force",
+          "Proceed without the usual safeguards"
+        ]
+      },
+      "examples": [
+        [
+          "kubectl get pods -A -o wide",
+          ""
+        ],
+        [
+          "kubectl describe pod my-pod -n prod",
+          ""
+        ],
+        [
+          "kubectl logs -f my-pod --previous",
+          ""
+        ],
+        [
+          "kubectl rollout restart deployment/api -n prod",
+          ""
+        ],
+        [
+          "kubectl logs -f -l app=web --tail=50",
+          ""
+        ]
+      ],
+      "history": "Read a command as a verb followed by a resource and an optional name. For example, get pods lists pods."
+    },
+    "helm": {
+      "etymology": "[Helm] (steering wheel)",
+      "desc": "Install and upgrade Kubernetes charts",
+      "flags": {
+        "install": [
+          "[Install] release",
+          ""
+        ],
+        "upgrade": [
+          "[Upgrade] release",
+          ""
+        ],
+        "list": [
+          "[List] releases",
+          ""
+        ],
+        "rollback": [
+          "[Rollback] revision",
+          ""
+        ],
+        "uninstall": [
+          "[Uninstall] release",
+          ""
+        ],
+        "-f": [
+          "values [F]ile",
+          ""
+        ],
+        "--set": [
+          "[Set] key=value",
+          ""
+        ],
+        "--dry-run": [
+          "[Dry]-[Run] render",
+          ""
+        ],
+        "repo": [
+          "repo",
+          ""
+        ],
+        "search": [
+          "search",
+          ""
+        ],
+        "template": [
+          "template",
+          ""
+        ],
+        "history": [
+          "history",
+          ""
+        ],
+        "pull": [
+          "pull",
+          ""
+        ],
+        "-n": [
+          "[n]amespace",
+          ""
+        ],
+        "--create-namespace": [
+          "create ns",
+          ""
+        ],
+        "--atomic": [
+          "atomic",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "helm upgrade --install redis ./redis-chart -n cache --create-namespace -f prod-values.yaml",
+          ""
+        ],
+        [
+          "helm list -A",
+          ""
+        ]
+      ]
+    },
+    "kind": {
+      "etymology": "[K]ubernetes [IN] [D]ocker",
+      "desc": "Run local Kubernetes clusters in containers",
+      "flags": {
+        "create": [
+          "[Create] cluster",
+          ""
+        ],
+        "delete": [
+          "[Delete] cluster",
+          ""
+        ],
+        "get": [
+          "[Get] clusters/nodes",
+          ""
+        ],
+        "load": [
+          "[Load] local image",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "kind create cluster --name cloud-lab",
+          ""
+        ],
+        [
+          "kind load docker-image my-server:dev --name cloud-lab",
+          ""
+        ]
+      ]
+    },
+    "kubeadm": {
+      "etymology": "[Kube]rnetes [Adm]inistrator",
+      "desc": "Bootstrap and upgrade Kubernetes clusters",
+      "flags": {
+        "init": [
+          "[Init]ialize control-plane",
+          ""
+        ],
+        "join": [
+          "[Join] worker node",
+          ""
+        ],
+        "token": [
+          "bootstrap [Token]",
+          ""
+        ],
+        "reset": [
+          "[Reset] node state",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo kubeadm token create --print-join-command",
+          ""
+        ]
+      ]
+    },
+    "etcdctl": {
+      "etymology": "[etc] [d]istributed [C]on[t]ro[l]",
+      "desc": "Read and manage an etcd key-value store",
+      "flags": {
+        "snapshot": [
+          "[Snapshot] save/restore",
+          ""
+        ],
+        "endpoint": [
+          "[Endpoint] health/status",
+          ""
+        ],
+        "get": [
+          "[Get] key",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ETCDCTL_API=3 etcdctl endpoint health",
+          ""
+        ]
+      ]
+    },
+    "bridge": {
+      "etymology": "network [Bridge] management (iproute2 suite, replaces brctl)",
+      "desc": "Manage Linux network bridges",
+      "flags": {
+        "link": [
+          "bridge [Link] ports",
+          ""
+        ],
+        "fdb": [
+          "[F]orwarding [D]ata[b]ase",
+          ""
+        ],
+        "vlan": [
+          "[V]irtual [LAN]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "bridge link",
+          ""
+        ],
+        [
+          "ip -c link show type bridge",
+          ""
+        ]
+      ]
+    },
+    "ovs-vsctl": {
+      "etymology": "[O]pen [v][S]witch [v][S]witchd [C]on[t]ro[l]",
+      "desc": "Configure Open vSwitch",
+      "flags": {
+        "show": [
+          "[Show] topology",
+          ""
+        ],
+        "add-br": [
+          "[Add] [Br]idge",
+          ""
+        ],
+        "add-port": [
+          "[Add] [Port]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo ovs-vsctl show",
+          ""
+        ]
+      ]
+    },
+    "iptables": {
+      "etymology": "[IP] packet filter [Tables]",
+      "desc": "Manage IPv4 packet filtering and NAT rules",
+      "flags": {
+        "-t": [
+          "[T]able",
+          ""
+        ],
+        "-L": [
+          "[L]ist rules",
+          ""
+        ],
+        "-n": [
+          "[N]umeric",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-A": [
+          "[A]ppend",
+          ""
+        ],
+        "-I": [
+          "[I]nsert at top",
+          ""
+        ],
+        "-D": [
+          "[D]elete rule",
+          ""
+        ],
+        "-j": [
+          "[J]ump to target",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo iptables -t nat -nvL --line-numbers",
+          ""
+        ],
+        [
+          "sudo iptables -nvL INPUT --line-numbers",
+          ""
+        ]
+      ]
+    },
+    "nft": {
+      "etymology": "[N]et[f]ilter [T]ables (nftables)",
+      "desc": "Configure nftables rules",
+      "flags": {
+        "list": [
+          "[List] ruleset/tables",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo nft list ruleset",
+          ""
+        ]
+      ]
+    },
+    "tcpdump": {
+      "etymology": "[TCP]/IP packet [Dump]",
+      "desc": "Capture and inspect network packets",
+      "flags": {
+        "-i": [
+          "[I]nterface",
+          ""
+        ],
+        "-nn": [
+          "[N]o host & port [N]ames",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-X": [
+          "he[X] and ASCII payload",
+          ""
+        ],
+        "-c": [
+          "[C]ount",
+          "Report a count"
+        ],
+        "-w": [
+          "[W]rite pcap file",
+          ""
+        ],
+        "-r": [
+          "[R]ead pcap file",
+          ""
+        ],
+        "-n": [
+          "[n]umeric",
+          ""
+        ],
+        "-s": [
+          "[s]naplen",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo tcpdump -i any -nn udp port 7777 -c 20",
+          ""
+        ],
+        [
+          "sudo tcpdump -i docker0 -nn -w container_net.pcap",
+          ""
+        ]
+      ]
+    },
+    "nc": {
+      "etymology": "[N]et[c]at (network 'cat')",
+      "desc": "Connect to or listen on a TCP or UDP port",
+      "flags": {
+        "-z": [
+          "[Z]ero-I/O mode",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-u": [
+          "[U]DP mode",
+          ""
+        ],
+        "-l": [
+          "[L]isten mode",
+          ""
+        ],
+        "-w": [
+          "[W]ait timeout",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nc -zv -w 3 192.168.1.50 22 80 443",
+          ""
+        ],
+        [
+          "nc -ulvp 7777",
+          ""
+        ]
+      ]
+    },
+    "dig": {
+      "etymology": "[D]omain [I]nformation [G]roper",
+      "desc": "Query DNS records",
+      "flags": {
+        "+short": [
+          "[Short] answer only",
+          ""
+        ],
+        "+trace": [
+          "[Trace] from root .",
+          ""
+        ],
+        "-x": [
+          "reverse lookup (-x)",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "dig @8.8.8.8 example.org +short",
+          ""
+        ]
+      ]
+    },
+    "nginx": {
+      "etymology": "[Engin]e [X] (pronounced 'engine-x')",
+      "desc": "Serve HTTP and proxy requests",
+      "flags": {
+        "-t": [
+          "[T]est configuration",
+          ""
+        ],
+        "-T": [
+          "[T]est and dump all",
+          ""
+        ],
+        "-s": [
+          "[S]ignal master",
+          ""
+        ],
+        "-c": [
+          "[c]onfig",
+          ""
+        ],
+        "-V": [
+          "[V]ersion + args",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo nginx -t && sudo nginx -s reload",
+          ""
+        ]
+      ]
+    },
+    "ipvsadm": {
+      "etymology": "[IP] [V]irtual [S]erver [Adm]inistration",
+      "desc": "Manage Linux IP virtual servers",
+      "flags": {
+        "-L": [
+          "[L]ist virtual table",
+          ""
+        ],
+        "-n": [
+          "[N]umeric",
+          ""
+        ],
+        "--stats": [
+          "[Stats] traffic",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo ipvsadm -Ln",
+          ""
+        ]
+      ]
+    },
+    "lvm": {
+      "etymology": "[L]ogical [V]olume [M]anager (pvs / vgs / lvs / lvextend)",
+      "desc": "Manage logical volumes and storage pools",
+      "flags": {
+        "pvs": [
+          "[P]hysical [V]olumes [S]ummary",
+          ""
+        ],
+        "vgs": [
+          "[V]olume [G]roups [S]ummary",
+          ""
+        ],
+        "lvs": [
+          "[L]ogical [V]olumes [S]ummary",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo vgs && sudo lvs",
+          ""
+        ],
+        [
+          "sudo lvextend -r -L +20G /dev/ubuntu-vg/ubuntu-lv",
+          ""
+        ]
+      ]
+    },
+    "lvextend": {
+      "etymology": "[L]ogical [V]olume [Extend]",
+      "desc": "Extend a logical volume",
+      "flags": {
+        "-r": [
+          "[R]esize filesystem",
+          ""
+        ],
+        "-L": [
+          "size ([L]ength)",
+          ""
+        ],
+        "-l": [
+          "extents ([l]ogical)",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo lvextend -r -l +100%FREE /dev/mapper/ubuntu--vg-ubuntu--lv",
+          ""
+        ]
+      ]
+    },
+    "blkid": {
+      "etymology": "[Bl]oc[k] device [ID]entifier",
+      "desc": "Identify block devices by UUID or filesystem",
+      "flags": {},
+      "examples": [
+        [
+          "sudo blkid",
+          ""
+        ]
+      ]
+    },
+    "ceph": {
+      "etymology": "[Ceph]alopod",
+      "desc": "Inspect and manage a Ceph storage cluster",
+      "flags": {
+        "-s": [
+          "[S]tatus",
+          ""
+        ],
+        "osd": [
+          "[O]bject [S]torage [D]aemon",
+          ""
+        ],
+        "-w": [
+          "[W]atch",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ceph -s",
+          ""
+        ],
+        [
+          "ceph osd tree",
+          ""
+        ]
+      ]
+    },
+    "rclone": {
+      "etymology": "[R]emote [Clone] ('rsync for cloud storage')",
+      "desc": "Copy and synchronize files across cloud storage services",
+      "flags": {
+        "config": [
+          "[Config]ure remotes",
+          ""
+        ],
+        "copy": [
+          "[Copy] incrementally",
+          ""
+        ],
+        "sync": [
+          "[Sync] mirror",
+          ""
+        ],
+        "mount": [
+          "[Mount] as local dir",
+          ""
+        ],
+        "-P": [
+          "[P]rogress",
+          ""
+        ],
+        "--dry-run": [
+          "[Dry]-[Run]",
+          "Preview changes without applying them"
+        ]
+      },
+      "examples": [
+        [
+          "rclone copy -P ./backups s3-prod:my-bucket/backups/",
+          ""
+        ]
+      ]
+    },
+    "terraform": {
+      "etymology": "[Terra] + [Form]",
+      "desc": "Plan and apply infrastructure changes",
+      "flags": {
+        "init": [
+          "[Init]ialize providers",
+          ""
+        ],
+        "plan": [
+          "execution [Plan]",
+          ""
+        ],
+        "apply": [
+          "[Apply] changes",
+          ""
+        ],
+        "destroy": [
+          "[Destroy] all managed",
+          ""
+        ],
+        "validate": [
+          "validate",
+          ""
+        ],
+        "fmt": [
+          "format",
+          ""
+        ],
+        "output": [
+          "output",
+          "Choose an output destination"
+        ],
+        "state": [
+          "state",
+          ""
+        ],
+        "import": [
+          "import",
+          ""
+        ],
+        "-auto-approve": [
+          "auto-approve",
+          ""
+        ],
+        "-var": [
+          "variable",
+          ""
+        ],
+        "-var-file": [
+          "var file",
+          ""
+        ],
+        "-target": [
+          "target",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "terraform init && terraform plan",
+          ""
+        ]
+      ]
+    },
+    "ansible": {
+      "etymology": "[Ansible] (fictional communicator)",
+      "desc": "Run tasks on an inventory of machines",
+      "flags": {
+        "-i": [
+          "[I]nventory file",
+          ""
+        ],
+        "-m": [
+          "[M]odule name",
+          ""
+        ],
+        "-a": [
+          "[A]rguments",
+          ""
+        ],
+        "-b": [
+          "[B]ecome (sudo)",
+          ""
+        ],
+        "--check": [
+          "[Check] dry-run",
+          ""
+        ],
+        "-u": [
+          "[u]ser",
+          "Specify the user name"
+        ],
+        "-k": [
+          "ask pass",
+          ""
+        ],
+        "-K": [
+          "ask become pass",
+          ""
+        ],
+        "--diff": [
+          "diff",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ansible all -i hosts.ini -m ping",
+          ""
+        ],
+        [
+          "ansible webservers -i hosts.ini -b -m shell -a 'uptime && df -h /'",
+          ""
+        ]
+      ]
+    },
+    "nsenter": {
+      "etymology": "[N]ame[s]pace [Enter]",
+      "desc": "Enter the namespaces of another process",
+      "flags": {
+        "-t": [
+          "[T]arget PID",
+          ""
+        ],
+        "-n": [
+          "[N]etwork namespace",
+          ""
+        ],
+        "-m": [
+          "[M]ount namespace",
+          ""
+        ],
+        "-p": [
+          "[P]ID namespace",
+          ""
+        ],
+        "-a": [
+          "[A]ll namespaces",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo nsenter -t $(docker inspect -f '{{.State.Pid}}' my_app) -n ss -tulpn",
+          ""
+        ],
+        [
+          "sudo nsenter -t 18420 -n tcpdump -i eth0 -nn",
+          ""
+        ]
+      ]
+    },
+    "unshare": {
+      "etymology": "[Unshare] kernel namespaces",
+      "desc": "Start a process in new namespaces",
+      "flags": {
+        "-p": [
+          "[P]ID namespace",
+          ""
+        ],
+        "-n": [
+          "[N]etwork namespace",
+          ""
+        ],
+        "-f": [
+          "[F]ork",
+          ""
+        ],
+        "--mount-proc": [
+          "[Mount] fresh /proc",
+          ""
+        ],
+        "-r": [
+          "map-[R]oot-user",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "unshare -r -p -f --mount-proc bash",
+          ""
+        ]
+      ]
+    },
+    "sysctl": {
+      "etymology": "[Sys]tem kernel parameter [C]on[t]ro[l]",
+      "desc": "Read and change kernel parameters",
+      "flags": {
+        "-a": [
+          "[A]ll parameters",
+          ""
+        ],
+        "-w": [
+          "[W]rite temporary",
+          ""
+        ],
+        "-p": [
+          "load from file ([P]arse)",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sysctl net.ipv4.ip_forward",
+          ""
+        ],
+        [
+          "sudo sysctl --system",
+          ""
+        ]
+      ]
+    },
+    "tmux": {
+      "etymology": "[T]erminal [Mu]ltiple[x]er",
+      "desc": "Keep terminal sessions alive and split windows into panes",
+      "flags": {
+        "new": [
+          "[New] session",
+          ""
+        ],
+        "ls": [
+          "[L]i[s]t sessions",
+          ""
+        ],
+        "a": [
+          "[A]ttach session",
+          ""
+        ],
+        "kill-session": [
+          "[Kill]-[Session]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "tmux new -s cloud-deploy",
+          ""
+        ],
+        [
+          "tmux a -t cloud-deploy",
+          ""
+        ]
+      ]
+    },
+    "firewall-cmd": {
+      "etymology": "[firewall] + [c]o[m]man[d]",
+      "desc": "Manage firewalld zones and rules",
+      "flags": {
+        "--permanent": [
+          "permanent",
+          ""
+        ],
+        "--reload": [
+          "reload",
+          ""
+        ],
+        "--add-port": [
+          "add port",
+          ""
+        ],
+        "--remove-port": [
+          "remove port",
+          ""
+        ],
+        "--add-service": [
+          "add service",
+          ""
+        ],
+        "--list-all": [
+          "list all",
+          ""
+        ],
+        "--zone": [
+          "zone",
+          ""
+        ],
+        "--state": [
+          "state",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo firewall-cmd --permanent --add-port=8080/tcp && sudo firewall-cmd --reload",
+          ""
+        ]
+      ]
+    },
+    "openssl": {
+      "etymology": "[Open] [SSL]",
+      "desc": "Inspect certificates and work with TLS",
+      "flags": {
+        "s_client": [
+          "SSL client",
+          ""
+        ],
+        "x509": [
+          "X.509 cert",
+          ""
+        ],
+        "req": [
+          "request (CSR)",
+          ""
+        ],
+        "genrsa": [
+          "generate RSA",
+          ""
+        ],
+        "rand": [
+          "random",
+          ""
+        ],
+        "dgst": [
+          "digest",
+          ""
+        ],
+        "-connect": [
+          "connect",
+          ""
+        ],
+        "-servername": [
+          "SNI name",
+          ""
+        ],
+        "-text": [
+          "text",
+          ""
+        ],
+        "-noout": [
+          "no out",
+          ""
+        ],
+        "-dates": [
+          "dates",
+          ""
+        ],
+        "-base64": [
+          "base64",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "openssl x509 -in fullchain.pem -noout -dates",
+          ""
+        ],
+        [
+          "openssl rand -base64 32",
+          ""
+        ]
+      ]
+    },
+    "certbot": {
+      "etymology": "[cert]ificate + [bot]",
+      "desc": "Obtain and renew TLS certificates",
+      "flags": {
+        "certonly": [
+          "cert only",
+          ""
+        ],
+        "renew": [
+          "renew",
+          ""
+        ],
+        "--nginx": [
+          "nginx plugin",
+          ""
+        ],
+        "--standalone": [
+          "standalone",
+          ""
+        ],
+        "--dry-run": [
+          "dry run",
+          ""
+        ],
+        "-d": [
+          "[d]omain",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo certbot renew --dry-run",
+          ""
+        ]
+      ]
+    },
+    "openstack": {
+      "etymology": "[Open] [Stack] CLI",
+      "desc": "Manage OpenStack cloud resources",
+      "flags": {
+        "server": [
+          "server (Nova)",
+          ""
+        ],
+        "network": [
+          "network (Neutron)",
+          ""
+        ],
+        "subnet": [
+          "subnet",
+          ""
+        ],
+        "router": [
+          "router",
+          ""
+        ],
+        "image": [
+          "image (Glance)",
+          ""
+        ],
+        "flavor": [
+          "flavor",
+          ""
+        ],
+        "volume": [
+          "volume (Cinder)",
+          ""
+        ],
+        "security group": [
+          "security group",
+          ""
+        ],
+        "floating ip": [
+          "floating ip",
+          ""
+        ],
+        "keypair": [
+          "keypair",
+          ""
+        ],
+        "project": [
+          "project (Keystone)",
+          ""
+        ],
+        "user": [
+          "user",
+          "Specify the user name"
+        ],
+        "token": [
+          "token",
+          ""
+        ],
+        "catalog": [
+          "catalog",
+          ""
+        ],
+        "-f": [
+          "[f]ormat",
+          ""
+        ],
+        "-c": [
+          "[c]olumn",
+          ""
+        ],
+        "--fit-width": [
+          "fit width",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "openstack server list --fit-width",
+          ""
+        ],
+        [
+          "openstack service list",
+          ""
+        ]
+      ]
+    },
+    "yum": {
+      "etymology": "[Y]ellowdog [U]pdater, [M]odified",
+      "desc": "Manage RPM packages and repositories",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "remove": [
+          "remove",
+          ""
+        ],
+        "update": [
+          "update",
+          ""
+        ],
+        "search": [
+          "search",
+          ""
+        ],
+        "provides": [
+          "provides",
+          ""
+        ],
+        "-y": [
+          "[y]es",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo yum install -y nginx",
+          ""
+        ]
+      ]
+    },
+    "dnf": {
+      "etymology": "[D]a[n]di[f]ied YUM",
+      "desc": "Install and update RPM packages",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "remove": [
+          "remove",
+          ""
+        ],
+        "upgrade": [
+          "upgrade",
+          ""
+        ],
+        "search": [
+          "search",
+          ""
+        ],
+        "autoremove": [
+          "autoremove",
+          ""
+        ],
+        "-y": [
+          "[y]es",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo dnf upgrade --refresh",
+          ""
+        ]
+      ]
+    },
+    "rpm": {
+      "etymology": "[R]PM [P]ackage [M]anager",
+      "desc": "Query or install individual RPM packages",
+      "flags": {
+        "-q": [
+          "[q]uery",
+          ""
+        ],
+        "-a": [
+          "[a]ll",
+          ""
+        ],
+        "-l": [
+          "[l]ist files",
+          ""
+        ],
+        "-f": [
+          "[f]ile owner",
+          ""
+        ],
+        "-i": [
+          "[i]nstall / info",
+          ""
+        ],
+        "-v": [
+          "[v]erbose",
+          "Show additional details"
+        ],
+        "-h": [
+          "[h]ash marks",
+          ""
+        ],
+        "-e": [
+          "[e]rase",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "rpm -qa | grep openssl",
+          ""
+        ]
+      ]
+    },
+    "snap": {
+      "etymology": "[snap] package",
+      "desc": "Manage Snap applications",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "remove": [
+          "remove",
+          ""
+        ],
+        "list": [
+          "list",
+          ""
+        ],
+        "refresh": [
+          "refresh",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "snap list",
+          ""
+        ]
+      ]
+    },
+    "flatpak": {
+      "etymology": "[flat] + [pack]",
+      "desc": "Install and run sandboxed desktop apps",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "uninstall": [
+          "uninstall",
+          ""
+        ],
+        "update": [
+          "update",
+          ""
+        ],
+        "list": [
+          "list",
+          ""
+        ],
+        "run": [
+          "run",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "flatpak update -y",
+          ""
+        ]
+      ]
+    },
+    "service": {
+      "etymology": "[service] control",
+      "desc": "Control system services",
+      "flags": {
+        "status": [
+          "status",
+          ""
+        ],
+        "start": [
+          "start",
+          ""
+        ],
+        "stop": [
+          "stop",
+          ""
+        ],
+        "restart": [
+          "restart",
+          ""
+        ],
+        "--status-all": [
+          "status all",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo service nginx restart",
+          ""
+        ]
+      ]
+    },
+    "k9s": {
+      "etymology": "[K]ubernetes + [9] + [s]",
+      "desc": "Explore Kubernetes resources interactively",
+      "flags": {
+        "-n": [
+          "[n]amespace",
+          ""
+        ],
+        "-A": [
+          "[A]ll namespaces",
+          ""
+        ],
+        "--context": [
+          "context",
+          ""
+        ],
+        "--readonly": [
+          "read-only",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "k9s -n prod --readonly",
+          ""
+        ]
+      ]
+    },
+    "minikube": {
+      "etymology": "[mini] + [kube]rnetes",
+      "desc": "Run a local Kubernetes cluster",
+      "flags": {
+        "start": [
+          "start",
+          ""
+        ],
+        "stop": [
+          "stop",
+          ""
+        ],
+        "delete": [
+          "delete",
+          ""
+        ],
+        "status": [
+          "status",
+          ""
+        ],
+        "dashboard": [
+          "dashboard",
+          ""
+        ],
+        "--driver": [
+          "driver",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "minikube start --driver=docker",
+          ""
+        ]
+      ]
+    },
+    "k3s": {
+      "etymology": "[k3s] (lightweight k8s)",
+      "desc": "Run a lightweight Kubernetes distribution",
+      "flags": {
+        "server": [
+          "server",
+          ""
+        ],
+        "agent": [
+          "agent",
+          ""
+        ],
+        "kubectl": [
+          "kubectl",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo k3s kubectl get nodes",
+          ""
+        ]
+      ]
+    },
+    "istioctl": {
+      "etymology": "[istio] + [c]on[t]ro[l]",
+      "desc": "Inspect and configure an Istio service mesh",
+      "flags": {
+        "analyze": [
+          "analyze",
+          ""
+        ],
+        "proxy-status": [
+          "proxy status",
+          ""
+        ],
+        "install": [
+          "install",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "istioctl analyze -A",
+          ""
+        ]
+      ]
+    },
+    "aws": {
+      "etymology": "[A]mazon [W]eb [S]ervices CLI",
+      "desc": "Manage Amazon Web Services resources",
+      "flags": {
+        "s3": [
+          "S3",
+          ""
+        ],
+        "ec2": [
+          "EC2",
+          ""
+        ],
+        "eks": [
+          "EKS",
+          ""
+        ],
+        "iam": [
+          "IAM",
+          ""
+        ],
+        "configure": [
+          "configure",
+          ""
+        ],
+        "--region": [
+          "region",
+          ""
+        ],
+        "--profile": [
+          "profile",
+          ""
+        ],
+        "--output": [
+          "output",
+          "Choose an output destination"
+        ]
+      },
+      "examples": [
+        [
+          "aws s3 ls s3://my-bucket/",
+          ""
+        ]
+      ]
+    },
+    "gcloud": {
+      "etymology": "[G]oogle [Cloud] CLI",
+      "desc": "Manage Google Cloud resources",
+      "flags": {
+        "auth": [
+          "auth",
+          ""
+        ],
+        "config": [
+          "config",
+          ""
+        ],
+        "compute": [
+          "compute",
+          ""
+        ],
+        "container": [
+          "container",
+          ""
+        ],
+        "run": [
+          "run",
+          ""
+        ],
+        "--project": [
+          "project",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "gcloud auth list",
+          ""
+        ]
+      ]
+    },
+    "az": {
+      "etymology": "[Az]ure CLI",
+      "desc": "Manage Microsoft Azure resources",
+      "flags": {
+        "login": [
+          "login",
+          ""
+        ],
+        "vm": [
+          "vm",
+          ""
+        ],
+        "aks": [
+          "AKS",
+          ""
+        ],
+        "group": [
+          "resource group",
+          ""
+        ],
+        "-o": [
+          "[o]utput",
+          "Choose an output destination"
+        ]
+      },
+      "examples": [
+        [
+          "az group list -o table",
+          ""
+        ]
+      ]
+    },
+    "caddy": {
+      "etymology": "[caddy] server",
+      "desc": "Serve websites with automatic HTTPS",
+      "flags": {
+        "run": [
+          "run",
+          ""
+        ],
+        "start": [
+          "start",
+          ""
+        ],
+        "reload": [
+          "reload",
+          ""
+        ],
+        "validate": [
+          "validate",
+          ""
+        ],
+        "fmt": [
+          "format",
+          ""
+        ],
+        "reverse-proxy": [
+          "reverse-proxy",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "caddy reverse-proxy --from :8080 --to 127.0.0.1:3000",
+          ""
+        ]
+      ]
+    },
+    "haproxy": {
+      "etymology": "[H]igh [A]vailability [Proxy]",
+      "desc": "Proxy and balance network traffic",
+      "flags": {
+        "-c": [
+          "[c]heck",
+          ""
+        ],
+        "-f": [
+          "[f]ile",
+          ""
+        ],
+        "-v": [
+          "[v]ersion",
+          "Print the program version"
+        ]
+      },
+      "examples": [
+        [
+          "haproxy -c -f /etc/haproxy/haproxy.cfg",
+          ""
+        ]
+      ]
+    },
+    "socat": {
+      "etymology": "[SO]cket [CAT]",
+      "desc": "Relay data between sockets, files and other endpoints",
+      "flags": {
+        "-d": [
+          "[d]ebug",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "socat TCP-LISTEN:8080,fork TCP:127.0.0.1:3000",
+          ""
+        ]
+      ]
+    },
+    "iperf3": {
+      "etymology": "[i]nternet [perf]ormance v[3]",
+      "desc": "Measure network throughput",
+      "flags": {
+        "-s": [
+          "[s]erver",
+          ""
+        ],
+        "-c": [
+          "[c]lient",
+          ""
+        ],
+        "-t": [
+          "[t]ime",
+          ""
+        ],
+        "-P": [
+          "[P]arallel",
+          ""
+        ],
+        "-R": [
+          "[R]everse",
+          "Reverse the order"
+        ],
+        "-u": [
+          "[u]dp",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "iperf3 -c 10.0.0.2 -P 4 -t 10",
+          ""
+        ]
+      ]
+    },
+    "nmap": {
+      "etymology": "[N]etwork [Map]per",
+      "desc": "Discover hosts and services on authorized networks",
+      "flags": {
+        "-p": [
+          "[p]orts",
+          ""
+        ],
+        "-sV": [
+          "service [V]ersion",
+          ""
+        ],
+        "-sn": [
+          "ping scan ([n]o port)",
+          ""
+        ],
+        "-Pn": [
+          "skip ping",
+          ""
+        ],
+        "-A": [
+          "[A]ggressive",
+          ""
+        ],
+        "-T4": [
+          "timing 4",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nmap -sn 192.168.1.0/24",
+          ""
+        ]
+      ]
+    },
+    "wg": {
+      "etymology": "[W]ire[G]uard",
+      "desc": "Inspect and configure WireGuard interfaces",
+      "flags": {
+        "show": [
+          "show",
+          ""
+        ],
+        "genkey": [
+          "genkey",
+          ""
+        ],
+        "pubkey": [
+          "pubkey",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo wg show",
+          ""
+        ]
+      ]
+    },
+    "wg-quick": {
+      "etymology": "[W]ire[G]uard [quick]",
+      "desc": "Bring WireGuard tunnels up or down",
+      "flags": {
+        "up": [
+          "up",
+          ""
+        ],
+        "down": [
+          "down",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo wg-quick up wg0",
+          ""
+        ]
+      ]
+    },
+    "openvpn": {
+      "etymology": "[Open] [VPN]",
+      "desc": "Connect to or run an OpenVPN service",
+      "flags": {
+        "--config": [
+          "config",
+          ""
+        ],
+        "--daemon": [
+          "daemon",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo openvpn --config client.ovpn",
+          ""
+        ]
+      ]
+    }
+  },
+  "aliases": {
+    "qemu-system-x86_64": [
+      "qemu",
+      "qemu"
+    ],
+    "qemu-system-aarch64": [
+      "qemu",
+      "qemu"
+    ],
+    "qemu-kvm": [
+      "kvm",
+      "kvm"
+    ],
+    "docker-compose": [
+      "docker",
+      "docker"
+    ],
+    "brctl": [
+      "bridge",
+      "bridge"
+    ],
+    "nslookup": [
+      "dig",
+      "dig"
+    ],
+    "ncat": [
+      "nc",
+      "nc"
+    ],
+    "pvs": [
+      "lvm",
+      "lvm"
+    ],
+    "vgs": [
+      "lvm",
+      "lvm"
+    ],
+    "lvs": [
+      "lvm",
+      "lvm"
+    ],
+    "pvcreate": [
+      "lvm",
+      "lvm"
+    ],
+    "vgcreate": [
+      "lvm",
+      "lvm"
+    ],
+    "lvcreate": [
+      "lvm",
+      "lvm"
+    ],
+    "ansible-playbook": [
+      "ansible",
+      "ansible"
+    ],
+    "ctr": [
+      "nerdctl",
+      "nerdctl"
+    ]
+  },
+  "danger_patterns": [
+    [
+      "\\bterraform\\b.*\\bdestroy\\b",
+      "This can destroy infrastructure. Review terraform plan -destroy first."
+    ],
+    [
+      "\\bkubectl\\b.*\\bdelete\\b.*(--all\\b|-A\\b|--all-namespaces\\b|\\bnamespace\\b|\\bns\\b|\\bpv\\b|\\bpvc\\b)",
+      "Check your cluster context, namespace and selector before bulk deletion."
+    ],
+    [
+      "\\bdocker\\b.*\\bsystem\\s+prune\\b.*(-a|--all|--volumes)",
+      "Pruning removes unused Docker resources. Check image and volume options first."
+    ],
+    [
+      "\\bvirsh\\b.*\\bundefine\\b.*--remove-all-storage",
+      "This can delete the virtual machine and its storage. Verify backups first."
+    ],
+    [
+      "\\biptables\\b.*-F\\b|\\bnft\\b.*\\bflush\\s+ruleset\\b",
+      "Flushing firewall rules may expose services or disconnect your session."
+    ]
+  ]
+}

@@ -1,0 +1,686 @@
+{
+  "name": "media",
+  "description": "Media and file formats",
+  "version": "1.0.0",
+  "commands": {
+    "ffmpeg": {
+      "etymology": "[F]ast [F]orward [MPEG]",
+      "desc": "Convert, trim and combine audio and video",
+      "flags": {
+        "-i": [
+          "[i]nput",
+          ""
+        ],
+        "-ss": [
+          "[s]eek [s]tart",
+          ""
+        ],
+        "-to": [
+          "[to]",
+          ""
+        ],
+        "-t": [
+          "[t]ime duration",
+          ""
+        ],
+        "-c": [
+          "[c]odec",
+          ""
+        ],
+        "-c:v": [
+          "video codec",
+          ""
+        ],
+        "-c:a": [
+          "audio codec",
+          ""
+        ],
+        "-crf": [
+          "Constant Rate Factor",
+          ""
+        ],
+        "-preset": [
+          "preset",
+          ""
+        ],
+        "-vf": [
+          "[v]ideo [f]ilter",
+          ""
+        ],
+        "-af": [
+          "[a]udio [f]ilter",
+          ""
+        ],
+        "-an": [
+          "audio none",
+          ""
+        ],
+        "-vn": [
+          "video none",
+          ""
+        ],
+        "-y": [
+          "[y]es",
+          ""
+        ],
+        "-movflags": [
+          "mov flags",
+          ""
+        ],
+        "-pix_fmt": [
+          "pixel format",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ffmpeg -ss 00:00:05 -to 00:01:30 -i in.mp4 -c copy out.mp4",
+          ""
+        ],
+        [
+          "ffmpeg -i in.mp4 -c:v libx264 -crf 22 -pix_fmt yuv420p -movflags +faststart out.mp4",
+          ""
+        ]
+      ]
+    },
+    "ffprobe": {
+      "etymology": "[FF]mpeg + [probe]",
+      "desc": "Inspect media streams and metadata",
+      "flags": {
+        "-v": [
+          "[v]erbosity",
+          ""
+        ],
+        "-show_format": [
+          "format",
+          ""
+        ],
+        "-show_streams": [
+          "streams",
+          ""
+        ],
+        "-of": [
+          "output format",
+          ""
+        ],
+        "-select_streams": [
+          "select stream",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ffprobe -v error -show_format -show_streams -of json video.mp4",
+          ""
+        ]
+      ]
+    },
+    "magick": {
+      "etymology": "Image[Magick]",
+      "desc": "Convert and edit images with ImageMagick",
+      "flags": {
+        "-resize": [
+          "resize",
+          ""
+        ],
+        "-quality": [
+          "quality",
+          ""
+        ],
+        "-strip": [
+          "strip",
+          ""
+        ],
+        "-crop": [
+          "crop",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "magick input.png -strip -resize 1200x -quality 85 output.webp",
+          ""
+        ]
+      ]
+    },
+    "convert": {
+      "etymology": "[convert] (ImageMagick)",
+      "desc": "Convert images with legacy ImageMagick",
+      "flags": {
+        "-resize": [
+          "resize",
+          ""
+        ],
+        "-quality": [
+          "quality",
+          ""
+        ],
+        "-density": [
+          "density",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "convert -density 150 doc.pdf page.png",
+          ""
+        ]
+      ]
+    },
+    "identify": {
+      "etymology": "[identify]",
+      "desc": "Inspect image dimensions and metadata",
+      "flags": {
+        "-verbose": [
+          "verbose",
+          "Show additional details"
+        ]
+      },
+      "examples": [
+        [
+          "identify logo.png",
+          ""
+        ]
+      ]
+    },
+    "pandoc": {
+      "etymology": "[pan] + [doc]",
+      "desc": "Convert between document formats",
+      "flags": {
+        "-o": [
+          "[o]utput",
+          "Choose an output destination"
+        ],
+        "-f": [
+          "[f]rom",
+          ""
+        ],
+        "-t": [
+          "[t]o",
+          ""
+        ],
+        "--toc": [
+          "table of contents",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "pandoc README.md -o report.docx --toc",
+          ""
+        ]
+      ]
+    },
+    "pdftotext": {
+      "etymology": "[PDF] to [text]",
+      "desc": "Extract text from PDF files",
+      "flags": {
+        "-layout": [
+          "layout",
+          ""
+        ],
+        "-f": [
+          "first page",
+          ""
+        ],
+        "-l": [
+          "last page",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "pdftotext -layout spec.pdf spec.txt",
+          ""
+        ]
+      ]
+    },
+    "pdfinfo": {
+      "etymology": "[PDF] + [info]",
+      "desc": "Show PDF metadata and page counts",
+      "flags": {},
+      "examples": [
+        [
+          "pdfinfo paper.pdf",
+          ""
+        ]
+      ]
+    },
+    "qpdf": {
+      "etymology": "[Q]uick [PDF]",
+      "desc": "Transform and inspect PDF documents",
+      "flags": {
+        "--empty": [
+          "empty",
+          ""
+        ],
+        "--pages": [
+          "pages",
+          ""
+        ],
+        "--decrypt": [
+          "decrypt",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "qpdf --empty --pages a.pdf b.pdf -- merged.pdf",
+          ""
+        ]
+      ]
+    },
+    "yt-dlp": {
+      "etymology": "[Y]ou[T]ube [d]own[l]oad[p]lus",
+      "desc": "Download supported media and subtitles",
+      "flags": {
+        "-f": [
+          "[f]ormat",
+          ""
+        ],
+        "-x": [
+          "e[x]tract audio",
+          ""
+        ],
+        "--audio-format": [
+          "audio format",
+          ""
+        ],
+        "--write-subs": [
+          "write subs",
+          ""
+        ],
+        "--cookies-from-browser": [
+          "cookies",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "yt-dlp -x --audio-format mp3 <URL>",
+          ""
+        ]
+      ]
+    },
+    "7z": {
+      "etymology": "[7]-[Z]ip",
+      "desc": "Create and extract compressed archives",
+      "flags": {
+        "a": [
+          "[a]dd",
+          ""
+        ],
+        "x": [
+          "e[x]tract full",
+          ""
+        ],
+        "l": [
+          "[l]ist",
+          ""
+        ],
+        "-o": [
+          "[o]utput dir",
+          ""
+        ],
+        "-p": [
+          "[p]assword",
+          ""
+        ],
+        "-mx9": [
+          "max compress",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "7z x archive.7z -o./out",
+          ""
+        ]
+      ]
+    },
+    "zstd": {
+      "etymology": "[Z] [st]an[d]ard",
+      "desc": "Compress data with Zstandard",
+      "flags": {
+        "-d": [
+          "[d]ecompress",
+          ""
+        ],
+        "-T0": [
+          "threads all",
+          ""
+        ],
+        "-k": [
+          "[k]eep",
+          ""
+        ],
+        "-19": [
+          "level 19",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "zstd -T0 -k database.sql",
+          ""
+        ]
+      ]
+    },
+    "xz": {
+      "etymology": "[xz] (LZMA2)",
+      "desc": "Compress data with LZMA2",
+      "flags": {
+        "-d": [
+          "[d]ecompress",
+          ""
+        ],
+        "-k": [
+          "[k]eep",
+          ""
+        ],
+        "-T0": [
+          "threads",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "xz -d linux.tar.xz",
+          ""
+        ]
+      ]
+    },
+    "bzip2": {
+      "etymology": "[b]lock-sorting [zip] [2]",
+      "desc": "Compress files with bzip2",
+      "flags": {
+        "-d": [
+          "[d]ecompress",
+          ""
+        ],
+        "-k": [
+          "[k]eep",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "bzip2 -dk file.bz2",
+          ""
+        ]
+      ]
+    },
+    "pigz": {
+      "etymology": "[p]arallel [i]mplementation of [gz]ip",
+      "desc": "Compress gzip streams in parallel",
+      "flags": {
+        "-d": [
+          "[d]ecompress",
+          ""
+        ],
+        "-p": [
+          "[p]rocessors",
+          ""
+        ],
+        "-k": [
+          "[k]eep",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "tar -I pigz -cf big.tar.gz ./data",
+          ""
+        ]
+      ]
+    },
+    "unrar": {
+      "etymology": "[un] + [RAR]",
+      "desc": "Extract RAR archives",
+      "flags": {
+        "x": [
+          "e[x]tract",
+          ""
+        ],
+        "l": [
+          "[l]ist",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "unrar x file.rar ./out/",
+          ""
+        ]
+      ]
+    },
+    "yq": {
+      "etymology": "[Y]AML [q]uery (jq for YAML)",
+      "desc": "Query and edit YAML",
+      "flags": {
+        "-i": [
+          "[i]n-place",
+          ""
+        ],
+        "-r": [
+          "[r]aw",
+          ""
+        ],
+        "-o": [
+          "[o]utput",
+          "Choose an output destination"
+        ]
+      },
+      "examples": [
+        [
+          "yq '.spec.replicas = 3' -i deploy.yaml",
+          ""
+        ]
+      ]
+    },
+    "http": {
+      "etymology": "[HTTP]ie",
+      "desc": "Send HTTP requests with HTTPie",
+      "flags": {
+        "-j": [
+          "[j]son",
+          ""
+        ],
+        "-f": [
+          "[f]orm",
+          ""
+        ],
+        "-h": [
+          "[h]eaders",
+          ""
+        ],
+        "-b": [
+          "[b]ody",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "http POST 127.0.0.1:8080/login user=alice pass=123",
+          ""
+        ]
+      ]
+    },
+    "k6": {
+      "etymology": "[k6] load test",
+      "desc": "Run scripted load tests",
+      "flags": {
+        "run": [
+          "run",
+          ""
+        ],
+        "--vus": [
+          "virtual users",
+          ""
+        ],
+        "--duration": [
+          "duration",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "k6 run --vus 50 --duration 30s load.js",
+          ""
+        ]
+      ]
+    },
+    "wrk": {
+      "etymology": "[wrk] (HTTP benchmark)",
+      "desc": "Benchmark an HTTP server",
+      "flags": {
+        "-t": [
+          "[t]hreads",
+          ""
+        ],
+        "-c": [
+          "[c]onnections",
+          ""
+        ],
+        "-d": [
+          "[d]uration",
+          ""
+        ],
+        "--latency": [
+          "latency",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "wrk -t4 -c100 -d15s --latency 127.0.0.1:8080",
+          ""
+        ]
+      ]
+    },
+    "ab": {
+      "etymology": "[A]pache[B]ench",
+      "desc": "Measure HTTP server performance",
+      "flags": {
+        "-n": [
+          "[n]umber",
+          ""
+        ],
+        "-c": [
+          "[c]oncurrency",
+          ""
+        ],
+        "-k": [
+          "[k]eep-alive",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ab -n 1000 -c 50 -k 127.0.0.1:8080/",
+          ""
+        ]
+      ]
+    },
+    "nvidia-smi": {
+      "etymology": "[NVIDIA] [S]ystem [M]anagement [I]nterface",
+      "desc": "Inspect GPU memory and utilization",
+      "flags": {
+        "-l": [
+          "[l]oop",
+          ""
+        ],
+        "-q": [
+          "[q]uery",
+          ""
+        ],
+        "--query-gpu": [
+          "query GPU",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nvidia-smi -l 1",
+          ""
+        ]
+      ]
+    },
+    "nvcc": {
+      "etymology": "[NV]IDIA [C]UDA [C]ompiler",
+      "desc": "Compile CUDA programs",
+      "flags": {
+        "-V": [
+          "[V]ersion",
+          "Print the program version"
+        ],
+        "-arch": [
+          "arch",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nvcc -V",
+          ""
+        ]
+      ]
+    },
+    "ollama": {
+      "etymology": "[Ollama]",
+      "desc": "Run and manage local language models",
+      "flags": {
+        "run": [
+          "run",
+          ""
+        ],
+        "pull": [
+          "pull",
+          ""
+        ],
+        "list": [
+          "list",
+          ""
+        ],
+        "ps": [
+          "ps",
+          ""
+        ],
+        "rm": [
+          "remove",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ollama run qwen2.5:7b",
+          ""
+        ]
+      ]
+    },
+    "huggingface-cli": {
+      "etymology": "[HuggingFace] CLI",
+      "desc": "Manage Hugging Face models and datasets",
+      "flags": {
+        "download": [
+          "download",
+          ""
+        ],
+        "login": [
+          "login",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "huggingface-cli download Qwen/Qwen2.5-7B-Instruct --local-dir ./qwen",
+          ""
+        ]
+      ]
+    }
+  },
+  "aliases": {
+    "7za": "7z"
+  },
+  "danger_patterns": []
+}

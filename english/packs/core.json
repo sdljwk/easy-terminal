@@ -1,0 +1,5175 @@
+{
+  "name": "core",
+  "description": "Linux and shell essentials",
+  "version": "2.0.0",
+  "commands": {
+    "ls": {
+      "etymology": "[L]i[s]t directory contents",
+      "desc": "List files and directories",
+      "flags": {
+        "-a": [
+          "[A]ll",
+          "Include hidden names, even . and .."
+        ],
+        "-A": [
+          "[A]lmost-all",
+          "Include hidden names except . and .."
+        ],
+        "-l": [
+          "[L]ong",
+          "Show permissions, owner, size and time"
+        ],
+        "-h": [
+          "[H]uman-readable",
+          "Use readable size units with -l"
+        ],
+        "-F": [
+          "classi[F]y",
+          "Mark file types with suffixes"
+        ],
+        "-t": [
+          "[T]ime",
+          "Sort by modification time"
+        ],
+        "-r": [
+          "[R]everse",
+          "Reverse the sort order"
+        ],
+        "-S": [
+          "[S]ize",
+          "Sort by file size"
+        ],
+        "-R": [
+          "[R]ecursive",
+          "List subdirectories recursively"
+        ],
+        "-d": [
+          "[D]irectory",
+          "List the directory itself"
+        ]
+      },
+      "examples": [
+        [
+          "ls -alFh",
+          ""
+        ],
+        [
+          "ls -ltr",
+          ""
+        ],
+        [
+          "ls -lhS",
+          ""
+        ]
+      ],
+      "history": "Pair -l with -h for sizes you can read. Add -a to see hidden names."
+    },
+    "cd": {
+      "etymology": "[C]hange [D]irectory",
+      "desc": "Change the working directory",
+      "flags": {
+        "-": [
+          "previous ($OLDPWD)",
+          ""
+        ],
+        "~": [
+          "home ($HOME)",
+          ""
+        ],
+        "..": [
+          "parent directory",
+          ""
+        ],
+        "-P": [
+          "[P]hysical",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "cd -",
+          ""
+        ],
+        [
+          "cd ~/Projects",
+          ""
+        ],
+        [
+          "cd ../..",
+          ""
+        ]
+      ]
+    },
+    "pwd": {
+      "etymology": "[P]rint [W]orking [D]irectory",
+      "desc": "Print the current working directory",
+      "flags": {
+        "-L": [
+          "[L]ogical",
+          ""
+        ],
+        "-P": [
+          "[P]hysical",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "pwd",
+          ""
+        ],
+        [
+          "pwd -P",
+          ""
+        ]
+      ]
+    },
+    "mkdir": {
+      "etymology": "[M]a[k]e [Dir]ectory",
+      "desc": "Create directories",
+      "flags": {
+        "-p": [
+          "[P]arents",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-m": [
+          "[M]ode",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mkdir -p src/net/proto",
+          ""
+        ],
+        [
+          "mkdir -pv build/{debug,release}",
+          ""
+        ]
+      ]
+    },
+    "rmdir": {
+      "etymology": "[R]e[m]ove [Dir]ectory",
+      "desc": "Remove empty directories",
+      "flags": {
+        "-p": [
+          "[P]arents",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ]
+      },
+      "examples": [
+        [
+          "rmdir empty_folder",
+          ""
+        ]
+      ]
+    },
+    "cp": {
+      "etymology": "[C]o[p]y files and directories",
+      "desc": "Copy files or directories",
+      "flags": {
+        "-r": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-a": [
+          "[A]rchive",
+          ""
+        ],
+        "-i": [
+          "[I]nteractive",
+          "Enable interactive input"
+        ],
+        "-u": [
+          "[U]pdate",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-p": [
+          "[P]reserve",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "cp config.yaml config.yaml.bak",
+          ""
+        ],
+        [
+          "cp -av src_dir/ backup_dir/",
+          ""
+        ]
+      ]
+    },
+    "mv": {
+      "etymology": "[M]o[v]e (or rename) files",
+      "desc": "Move or rename files",
+      "flags": {
+        "-i": [
+          "[I]nteractive",
+          "Enable interactive input"
+        ],
+        "-n": [
+          "[N]o-clobber",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-b": [
+          "[B]ackup",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mv old_name.txt new_name.txt",
+          ""
+        ],
+        [
+          "mv -iv *.apk ~/Downloads/",
+          ""
+        ]
+      ]
+    },
+    "rm": {
+      "etymology": "[R]e[m]ove files or directories",
+      "desc": "Remove files or directory trees",
+      "flags": {
+        "-r": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-f": [
+          "[F]orce",
+          "Proceed without the usual safeguards"
+        ],
+        "-i": [
+          "[I]nteractive",
+          "Enable interactive input"
+        ],
+        "-I": [
+          "[I]nteractive-once",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-d": [
+          "[D]irectory",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "rm -Iv build_temp/*",
+          ""
+        ],
+        [
+          "rm -i important.conf",
+          ""
+        ]
+      ],
+      "history": "The shell expands wildcards before rm sees them. Inspect matches first."
+    },
+    "touch": {
+      "etymology": "[Touch] file timestamps",
+      "desc": "Update timestamps or create an empty file",
+      "flags": {
+        "-c": [
+          "no-[C]reate",
+          ""
+        ],
+        "-m": [
+          "[M]odification-time",
+          ""
+        ],
+        "-t": [
+          "[T]ime",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "touch README.md .env",
+          ""
+        ],
+        [
+          "touch -c main.cpp",
+          ""
+        ]
+      ]
+    },
+    "cat": {
+      "etymology": "con[CAT]enate and print files",
+      "desc": "Concatenate files and print their contents",
+      "flags": {
+        "-n": [
+          "[N]umber",
+          ""
+        ],
+        "-b": [
+          "number-non[B]lank",
+          ""
+        ],
+        "-s": [
+          "[S]queeze-blank",
+          ""
+        ],
+        "-A": [
+          "show-[A]ll",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "cat -n ~/.zshrc",
+          ""
+        ],
+        [
+          "cat -A script.sh",
+          ""
+        ],
+        [
+          "cat part1.bin part2.bin > full.bin",
+          ""
+        ]
+      ]
+    },
+    "less": {
+      "etymology": "[Less] is more (opposite of 'more' pager)",
+      "desc": "Read text one screen at a time",
+      "flags": {
+        "-N": [
+          "[N]umber",
+          ""
+        ],
+        "-S": [
+          "chop-long-lines ([S]ingle-line)",
+          ""
+        ],
+        "-i": [
+          "[I]gnore-case",
+          "Match uppercase and lowercase alike"
+        ],
+        "-R": [
+          "[R]aw-control-chars",
+          ""
+        ],
+        "+F": [
+          "[F]ollow",
+          "Keep reading new output"
+        ]
+      },
+      "examples": [
+        [
+          "less -NSR app.log",
+          ""
+        ],
+        [
+          "ps -ef | less -S",
+          ""
+        ]
+      ]
+    },
+    "head": {
+      "etymology": "[Head] (first part of files)",
+      "desc": "Print the first lines of a file",
+      "flags": {
+        "-n": [
+          "[N]umber of lines",
+          ""
+        ],
+        "-c": [
+          "[C]haracters / bytes",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "head -n 20 data.csv",
+          ""
+        ]
+      ]
+    },
+    "tail": {
+      "etymology": "[Tail] (last part of files)",
+      "desc": "Print the last lines or follow a growing log",
+      "flags": {
+        "-n": [
+          "[N]umber of lines",
+          ""
+        ],
+        "-f": [
+          "[F]ollow",
+          "Keep reading new output"
+        ],
+        "-F": [
+          "[F]ollow name + retry",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "tail -n 50 -f server.log",
+          ""
+        ]
+      ]
+    },
+    "ln": {
+      "etymology": "[L]i[n]k files",
+      "desc": "Create hard or symbolic links",
+      "flags": {
+        "-s": [
+          "[S]ymbolic",
+          ""
+        ],
+        "-f": [
+          "[F]orce",
+          "Proceed without the usual safeguards"
+        ],
+        "-n": [
+          "[N]o-dereference",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ]
+      },
+      "examples": [
+        [
+          "ln -sv /opt/app-v2.1/bin/app ~/.local/bin/app",
+          ""
+        ],
+        [
+          "ln -sfnv /opt/releases/v2 /opt/current",
+          ""
+        ]
+      ]
+    },
+    "tree": {
+      "etymology": "[Tree]-like directory listing",
+      "desc": "Display a directory tree",
+      "flags": {
+        "-L": [
+          "[L]evel",
+          ""
+        ],
+        "-a": [
+          "[A]ll",
+          ""
+        ],
+        "-d": [
+          "[D]irectories-only",
+          ""
+        ],
+        "-I": [
+          "[I]gnore pattern",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "tree -L 2 -I 'node_modules|.git'",
+          ""
+        ],
+        [
+          "tree -d -L 3",
+          ""
+        ]
+      ]
+    },
+    "file": {
+      "etymology": "determine [File] type",
+      "desc": "Identify a file by its contents",
+      "flags": {
+        "-i": [
+          "m[I]me",
+          ""
+        ],
+        "-L": [
+          "dereference-[L]ink",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "file ./unknown_bin",
+          ""
+        ],
+        [
+          "file -i README.md",
+          ""
+        ]
+      ]
+    },
+    "stat": {
+      "etymology": "file [Stat]us",
+      "desc": "Show file metadata and timestamps",
+      "flags": {
+        "-c": [
+          "[C]ustom format",
+          ""
+        ],
+        "-L": [
+          "dereference-[L]ink",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "stat script.sh",
+          ""
+        ]
+      ]
+    },
+    "grep": {
+      "etymology": "[G]lobal / [R]egular [E]xpression / [P]rint",
+      "desc": "Search text for matching lines",
+      "flags": {
+        "-i": [
+          "[I]gnore-case",
+          "Match uppercase and lowercase alike"
+        ],
+        "-r": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-n": [
+          "line-[N]umber",
+          "Print matching line numbers"
+        ],
+        "-I": [
+          "[I]gnore-binary",
+          ""
+        ],
+        "-v": [
+          "in[V]ert-match",
+          "Select nonmatching lines"
+        ],
+        "-E": [
+          "[E]xtended-regexp",
+          "Use extended regular expressions"
+        ],
+        "-F": [
+          "[F]ixed-strings",
+          ""
+        ],
+        "-w": [
+          "[W]ord-regexp",
+          ""
+        ],
+        "-l": [
+          "files-with-matches ([L]ist)",
+          ""
+        ],
+        "-C": [
+          "[C]ontext",
+          ""
+        ],
+        "-R": [
+          "dereference [R]ecursive",
+          ""
+        ],
+        "-P": [
+          "[P]erl regex",
+          ""
+        ],
+        "-o": [
+          "[o]nly-matching",
+          ""
+        ],
+        "-c": [
+          "[c]ount",
+          "Report a count"
+        ],
+        "-L": [
+          "files-without-match",
+          ""
+        ],
+        "-x": [
+          "line-regexp",
+          ""
+        ],
+        "-A": [
+          "[A]fter context",
+          ""
+        ],
+        "-B": [
+          "[B]efore context",
+          ""
+        ],
+        "-q": [
+          "[q]uiet",
+          "Suppress routine output"
+        ],
+        "--include": [
+          "include glob",
+          ""
+        ],
+        "--exclude": [
+          "exclude glob",
+          ""
+        ],
+        "--exclude-dir": [
+          "exclude dir",
+          ""
+        ],
+        "--color": [
+          "color",
+          ""
+        ],
+        "--line-buffered": [
+          "line buffered",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "grep -rnI 'rollback' src/",
+          ""
+        ],
+        [
+          "grep -i -C 3 'error' server.log",
+          ""
+        ],
+        [
+          "ps -ef | grep -v grep | grep nginx",
+          ""
+        ]
+      ],
+      "history": "The name comes from the editor command g/re/p. Search globally for a regular expression and print matching lines."
+    },
+    "rg": {
+      "etymology": "[R]ip[g]rep",
+      "desc": "Search directory trees for a pattern",
+      "flags": {
+        "-i": [
+          "[I]gnore-case",
+          "Match uppercase and lowercase alike"
+        ],
+        "-w": [
+          "[W]ord-regexp",
+          ""
+        ],
+        "-t": [
+          "[T]ype",
+          ""
+        ],
+        "-F": [
+          "[F]ixed-strings",
+          ""
+        ],
+        "-l": [
+          "files-with-matches ([L]ist)",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "rg -w 'tick_rate' -t cpp",
+          ""
+        ]
+      ]
+    },
+    "find": {
+      "etymology": "[Find] files in a directory hierarchy",
+      "desc": "Find files by name, type, size or time",
+      "flags": {
+        "-name": [
+          "file [Name]",
+          ""
+        ],
+        "-iname": [
+          "[I]gnore-case [Name]",
+          ""
+        ],
+        "-type": [
+          "file [Type]",
+          ""
+        ],
+        "-size": [
+          "file [Size]",
+          ""
+        ],
+        "-mtime": [
+          "[M]odification [Time]",
+          ""
+        ],
+        "-maxdepth": [
+          "[Max]imum [Depth]",
+          ""
+        ],
+        "-delete": [
+          "[Delete]",
+          ""
+        ],
+        "-exec": [
+          "execute",
+          ""
+        ],
+        "-execdir": [
+          "execute in dir",
+          ""
+        ],
+        "-ok": [
+          "ok (confirm)",
+          ""
+        ],
+        "-print": [
+          "print",
+          ""
+        ],
+        "-print0": [
+          "print NUL",
+          ""
+        ],
+        "-prune": [
+          "prune",
+          ""
+        ],
+        "-path": [
+          "path",
+          ""
+        ],
+        "-regex": [
+          "regex",
+          ""
+        ],
+        "-perm": [
+          "permissions",
+          ""
+        ],
+        "-user": [
+          "user",
+          "Specify the user name"
+        ],
+        "-group": [
+          "group",
+          ""
+        ],
+        "-empty": [
+          "empty",
+          ""
+        ],
+        "-mindepth": [
+          "min depth",
+          ""
+        ],
+        "-mmin": [
+          "modified minutes",
+          ""
+        ],
+        "-newer": [
+          "newer than",
+          ""
+        ],
+        "-not": [
+          "logical NOT",
+          ""
+        ],
+        "-o": [
+          "logical [o]r",
+          ""
+        ],
+        "-a": [
+          "logical [a]nd",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "find . -iname '*sifu*' -type f",
+          ""
+        ],
+        [
+          "find ~ -type f -size +500M",
+          ""
+        ],
+        [
+          "find ./logs -name '*.log' -mtime +7",
+          ""
+        ],
+        [
+          "find . -name '*.log' -mtime +7 -delete",
+          ""
+        ],
+        [
+          "find . -type f -name '*.py' -print0 | xargs -0 wc -l",
+          ""
+        ],
+        [
+          "find . -path ./node_modules -prune -o -name '*.ts' -print",
+          ""
+        ]
+      ],
+      "history": "Start with where to look, then describe what to match. Quote wildcards so the shell leaves them for find."
+    },
+    "which": {
+      "etymology": "[Which] executable in $PATH",
+      "desc": "Locate an executable on PATH",
+      "flags": {
+        "-a": [
+          "[A]ll",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "which -a python3",
+          ""
+        ]
+      ]
+    },
+    "whereis": {
+      "etymology": "[Where] [is] binary, source, and manual",
+      "desc": "Locate binaries, source files and manuals",
+      "flags": {
+        "-b": [
+          "[B]inaries",
+          ""
+        ],
+        "-m": [
+          "[M]anuals",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "whereis gcc",
+          ""
+        ]
+      ]
+    },
+    "awk": {
+      "etymology": "[A]ho, [W]einberger, and [K]ernighan",
+      "desc": "Select records and process text fields",
+      "flags": {
+        "-F": [
+          "[F]ield-separator",
+          ""
+        ],
+        "-v": [
+          "[V]ariable",
+          ""
+        ],
+        "-f": [
+          "program [f]ile",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ps aux | awk '{print $2, $11}'",
+          ""
+        ],
+        [
+          "awk -F ':' '{print $1, $7}' /etc/passwd",
+          ""
+        ]
+      ]
+    },
+    "sed": {
+      "etymology": "[S]tream [Ed]itor",
+      "desc": "Transform a stream of text",
+      "flags": {
+        "-i": [
+          "[I]n-place",
+          ""
+        ],
+        "-n": [
+          "[N]o-auto-print (quiet)",
+          ""
+        ],
+        "-E": [
+          "[E]xtended-regexp",
+          "Use extended regular expressions"
+        ],
+        "-e": [
+          "[E]xpression",
+          ""
+        ],
+        "-r": [
+          "extended [r]egex",
+          ""
+        ],
+        "-f": [
+          "script [f]ile",
+          ""
+        ],
+        "-z": [
+          "null-data",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sed 's/old_host/new_host/g' app.conf",
+          ""
+        ],
+        [
+          "sed -i.bak 's/8080/9090/g' app.conf",
+          ""
+        ]
+      ]
+    },
+    "wc": {
+      "etymology": "[W]ord [C]ount",
+      "desc": "Count lines, words and bytes",
+      "flags": {
+        "-l": [
+          "[L]ines",
+          ""
+        ],
+        "-w": [
+          "[W]ords",
+          ""
+        ],
+        "-c": [
+          "[C]har-bytes",
+          ""
+        ],
+        "-m": [
+          "chars ([M]ultibyte)",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "find src/ -name '*.cpp' | wc -l",
+          ""
+        ],
+        [
+          "wc -l src/*.cpp",
+          ""
+        ]
+      ]
+    },
+    "sort": {
+      "etymology": "[Sort] lines of text",
+      "desc": "Sort lines of text",
+      "flags": {
+        "-n": [
+          "[N]umeric-sort",
+          ""
+        ],
+        "-h": [
+          "[H]uman-numeric-sort",
+          ""
+        ],
+        "-r": [
+          "[R]everse",
+          "Reverse the order"
+        ],
+        "-u": [
+          "[U]nique",
+          ""
+        ],
+        "-k": [
+          "[K]ey",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "du -sh * | sort -hr",
+          ""
+        ]
+      ]
+    },
+    "uniq": {
+      "etymology": "[Uniq]ue lines filter",
+      "desc": "Filter or count adjacent duplicate lines",
+      "flags": {
+        "-c": [
+          "[C]ount",
+          "Report a count"
+        ],
+        "-d": [
+          "[D]uplicated",
+          ""
+        ],
+        "-i": [
+          "[I]gnore-case",
+          "Match uppercase and lowercase alike"
+        ]
+      },
+      "examples": [
+        [
+          "sort access_ips.txt | uniq -c | sort -nr | head -10",
+          ""
+        ]
+      ]
+    },
+    "xargs": {
+      "etymology": "e[X]tended [Arg]ument[s]",
+      "desc": "Build command arguments from standard input",
+      "flags": {
+        "-I": [
+          "replace-str ([I]nsert)",
+          ""
+        ],
+        "-0": [
+          "null ([0]-byte)",
+          ""
+        ],
+        "-p": [
+          "[P]rompt",
+          ""
+        ],
+        "-P": [
+          "max-[P]rocs",
+          ""
+        ],
+        "-n": [
+          "max-args",
+          ""
+        ],
+        "-d": [
+          "delimiter",
+          ""
+        ],
+        "-r": [
+          "no-run-if-empty",
+          ""
+        ],
+        "-t": [
+          "trace / print",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "find . -name '*.tmp' -print0 | xargs -0 rm -v",
+          ""
+        ]
+      ]
+    },
+    "tee": {
+      "etymology": "[T]ee pipe fitting (T-splitter)",
+      "desc": "Write input to files and standard output",
+      "flags": {
+        "-a": [
+          "[A]ppend",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "./build.sh 2>&1 | tee build.log",
+          ""
+        ],
+        [
+          "echo 'vm.swappiness=10' | sudo tee -a /etc/sysctl.conf",
+          ""
+        ]
+      ]
+    },
+    "jq": {
+      "etymology": "[J]SON [Q]uery / processor",
+      "desc": "Query and transform JSON",
+      "flags": {
+        "-r": [
+          "[R]aw-output",
+          ""
+        ],
+        "-C": [
+          "[C]olor-output",
+          ""
+        ],
+        "-c": [
+          "[C]ompact-output",
+          ""
+        ],
+        "-s": [
+          "[s]lurp",
+          ""
+        ],
+        "-n": [
+          "[n]ull input",
+          ""
+        ],
+        "-e": [
+          "[e]xit-status",
+          ""
+        ],
+        "-S": [
+          "[S]ort keys",
+          ""
+        ],
+        "--arg": [
+          "string arg",
+          ""
+        ],
+        "--argjson": [
+          "JSON arg",
+          ""
+        ],
+        "--rawfile": [
+          "raw file",
+          ""
+        ],
+        "--tab": [
+          "tab indent",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "cat package.json | jq .dependencies",
+          ""
+        ]
+      ]
+    },
+    "tar": {
+      "etymology": "[T]ape [Ar]chive",
+      "desc": "Create, list or extract an archive",
+      "flags": {
+        "-x": [
+          "e[X]tract",
+          "Extract archive members"
+        ],
+        "-c": [
+          "[C]reate",
+          "Create an archive"
+        ],
+        "-t": [
+          "lis[T]",
+          "List archive contents"
+        ],
+        "-v": [
+          "[V]erbose",
+          "Print each name as it is processed"
+        ],
+        "-f": [
+          "[F]ile",
+          "Use the next argument as the archive name"
+        ],
+        "-z": [
+          "g[Z]ip",
+          "Filter through gzip"
+        ],
+        "-j": [
+          "bzip2 (-j)",
+          "Filter through bzip2"
+        ],
+        "-J": [
+          "xz (-J)",
+          "Filter through xz"
+        ],
+        "-C": [
+          "[C]hange-directory",
+          "Switch directory before processing files"
+        ],
+        "-p": [
+          "[p]reserve permissions",
+          "Restore recorded permissions"
+        ],
+        "-k": [
+          "[k]eep old files",
+          "Do not overwrite existing files"
+        ],
+        "-T": [
+          "files-from",
+          "Read file names from a list"
+        ],
+        "-r": [
+          "append ([r]eplace)",
+          "Append files to an archive"
+        ],
+        "--exclude": [
+          "exclude",
+          "Skip names matching a pattern"
+        ],
+        "--strip-components": [
+          "strip components",
+          "Remove leading path components"
+        ],
+        "--numeric-owner": [
+          "numeric owner",
+          "Use numeric IDs for ownership"
+        ],
+        "--zstd": [
+          "Zstandard",
+          "Filter through Zstandard"
+        ],
+        "--one-file-system": [
+          "one filesystem",
+          "Stay on the same filesystem"
+        ],
+        "--totals": [
+          "totals",
+          "Report bytes processed"
+        ]
+      },
+      "examples": [
+        [
+          "tar -xzvf app.tar.gz",
+          ""
+        ],
+        [
+          "tar -xf archive.tar.xz -C ~/Apps/",
+          ""
+        ],
+        [
+          "tar -czvf backup.tar.gz ./project",
+          ""
+        ],
+        [
+          "tar --exclude='node_modules' --exclude='.git' -czvf app.tar.gz .",
+          ""
+        ],
+        [
+          "tar -xzf release.tar.gz -C /opt/app --strip-components=1",
+          ""
+        ]
+      ],
+      "history": "Think of a tape archive as a sequence of files. Use -t to inspect it before extracting with -x."
+    },
+    "zip": {
+      "etymology": "[Zip] (fast compression archive)",
+      "desc": "Create a ZIP archive",
+      "flags": {
+        "-r": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-q": [
+          "[Q]uiet",
+          "Suppress routine output"
+        ],
+        "-9": [
+          "level [9] (best)",
+          ""
+        ],
+        "-x": [
+          "e[X]clude",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "zip -r release.zip ./dist -x '*.DS_Store'",
+          ""
+        ]
+      ]
+    },
+    "unzip": {
+      "etymology": "[Un][zip] archive extractor",
+      "desc": "Extract a ZIP archive",
+      "flags": {
+        "-d": [
+          "[D]estination directory",
+          ""
+        ],
+        "-l": [
+          "[L]ist",
+          ""
+        ],
+        "-o": [
+          "[O]verwrite",
+          ""
+        ],
+        "-q": [
+          "[Q]uiet",
+          "Suppress routine output"
+        ]
+      },
+      "examples": [
+        [
+          "unzip -l package.zip",
+          ""
+        ],
+        [
+          "unzip package.zip -d ./target_dir",
+          ""
+        ]
+      ]
+    },
+    "gzip": {
+      "etymology": "[G]NU [zip]",
+      "desc": "Compress or decompress a gzip stream",
+      "flags": {
+        "-d": [
+          "[D]ecompress",
+          ""
+        ],
+        "-k": [
+          "[K]eep",
+          ""
+        ],
+        "-9": [
+          "level [9]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "gzip -k huge.log",
+          ""
+        ]
+      ]
+    },
+    "chmod": {
+      "etymology": "[Ch]ange [Mod]e (file permissions)",
+      "desc": "Change file permissions",
+      "flags": {
+        "-R": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "+x": [
+          "add e[X]ecute",
+          ""
+        ],
+        "755": [
+          "rwxr-xr-x (7=4+2+1, 5=4+1)",
+          ""
+        ],
+        "644": [
+          "rw-r--r-- (6=4+2, 4=read)",
+          ""
+        ],
+        "600": [
+          "rw------- (private)",
+          ""
+        ],
+        "777": [
+          "rwxrwxrwx (ALL OPEN)",
+          ""
+        ],
+        "-c": [
+          "[c]hanges",
+          ""
+        ],
+        "--reference": [
+          "reference file",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "chmod +x build.sh",
+          ""
+        ],
+        [
+          "chmod 600 ~/.ssh/id_ed25519",
+          ""
+        ],
+        [
+          "chmod -R 755 ./public_bin",
+          ""
+        ]
+      ],
+      "history": "Add 4 for read, 2 for write and 1 for execute. In 755, the owner gets 7 and everyone else gets 5."
+    },
+    "chown": {
+      "etymology": "[Ch]ange [Own]er (and group)",
+      "desc": "Change file ownership",
+      "flags": {
+        "-R": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-h": [
+          "no-dereference ([H]old link)",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo chown -R $USER:$USER ./project",
+          ""
+        ]
+      ]
+    },
+    "sudo": {
+      "etymology": "[S]uper[u]ser [Do] -> [S]ubstitute [U]ser [Do]",
+      "desc": "Run a command as another user",
+      "flags": {
+        "-i": [
+          "[I]nitial-login",
+          ""
+        ],
+        "-s": [
+          "[S]hell",
+          ""
+        ],
+        "-u": [
+          "[U]ser",
+          "Specify the user name"
+        ],
+        "-E": [
+          "preserve-[E]nvironment",
+          ""
+        ],
+        "-k": [
+          "[K]ill timestamp",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo apt update",
+          ""
+        ],
+        [
+          "sudo -E python3 setup.py",
+          ""
+        ],
+        [
+          "sudo !!",
+          ""
+        ]
+      ],
+      "history": "By default the elevated privileges apply to the command, not to redirections handled by your shell."
+    },
+    "su": {
+      "etymology": "[S]ubstitute [U]ser (often called Switch User)",
+      "desc": "Switch user identity",
+      "flags": {
+        "-": [
+          "[L]ogin shell (-l)",
+          ""
+        ],
+        "-c": [
+          "[C]ommand",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "su - alice",
+          ""
+        ]
+      ]
+    },
+    "whoami": {
+      "etymology": "[Who] [am] [I]",
+      "desc": "Print the effective user name",
+      "flags": {},
+      "examples": [
+        [
+          "whoami",
+          ""
+        ]
+      ]
+    },
+    "id": {
+      "etymology": "user and group [Id]entity",
+      "desc": "Show user and group IDs",
+      "flags": {
+        "-u": [
+          "[U]ser ID",
+          ""
+        ],
+        "-Gn": [
+          "[G]roups [N]ames",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "id",
+          ""
+        ]
+      ]
+    },
+    "ps": {
+      "etymology": "[P]rocess [S]tatus",
+      "desc": "List running processes",
+      "flags": {
+        "a": [
+          "[A]ll with tty (BSD)",
+          ""
+        ],
+        "u": [
+          "[U]ser-oriented (BSD)",
+          ""
+        ],
+        "x": [
+          "without controlling tt[Y]/x (BSD)",
+          ""
+        ],
+        "-e": [
+          "[E]very process (UNIX)",
+          ""
+        ],
+        "-f": [
+          "[F]ull-format (UNIX)",
+          ""
+        ],
+        "--sort": [
+          "[Sort] by column",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ps aux --sort=-%mem | head -15",
+          ""
+        ],
+        [
+          "ps -ef | grep sifu",
+          ""
+        ]
+      ],
+      "history": "A snapshot of processes. Use top to watch them change."
+    },
+    "top": {
+      "etymology": "[Top] CPU-consuming processes",
+      "desc": "Monitor CPU and memory use by process",
+      "flags": {
+        "-p": [
+          "[P]id",
+          ""
+        ],
+        "-u": [
+          "[U]ser",
+          "Specify the user name"
+        ],
+        "-b": [
+          "[B]atch-mode",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "top -p $(pgrep -d',' python3)",
+          ""
+        ]
+      ]
+    },
+    "htop": {
+      "etymology": "[H]isham's [top]",
+      "desc": "Explore running processes interactively",
+      "flags": {
+        "-t": [
+          "[T]ree",
+          ""
+        ],
+        "-u": [
+          "[U]ser",
+          "Specify the user name"
+        ]
+      },
+      "examples": [
+        [
+          "htop -t",
+          ""
+        ]
+      ]
+    },
+    "kill": {
+      "etymology": "[Kill] (send signal to a process)",
+      "desc": "Send a signal to a process ID",
+      "flags": {
+        "-15": [
+          "SIG[TERM] (default)",
+          ""
+        ],
+        "-9": [
+          "SIG[KILL]",
+          ""
+        ],
+        "-l": [
+          "[L]ist signals",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "kill 28401",
+          ""
+        ],
+        [
+          "kill -9 28401",
+          ""
+        ]
+      ]
+    },
+    "pkill": {
+      "etymology": "[P]rocess [Kill] by name/pattern",
+      "desc": "Signal processes by name or pattern",
+      "flags": {
+        "-f": [
+          "[F]ull command line",
+          ""
+        ],
+        "-9": [
+          "SIG[KILL]",
+          ""
+        ],
+        "-u": [
+          "[U]ser",
+          "Specify the user name"
+        ]
+      },
+      "examples": [
+        [
+          "pgrep -af 'sifu_server'",
+          ""
+        ],
+        [
+          "pkill -f 'python3 mock_server.py'",
+          ""
+        ]
+      ]
+    },
+    "nohup": {
+      "etymology": "[No] [H]ang [Up]",
+      "desc": "Run a command that ignores hangups",
+      "flags": {},
+      "examples": [
+        [
+          "nohup ./train_server > server.log 2>&1 &",
+          ""
+        ]
+      ]
+    },
+    "lsof": {
+      "etymology": "[L]i[s]t [O]pen [F]iles",
+      "desc": "List open files and network sockets",
+      "flags": {
+        "-i": [
+          "[I]nternet address",
+          ""
+        ],
+        "-p": [
+          "[P]id",
+          ""
+        ],
+        "-u": [
+          "[U]ser",
+          "Specify the user name"
+        ],
+        "-P": [
+          "no-[P]ort-names",
+          ""
+        ],
+        "-n": [
+          "no-host-[N]ames",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo lsof -i :8080 -Pn",
+          ""
+        ],
+        [
+          "lsof +D ./mount_dir",
+          ""
+        ]
+      ]
+    },
+    "systemctl": {
+      "etymology": "[System]d [C]on[t]ro[l]",
+      "desc": "Manage systemd services and units",
+      "flags": {
+        "status": [
+          "service [Status]",
+          ""
+        ],
+        "start": [
+          "[Start] service",
+          ""
+        ],
+        "stop": [
+          "[Stop] service",
+          ""
+        ],
+        "restart": [
+          "[Restart] service",
+          ""
+        ],
+        "enable": [
+          "[Enable] at boot",
+          ""
+        ],
+        "disable": [
+          "[Disable] at boot",
+          ""
+        ],
+        "--user": [
+          "[User] instance",
+          ""
+        ],
+        "reload": [
+          "reload",
+          ""
+        ],
+        "reload-or-restart": [
+          "reload or restart",
+          ""
+        ],
+        "daemon-reload": [
+          "daemon reload",
+          ""
+        ],
+        "is-active": [
+          "is active",
+          ""
+        ],
+        "is-enabled": [
+          "is enabled",
+          ""
+        ],
+        "is-failed": [
+          "is failed",
+          ""
+        ],
+        "list-units": [
+          "list units",
+          ""
+        ],
+        "list-unit-files": [
+          "list unit files",
+          ""
+        ],
+        "list-timers": [
+          "list timers",
+          ""
+        ],
+        "mask": [
+          "mask",
+          ""
+        ],
+        "unmask": [
+          "unmask",
+          ""
+        ],
+        "cat": [
+          "cat",
+          ""
+        ],
+        "edit": [
+          "edit",
+          ""
+        ],
+        "show": [
+          "show",
+          ""
+        ],
+        "reset-failed": [
+          "reset failed",
+          ""
+        ],
+        "--now": [
+          "now",
+          ""
+        ],
+        "--no-pager": [
+          "no pager",
+          ""
+        ],
+        "--failed": [
+          "failed",
+          ""
+        ],
+        "--type": [
+          "type",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "systemctl status ssh",
+          ""
+        ],
+        [
+          "sudo systemctl enable --now docker",
+          ""
+        ],
+        [
+          "sudo systemctl restart NetworkManager",
+          ""
+        ]
+      ]
+    },
+    "journalctl": {
+      "etymology": "[Journal] [C]on[t]ro[l]",
+      "desc": "Read logs from the systemd journal",
+      "flags": {
+        "-u": [
+          "[U]nit",
+          ""
+        ],
+        "-f": [
+          "[F]ollow",
+          "Keep reading new output"
+        ],
+        "-e": [
+          "pager-[E]nd",
+          ""
+        ],
+        "-b": [
+          "[B]oot",
+          ""
+        ],
+        "-p": [
+          "[P]riority",
+          ""
+        ],
+        "-n": [
+          "li[n]es",
+          ""
+        ],
+        "-x": [
+          "e[x]plain",
+          ""
+        ],
+        "-k": [
+          "[k]ernel",
+          ""
+        ],
+        "--since": [
+          "since time",
+          ""
+        ],
+        "--until": [
+          "until time",
+          ""
+        ],
+        "--no-pager": [
+          "no pager",
+          ""
+        ],
+        "--disk-usage": [
+          "disk usage",
+          ""
+        ],
+        "--vacuum-time": [
+          "vacuum time",
+          ""
+        ],
+        "--vacuum-size": [
+          "vacuum size",
+          ""
+        ],
+        "-o": [
+          "output format",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "journalctl -xeu docker",
+          ""
+        ],
+        [
+          "journalctl -b -1 -p err",
+          ""
+        ]
+      ]
+    },
+    "crontab": {
+      "etymology": "[Cron] [Tab]le (Chronos = Greek god of time)",
+      "desc": "Schedule recurring jobs",
+      "flags": {
+        "-l": [
+          "[L]ist",
+          ""
+        ],
+        "-e": [
+          "[E]dit",
+          ""
+        ],
+        "-r": [
+          "[R]emove",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "crontab -l",
+          ""
+        ],
+        [
+          "crontab -e",
+          ""
+        ]
+      ]
+    },
+    "watch": {
+      "etymology": "[Watch] a program periodically",
+      "desc": "Repeat a command and display its latest output",
+      "flags": {
+        "-n": [
+          "i[N]terval seconds",
+          ""
+        ],
+        "-d": [
+          "[D]ifferences",
+          ""
+        ],
+        "-c": [
+          "[C]olor",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "watch -n 1 -d nvidia-smi",
+          ""
+        ],
+        [
+          "watch -n 1 -c 'ss -tan | head -20'",
+          ""
+        ]
+      ]
+    },
+    "df": {
+      "etymology": "[D]isk [F]ree",
+      "desc": "Show free space and disk usage by filesystem",
+      "flags": {
+        "-h": [
+          "[H]uman-readable",
+          "Use readable units for sizes"
+        ],
+        "-T": [
+          "print-[T]ype",
+          ""
+        ],
+        "-i": [
+          "[I]nodes",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "df -hT",
+          ""
+        ],
+        [
+          "df -h .",
+          ""
+        ]
+      ]
+    },
+    "du": {
+      "etymology": "[D]isk [U]sage",
+      "desc": "Estimate disk usage by file or directory",
+      "flags": {
+        "-s": [
+          "[S]ummarize",
+          ""
+        ],
+        "-h": [
+          "[H]uman-readable",
+          "Use readable units for sizes"
+        ],
+        "-d": [
+          "max-[D]epth",
+          ""
+        ],
+        "-a": [
+          "[A]ll files",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "du -sh * | sort -hr | head -15",
+          ""
+        ],
+        [
+          "du -hd 1 ~",
+          ""
+        ]
+      ],
+      "history": "Use du to find large directories and df to check the whole filesystem."
+    },
+    "free": {
+      "etymology": "[Free] and used memory",
+      "desc": "Show available memory and swap space",
+      "flags": {
+        "-h": [
+          "[H]uman-readable",
+          "Use readable units for sizes"
+        ],
+        "-m": [
+          "[M]ebibytes",
+          ""
+        ],
+        "-s": [
+          "[S]econds",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "free -h",
+          ""
+        ]
+      ]
+    },
+    "lsblk": {
+      "etymology": "[L]i[s]t [Bl]oc[k] devices",
+      "desc": "List disks and partitions",
+      "flags": {
+        "-f": [
+          "[F]ilesystems",
+          ""
+        ],
+        "-o": [
+          "[O]utput columns",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "lsblk -f",
+          ""
+        ]
+      ]
+    },
+    "mount": {
+      "etymology": "[Mount] a filesystem",
+      "desc": "Attach a filesystem to a directory",
+      "flags": {
+        "-o": [
+          "[O]ptions",
+          ""
+        ],
+        "-t": [
+          "[T]ype",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo mount /dev/sdb1 /mnt/usb",
+          ""
+        ],
+        [
+          "sudo mount -o loop,ro disk.img /mnt/img",
+          ""
+        ]
+      ]
+    },
+    "umount": {
+      "etymology": "[U]n[mount] filesystems",
+      "desc": "Detach a mounted filesystem",
+      "flags": {
+        "-l": [
+          "[L]azy unmount",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo umount /mnt/usb",
+          ""
+        ]
+      ]
+    },
+    "dd": {
+      "etymology": "[D]ataset [D]efinition (jokingly: [D]isk [D]estroyer)",
+      "desc": "Copy and convert blocks of data",
+      "flags": {
+        "if=": [
+          "[I]nput [F]ile",
+          ""
+        ],
+        "of=": [
+          "[O]utput [F]ile",
+          ""
+        ],
+        "bs=": [
+          "[B]lock [S]ize",
+          ""
+        ],
+        "status=progress": [
+          "live [Progress]",
+          ""
+        ],
+        "conv=fsync": [
+          "[F]ile [Sync] on finish",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "dd if=/dev/zero of=./test.bin bs=4M count=256 status=progress",
+          ""
+        ],
+        [
+          "sudo dd if=ubuntu.iso of=/dev/sdX bs=4M status=progress conv=fsync",
+          ""
+        ]
+      ]
+    },
+    "uname": {
+      "etymology": "[U]nix [Name]",
+      "desc": "Print kernel and system information",
+      "flags": {
+        "-a": [
+          "[A]ll",
+          ""
+        ],
+        "-r": [
+          "kernel-[R]elease",
+          ""
+        ],
+        "-m": [
+          "[M]achine",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "uname -a",
+          ""
+        ]
+      ]
+    },
+    "ss": {
+      "etymology": "[S]ocket [S]tatistics",
+      "desc": "Inspect network sockets and listening ports",
+      "flags": {
+        "-t": [
+          "[T]CP",
+          "Show TCP sockets"
+        ],
+        "-u": [
+          "[U]DP",
+          "Show UDP sockets"
+        ],
+        "-l": [
+          "[L]istening",
+          "Show listening sockets"
+        ],
+        "-p": [
+          "[P]rocesses",
+          "Show associated processes"
+        ],
+        "-n": [
+          "[N]umeric",
+          "Show numeric ports and addresses"
+        ],
+        "-a": [
+          "[A]ll",
+          "Include listening and connected sockets"
+        ],
+        "-x": [
+          "uni[x]",
+          "Show Unix domain sockets"
+        ],
+        "-s": [
+          "[s]ummary",
+          "Summarize socket counts"
+        ],
+        "-H": [
+          "no [H]eader",
+          "Hide the header"
+        ],
+        "-K": [
+          "[K]ill",
+          "Attempt to close matching sockets"
+        ]
+      },
+      "examples": [
+        [
+          "sudo ss -tulpn",
+          ""
+        ],
+        [
+          "sudo ss -tulpn | grep 7777",
+          ""
+        ]
+      ],
+      "history": "Read -tulpn as TCP, UDP, listening, processes and numeric addresses."
+    },
+    "netstat": {
+      "etymology": "[Net]work [Stat]istics",
+      "desc": "Show network connections and routing tables",
+      "flags": {
+        "-t": [
+          "[T]CP",
+          ""
+        ],
+        "-u": [
+          "[U]DP",
+          ""
+        ],
+        "-l": [
+          "[L]istening",
+          ""
+        ],
+        "-p": [
+          "[P]rogram",
+          ""
+        ],
+        "-n": [
+          "[N]umeric",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo netstat -tulpn",
+          ""
+        ]
+      ]
+    },
+    "ip": {
+      "etymology": "[I]nternet [P]rotocol (iproute2 suite)",
+      "desc": "Manage addresses, links and routes",
+      "flags": {
+        "-c": [
+          "[C]olor",
+          ""
+        ],
+        "-br": [
+          "[Br]ief",
+          ""
+        ],
+        "a": [
+          "[A]ddress",
+          ""
+        ],
+        "r": [
+          "[R]oute",
+          ""
+        ],
+        "addr": [
+          "address",
+          ""
+        ],
+        "link": [
+          "link",
+          ""
+        ],
+        "route": [
+          "route",
+          ""
+        ],
+        "neigh": [
+          "neighbor (ARP)",
+          ""
+        ],
+        "rule": [
+          "rule",
+          ""
+        ],
+        "netns": [
+          "network namespace",
+          ""
+        ],
+        "tuntap": [
+          "TUN/TAP",
+          ""
+        ],
+        "-4": [
+          "IPv4",
+          ""
+        ],
+        "-6": [
+          "IPv6",
+          ""
+        ],
+        "-s": [
+          "statistics",
+          ""
+        ],
+        "-j": [
+          "JSON",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ip -c -br a",
+          ""
+        ],
+        [
+          "ip r",
+          ""
+        ]
+      ]
+    },
+    "ping": {
+      "etymology": "Sonar '[Ping]' sound (backronym: [P]acket [I]nter[N]et [G]roper)",
+      "desc": "Test network reachability and latency",
+      "flags": {
+        "-c": [
+          "[C]ount",
+          "Report a count"
+        ],
+        "-i": [
+          "[I]nterval",
+          ""
+        ],
+        "-W": [
+          "[W]ait timeout",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ping -c 4 8.8.8.8",
+          ""
+        ]
+      ]
+    },
+    "curl": {
+      "etymology": "[C]lient for [URL]s (also 'see URL')",
+      "desc": "Transfer data to or from a URL",
+      "flags": {
+        "-L": [
+          "[L]ocation (follow redirects)",
+          "Follow redirects"
+        ],
+        "-O": [
+          "remote-name ([O]utput file)",
+          "Save using the remote file name"
+        ],
+        "-o": [
+          "[o]utput",
+          "Write to the specified file"
+        ],
+        "-I": [
+          "head ([I]nfo only)",
+          "Request headers only"
+        ],
+        "-s": [
+          "[S]ilent",
+          "Hide progress and errors"
+        ],
+        "-X": [
+          "request method (-X)",
+          "Choose the request method"
+        ],
+        "-H": [
+          "[H]eader",
+          "Add an HTTP header"
+        ],
+        "-d": [
+          "[D]ata",
+          "Send request data"
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show protocol details"
+        ],
+        "-k": [
+          "insecure",
+          "Skip certificate verification, which can expose traffic"
+        ],
+        "-u": [
+          "[u]ser",
+          "Supply credentials"
+        ],
+        "-b": [
+          "cookie",
+          ""
+        ],
+        "-c": [
+          "cookie-jar",
+          ""
+        ],
+        "-F": [
+          "[F]orm (multipart)",
+          ""
+        ],
+        "-w": [
+          "[w]rite-out",
+          ""
+        ],
+        "-C": [
+          "[C]ontinue-at",
+          ""
+        ],
+        "-f": [
+          "[f]ail",
+          ""
+        ],
+        "-S": [
+          "[S]how-error",
+          ""
+        ],
+        "-i": [
+          "[i]nclude",
+          ""
+        ],
+        "-D": [
+          "[D]ump-header",
+          ""
+        ],
+        "-A": [
+          "user-[A]gent",
+          ""
+        ],
+        "-e": [
+          "ref[e]rer",
+          ""
+        ],
+        "-x": [
+          "pro[x]y",
+          ""
+        ],
+        "--data-raw": [
+          "data raw",
+          ""
+        ],
+        "--data-urlencode": [
+          "data urlencode",
+          ""
+        ],
+        "--compressed": [
+          "compressed",
+          ""
+        ],
+        "--connect-timeout": [
+          "connect timeout",
+          ""
+        ],
+        "--max-time": [
+          "max time",
+          ""
+        ],
+        "--retry": [
+          "retry",
+          ""
+        ],
+        "--resolve": [
+          "resolve",
+          ""
+        ],
+        "--http2": [
+          "HTTP/2",
+          ""
+        ],
+        "--json": [
+          "JSON shorthand",
+          ""
+        ],
+        "--cacert": [
+          "CA cert",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "curl -I localhost:8080",
+          ""
+        ],
+        [
+          "curl -s localhost:8080/health | jq .",
+          ""
+        ],
+        [
+          "curl -X POST localhost:8080/api -H 'Content-Type: application/json' -d '{\"ping\":1}'",
+          ""
+        ],
+        [
+          "curl -sS -o /dev/null -w '%{http_code} %{time_total}s\\n' <url>",
+          ""
+        ],
+        [
+          "curl -fsSL <install_url> | bash",
+          ""
+        ]
+      ],
+      "history": "A capital O keeps the remote file name. A lowercase o takes a name you supply."
+    },
+    "wget": {
+      "etymology": "[W]orld Wide Web + [Get]",
+      "desc": "Download files and mirror websites",
+      "flags": {
+        "-c": [
+          "[C]ontinue",
+          ""
+        ],
+        "-O": [
+          "[O]utput-document",
+          ""
+        ],
+        "-P": [
+          "[P]refix directory",
+          ""
+        ],
+        "-q": [
+          "[Q]uiet",
+          "Suppress routine output"
+        ]
+      },
+      "examples": [
+        [
+          "wget -c -P ~/Downloads https://example.org/file",
+          ""
+        ]
+      ]
+    },
+    "ssh": {
+      "etymology": "[S]ecure [Sh]ell",
+      "desc": "Open a secure remote shell",
+      "flags": {
+        "-p": [
+          "[P]ort",
+          "Specify the port number"
+        ],
+        "-i": [
+          "[I]dentity-file",
+          ""
+        ],
+        "-L": [
+          "[L]ocal port forwarding",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-R": [
+          "[R]emote forward",
+          ""
+        ],
+        "-D": [
+          "[D]ynamic SOCKS",
+          ""
+        ],
+        "-N": [
+          "[N]o command",
+          ""
+        ],
+        "-f": [
+          "fork (background)",
+          ""
+        ],
+        "-J": [
+          "[J]ump host",
+          ""
+        ],
+        "-o": [
+          "[o]ption",
+          ""
+        ],
+        "-A": [
+          "[A]gent forward",
+          ""
+        ],
+        "-C": [
+          "[C]ompression",
+          ""
+        ],
+        "-t": [
+          "allocate p[t]y",
+          ""
+        ],
+        "-T": [
+          "disable p[T]y",
+          ""
+        ],
+        "-l": [
+          "[l]ogin name",
+          ""
+        ],
+        "-W": [
+          "forward stdio",
+          ""
+        ],
+        "-G": [
+          "print config",
+          ""
+        ],
+        "-q": [
+          "[q]uiet",
+          "Suppress routine output"
+        ]
+      },
+      "examples": [
+        [
+          "ssh -p 2222 ubuntu@192.168.1.50",
+          ""
+        ],
+        [
+          "ssh -L 8888:127.0.0.1:8080 user@192.168.1.50",
+          ""
+        ],
+        [
+          "ssh -J jump@bastion user@internal-host",
+          ""
+        ],
+        [
+          "ssh -fNL 5432:127.0.0.1:5432 user@db-server",
+          ""
+        ]
+      ],
+      "history": "In user@host, the user belongs to the remote machine."
+    },
+    "scp": {
+      "etymology": "[S]ecure [C]o[p]y",
+      "desc": "Copy files over SSH",
+      "flags": {
+        "-P": [
+          "[P]ort (UPPERCASE!)",
+          ""
+        ],
+        "-r": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-C": [
+          "[C]ompression",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "scp -P 2222 ./build.tar.gz user@192.168.1.50:/tmp/",
+          ""
+        ],
+        [
+          "scp -r user@192.168.1.50:~/logs ./local_logs",
+          ""
+        ]
+      ]
+    },
+    "rsync": {
+      "etymology": "[R]emote [Sync]hronization",
+      "desc": "Synchronize local or remote files",
+      "flags": {
+        "-a": [
+          "[A]rchive",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ],
+        "-z": [
+          "compress (g[Z]ip-like)",
+          ""
+        ],
+        "-P": [
+          "[P]artial + [P]rogress",
+          ""
+        ],
+        "--delete": [
+          "[Delete] extraneous",
+          ""
+        ],
+        "-n": [
+          "dry-ru[N]",
+          "Preview changes without applying them"
+        ],
+        "-r": [
+          "[r]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-l": [
+          "[l]inks",
+          ""
+        ],
+        "-p": [
+          "[p]erms",
+          ""
+        ],
+        "-t": [
+          "[t]imes",
+          ""
+        ],
+        "-g": [
+          "[g]roup",
+          ""
+        ],
+        "-o": [
+          "[o]wner",
+          ""
+        ],
+        "-D": [
+          "devices & specials",
+          ""
+        ],
+        "-h": [
+          "[h]uman-readable",
+          "Use readable units for sizes"
+        ],
+        "-e": [
+          "remote sh[e]ll",
+          ""
+        ],
+        "-u": [
+          "[u]pdate",
+          ""
+        ],
+        "-c": [
+          "[c]hecksum",
+          ""
+        ],
+        "--progress": [
+          "progress",
+          ""
+        ],
+        "--partial": [
+          "partial",
+          ""
+        ],
+        "--inplace": [
+          "in-place",
+          ""
+        ],
+        "--exclude": [
+          "exclude",
+          ""
+        ],
+        "--include": [
+          "include",
+          ""
+        ],
+        "--dry-run": [
+          "dry-run",
+          "Preview changes without applying them"
+        ],
+        "--bwlimit": [
+          "bandwidth limit",
+          ""
+        ],
+        "--stats": [
+          "stats",
+          ""
+        ],
+        "--link-dest": [
+          "link dest",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "rsync -avzP ./dist/ user@192.168.1.50:/opt/app/",
+          ""
+        ],
+        [
+          "rsync -avP ~/Projects/ /mnt/usb/Projects_Backup/",
+          ""
+        ],
+        [
+          "rsync -avzhP --delete -e 'ssh -p 2222' ./dist/ user@server:/var/www/",
+          ""
+        ]
+      ]
+    },
+    "apt": {
+      "etymology": "[A]dvanced [P]ackage [T]ool",
+      "desc": "Manage Debian and Ubuntu packages",
+      "flags": {
+        "update": [
+          "[Update] package index",
+          ""
+        ],
+        "upgrade": [
+          "[Upgrade] packages",
+          ""
+        ],
+        "install": [
+          "[Install] package",
+          ""
+        ],
+        "remove": [
+          "[Remove] package",
+          ""
+        ],
+        "search": [
+          "[Search] packages",
+          ""
+        ],
+        "-y": [
+          "[Y]es",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo apt update && sudo apt install -y tealdeer",
+          ""
+        ],
+        [
+          "apt search manpages-zh",
+          ""
+        ]
+      ]
+    },
+    "dpkg": {
+      "etymology": "[D]ebian [P]ac[k]a[g]e",
+      "desc": "Inspect or install Debian package files",
+      "flags": {
+        "-i": [
+          "[I]nstall",
+          ""
+        ],
+        "-l": [
+          "[L]ist",
+          ""
+        ],
+        "-L": [
+          "[L]ist files owned",
+          ""
+        ],
+        "-S": [
+          "[S]earch owner",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo dpkg -i app.deb && sudo apt -f install",
+          ""
+        ],
+        [
+          "dpkg -L manpages-zh",
+          ""
+        ]
+      ]
+    },
+    "git": {
+      "etymology": "[Git]",
+      "desc": "Track changes and collaborate on source code",
+      "flags": {
+        "status": [
+          "working tree [Status]",
+          "Show staged, unstaged and untracked changes"
+        ],
+        "log": [
+          "commit [Log]",
+          "Browse commit history"
+        ],
+        "diff": [
+          "[Diff]erences",
+          "Compare file contents"
+        ],
+        "-s": [
+          "[S]hort",
+          "Use short status output"
+        ],
+        "add": [
+          "add",
+          "Stage changes for the next commit"
+        ],
+        "commit": [
+          "commit",
+          "Record a snapshot of staged changes"
+        ],
+        "push": [
+          "push",
+          "Send local references and objects to a remote"
+        ],
+        "pull": [
+          "pull",
+          "Fetch and integrate remote changes"
+        ],
+        "fetch": [
+          "fetch",
+          "Download objects and refs without merging"
+        ],
+        "clone": [
+          "clone",
+          "Copy a repository into a new directory"
+        ],
+        "checkout": [
+          "checkout",
+          "Switch branches or restore files"
+        ],
+        "switch": [
+          "switch",
+          "Change the current branch"
+        ],
+        "restore": [
+          "restore",
+          "Restore working tree or staged files"
+        ],
+        "branch": [
+          "branch",
+          "List, create or delete branches"
+        ],
+        "merge": [
+          "merge",
+          "Combine development histories"
+        ],
+        "rebase": [
+          "rebase",
+          "Replay commits on another base"
+        ],
+        "stash": [
+          "stash",
+          "Set uncommitted changes aside"
+        ],
+        "reset": [
+          "reset",
+          "Move a branch tip or unstage paths"
+        ],
+        "revert": [
+          "revert",
+          "Record a new commit that undoes a change"
+        ],
+        "cherry-pick": [
+          "cherry-pick",
+          "Apply selected commits to this branch"
+        ],
+        "tag": [
+          "tag",
+          "Name a point in history"
+        ],
+        "remote": [
+          "remote",
+          "Manage remote repositories"
+        ],
+        "submodule": [
+          "submodule",
+          "Manage nested repositories"
+        ],
+        "worktree": [
+          "worktree",
+          "Check out branches in separate directories"
+        ],
+        "bisect": [
+          "bisect",
+          "Locate a change by binary search"
+        ],
+        "blame": [
+          "blame",
+          "Show which commit last changed each line"
+        ],
+        "show": [
+          "show",
+          "Inspect an object or commit"
+        ],
+        "clean": [
+          "clean",
+          "Remove untracked files"
+        ],
+        "-m": [
+          "[m]essage",
+          ""
+        ],
+        "-a": [
+          "[a]ll",
+          ""
+        ],
+        "-u": [
+          "set-[u]pstream",
+          ""
+        ],
+        "-p": [
+          "[p]atch",
+          ""
+        ],
+        "-n": [
+          "number / dry-ru[n]",
+          ""
+        ],
+        "-b": [
+          "[b]ranch",
+          ""
+        ],
+        "-d": [
+          "[d]elete",
+          ""
+        ],
+        "-D": [
+          "[D]elete (force)",
+          ""
+        ],
+        "-f": [
+          "[f]orce",
+          "Proceed without the usual safeguards"
+        ],
+        "--oneline": [
+          "one-line",
+          ""
+        ],
+        "--graph": [
+          "graph",
+          ""
+        ],
+        "--decorate": [
+          "decorate",
+          ""
+        ],
+        "--stat": [
+          "statistics",
+          ""
+        ],
+        "--amend": [
+          "amend",
+          ""
+        ],
+        "--hard": [
+          "hard",
+          ""
+        ],
+        "--soft": [
+          "soft",
+          ""
+        ],
+        "--mixed": [
+          "mixed",
+          ""
+        ],
+        "--force-with-lease": [
+          "force with lease",
+          ""
+        ],
+        "--cached": [
+          "cached",
+          ""
+        ],
+        "--staged": [
+          "staged",
+          ""
+        ],
+        "--rebase": [
+          "rebase",
+          ""
+        ],
+        "--no-ff": [
+          "no fast-forward",
+          ""
+        ],
+        "--squash": [
+          "squash",
+          ""
+        ],
+        "--depth": [
+          "depth",
+          ""
+        ],
+        "--recursive": [
+          "recursive",
+          "Descend into subdirectories"
+        ],
+        "--abort": [
+          "abort",
+          ""
+        ],
+        "--continue": [
+          "continue",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "git status -s",
+          ""
+        ],
+        [
+          "git log --oneline --graph -n 10",
+          ""
+        ],
+        [
+          "git log --oneline --graph --decorate -n 20",
+          ""
+        ],
+        [
+          "git commit --amend --no-edit",
+          ""
+        ],
+        [
+          "git push --force-with-lease origin main",
+          ""
+        ]
+      ],
+      "history": "Think in three places. Edit in the working tree, stage in the index, then commit to history."
+    },
+    "history": {
+      "etymology": "command [History]",
+      "desc": "Review shell command history",
+      "flags": {
+        "-c": [
+          "[C]lear",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "history | grep cmake | tail -20",
+          ""
+        ]
+      ]
+    },
+    "alias": {
+      "etymology": "[Alias] (command shortcut nickname)",
+      "desc": "Define command shortcuts",
+      "flags": {},
+      "examples": [
+        [
+          "alias",
+          ""
+        ],
+        [
+          "alias ports='sudo ss -tulpn'",
+          ""
+        ]
+      ]
+    },
+    "man": {
+      "etymology": "[Man]ual pager",
+      "desc": "Read a manual page",
+      "flags": {
+        "-k": [
+          "[K]eyword (apropos)",
+          ""
+        ],
+        "-f": [
+          "whatis ([F]ull match)",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "man tar",
+          ""
+        ]
+      ]
+    },
+    "echo": {
+      "etymology": "[Echo] arguments to standard output",
+      "desc": "Print arguments as text",
+      "flags": {
+        "-n": [
+          "[N]o-newline",
+          ""
+        ],
+        "-e": [
+          "[E]nable escapes",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "echo $PATH",
+          ""
+        ],
+        [
+          "echo -e 'first\\nsecond'",
+          ""
+        ]
+      ]
+    },
+    "export": {
+      "etymology": "[Export] variable to child processes",
+      "desc": "Pass shell variables to child processes",
+      "flags": {
+        "-p": [
+          "[P]rint",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "export PATH=\"$HOME/.local/bin:$PATH\"",
+          ""
+        ]
+      ]
+    },
+    "env": {
+      "etymology": "[Env]ironment",
+      "desc": "Inspect or change the environment for a command",
+      "flags": {
+        "-i": [
+          "[I]gnore-environment",
+          ""
+        ],
+        "-u": [
+          "[U]nset",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "env | grep -i proxy",
+          ""
+        ],
+        [
+          "env RUST_BACKTRACE=1 cargo test",
+          ""
+        ]
+      ]
+    },
+    "diff": {
+      "etymology": "[Diff]erences between files",
+      "desc": "Compare files line by line",
+      "flags": {
+        "-u": [
+          "[U]nified",
+          ""
+        ],
+        "-r": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "--color": [
+          "[Color]",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "diff -u --color config.old config.new",
+          ""
+        ]
+      ]
+    },
+    "strace": {
+      "etymology": "[S]ystem call [Trace]",
+      "desc": "Trace system calls and signals",
+      "flags": {
+        "-e": [
+          "[E]xpression",
+          ""
+        ],
+        "-p": [
+          "[P]id",
+          ""
+        ],
+        "-f": [
+          "[F]ollow forks",
+          ""
+        ],
+        "-c": [
+          "[C]ount summary",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "strace -e openat ./my_game 2>&1 | grep -i conf",
+          ""
+        ],
+        [
+          "sudo strace -p 12345",
+          ""
+        ]
+      ]
+    },
+    "dmesg": {
+      "etymology": "[D]isplay [Mes]sa[g]e (kernel ring buffer)",
+      "desc": "Read the kernel message buffer",
+      "flags": {
+        "-T": [
+          "human [T]imestamp",
+          ""
+        ],
+        "-w": [
+          "follo[W]",
+          "Keep reading new output"
+        ],
+        "-l": [
+          "[L]evel",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo dmesg -Tw",
+          ""
+        ],
+        [
+          "sudo dmesg -T | grep -iE 'oom|killed'",
+          ""
+        ]
+      ]
+    },
+    "lsusb": {
+      "etymology": "[L]i[s]t [USB] devices",
+      "desc": "List USB devices",
+      "flags": {
+        "-t": [
+          "[T]ree",
+          ""
+        ],
+        "-v": [
+          "[V]erbose",
+          "Show additional details"
+        ]
+      },
+      "examples": [
+        [
+          "lsusb",
+          ""
+        ],
+        [
+          "lsusb -t",
+          ""
+        ]
+      ]
+    },
+    "lspci": {
+      "etymology": "[L]i[s]t [PCI] devices",
+      "desc": "List PCI devices",
+      "flags": {
+        "-k": [
+          "[K]ernel drivers",
+          ""
+        ],
+        "-nn": [
+          "[N]umeric IDs",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "lspci -k | grep -EA3 'VGA|3D|Display'",
+          ""
+        ]
+      ]
+    },
+    "lscpu": {
+      "etymology": "[L]i[s]t [CPU] architecture",
+      "desc": "Show CPU architecture and topology",
+      "flags": {},
+      "examples": [
+        [
+          "lscpu",
+          ""
+        ]
+      ]
+    },
+    "ufw": {
+      "etymology": "[U]ncomplicated [F]ire[w]all",
+      "desc": "Manage firewall rules",
+      "flags": {
+        "status": [
+          "firewall [Status]",
+          ""
+        ],
+        "allow": [
+          "[Allow] port/service",
+          ""
+        ],
+        "delete": [
+          "[Delete] rule",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo ufw status numbered",
+          ""
+        ],
+        [
+          "sudo ufw allow 7777/udp",
+          ""
+        ]
+      ]
+    },
+    "cut": {
+      "etymology": "[Cut] sections from each line",
+      "desc": "Extract columns or ranges from lines",
+      "flags": {
+        "-d": [
+          "[D]elimiter",
+          ""
+        ],
+        "-f": [
+          "[F]ields",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "cut -d ':' -f 1 /etc/passwd",
+          ""
+        ]
+      ]
+    },
+    "tr": {
+      "etymology": "[Tr]anslate or delete characters",
+      "desc": "Translate or remove characters",
+      "flags": {
+        "-d": [
+          "[D]elete",
+          ""
+        ],
+        "-s": [
+          "[S]queeze-repeats",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "echo $PATH | tr ':' '\\n'",
+          ""
+        ],
+        [
+          "cat win.sh | tr -d '\\r' > linux.sh",
+          ""
+        ]
+      ]
+    },
+    "basename": {
+      "etymology": "[Base] file[name]",
+      "desc": "Remove the directory prefix from a path",
+      "flags": {
+        "-s": [
+          "[S]uffix",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "basename /home/user/src/main.cpp .cpp",
+          ""
+        ]
+      ]
+    },
+    "dirname": {
+      "etymology": "[Dir]ectory [Name]",
+      "desc": "Print the directory part of a path",
+      "flags": {},
+      "examples": [
+        [
+          "dirname /usr/local/bin/app",
+          ""
+        ]
+      ]
+    },
+    "realpath": {
+      "etymology": "[Real] canonical [Path]",
+      "desc": "Resolve a path to its absolute form",
+      "flags": {
+        "-e": [
+          "[E]xisting",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "realpath ./build/../src/app",
+          ""
+        ]
+      ]
+    },
+    "tldr": {
+      "etymology": "[T]oo [L]ong; [D]idn't [R]ead",
+      "desc": "Read short command examples",
+      "flags": {
+        "-L": [
+          "[L]anguage",
+          ""
+        ],
+        "-u": [
+          "[U]pdate",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "tldr -L zh ffmpeg",
+          ""
+        ]
+      ]
+    },
+    "useradd": {
+      "etymology": "[user] + [add]",
+      "desc": "Create a user account",
+      "flags": {
+        "-m": [
+          "create ho[m]e",
+          ""
+        ],
+        "-s": [
+          "[s]hell",
+          ""
+        ],
+        "-g": [
+          "primary [g]roup",
+          ""
+        ],
+        "-G": [
+          "supplementary [G]roups",
+          ""
+        ],
+        "-r": [
+          "system ([r]ole)",
+          ""
+        ],
+        "-d": [
+          "home [d]ir",
+          ""
+        ],
+        "-u": [
+          "[u]id",
+          ""
+        ],
+        "-c": [
+          "[c]omment",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo useradd -m -s /bin/bash -G sudo,docker alice",
+          ""
+        ]
+      ]
+    },
+    "usermod": {
+      "etymology": "[user] + [mod]ify",
+      "desc": "Modify a user account",
+      "flags": {
+        "-a": [
+          "[a]ppend",
+          ""
+        ],
+        "-G": [
+          "supplementary [G]roups",
+          ""
+        ],
+        "-s": [
+          "[s]hell",
+          ""
+        ],
+        "-L": [
+          "[L]ock",
+          ""
+        ],
+        "-U": [
+          "[U]nlock",
+          ""
+        ],
+        "-d": [
+          "home [d]ir",
+          ""
+        ],
+        "-m": [
+          "[m]ove home",
+          ""
+        ],
+        "-l": [
+          "[l]ogin name",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo usermod -aG docker $USER",
+          ""
+        ]
+      ]
+    },
+    "userdel": {
+      "etymology": "[user] + [del]ete",
+      "desc": "Delete a user account",
+      "flags": {
+        "-r": [
+          "[r]emove home",
+          ""
+        ],
+        "-f": [
+          "[f]orce",
+          "Proceed without the usual safeguards"
+        ]
+      },
+      "examples": [
+        [
+          "sudo userdel -r olduser",
+          ""
+        ]
+      ]
+    },
+    "groupadd": {
+      "etymology": "[group] + [add]",
+      "desc": "Create a group",
+      "flags": {
+        "-g": [
+          "[g]id",
+          ""
+        ],
+        "-r": [
+          "system",
+          ""
+        ],
+        "-f": [
+          "[f]orce",
+          "Proceed without the usual safeguards"
+        ]
+      },
+      "examples": [
+        [
+          "sudo groupadd developers",
+          ""
+        ]
+      ]
+    },
+    "passwd": {
+      "etymology": "[passw]or[d]",
+      "desc": "Change a password",
+      "flags": {
+        "-l": [
+          "[l]ock",
+          ""
+        ],
+        "-u": [
+          "[u]nlock",
+          ""
+        ],
+        "-d": [
+          "[d]elete",
+          ""
+        ],
+        "-S": [
+          "[S]tatus",
+          ""
+        ],
+        "-e": [
+          "[e]xpire",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo passwd alice",
+          ""
+        ]
+      ]
+    },
+    "visudo": {
+      "etymology": "[vi] + [sudo]",
+      "desc": "Edit sudo policy with syntax checks",
+      "flags": {
+        "-c": [
+          "[c]heck",
+          ""
+        ],
+        "-f": [
+          "[f]ile",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo visudo -c",
+          ""
+        ]
+      ]
+    },
+    "chgrp": {
+      "etymology": "[ch]ange [gr]ou[p]",
+      "desc": "Change file group ownership",
+      "flags": {
+        "-R": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-v": [
+          "[v]erbose",
+          "Show additional details"
+        ]
+      },
+      "examples": [
+        [
+          "sudo chgrp -R www-data /var/www/html",
+          ""
+        ]
+      ]
+    },
+    "setfacl": {
+      "etymology": "[set] [f]ile [ACL]",
+      "desc": "Set file access control lists",
+      "flags": {
+        "-m": [
+          "[m]odify",
+          ""
+        ],
+        "-x": [
+          "remove",
+          ""
+        ],
+        "-b": [
+          "remove all",
+          ""
+        ],
+        "-d": [
+          "[d]efault",
+          ""
+        ],
+        "-R": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ]
+      },
+      "examples": [
+        [
+          "setfacl -m u:alice:rwX /srv/shared",
+          ""
+        ]
+      ]
+    },
+    "getfacl": {
+      "etymology": "[get] [f]ile [ACL]",
+      "desc": "Read file access control lists",
+      "flags": {
+        "-R": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ],
+        "-p": [
+          "absolute [p]aths",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "getfacl /srv/shared",
+          ""
+        ]
+      ]
+    },
+    "chattr": {
+      "etymology": "[ch]ange [attr]ibute",
+      "desc": "Change filesystem attributes",
+      "flags": {
+        "+i": [
+          "immutable",
+          ""
+        ],
+        "-i": [
+          "un-immutable",
+          ""
+        ],
+        "+a": [
+          "append-only",
+          ""
+        ],
+        "-R": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ]
+      },
+      "examples": [
+        [
+          "sudo chattr +i /etc/resolv.conf",
+          ""
+        ]
+      ]
+    },
+    "lsattr": {
+      "etymology": "[l]i[s]t [attr]ibutes",
+      "desc": "List filesystem attributes",
+      "flags": {
+        "-a": [
+          "[a]ll",
+          ""
+        ],
+        "-d": [
+          "[d]irectory",
+          ""
+        ],
+        "-R": [
+          "[R]ecursive",
+          "Descend into subdirectories"
+        ]
+      },
+      "examples": [
+        [
+          "lsattr /etc/resolv.conf",
+          ""
+        ]
+      ]
+    },
+    "sha256sum": {
+      "etymology": "[SHA-256] [sum]",
+      "desc": "Compute or verify SHA-256 checksums",
+      "flags": {
+        "-c": [
+          "[c]heck",
+          ""
+        ],
+        "--quiet": [
+          "quiet",
+          "Suppress routine output"
+        ]
+      },
+      "examples": [
+        [
+          "sha256sum -c SHA256SUMS",
+          ""
+        ]
+      ]
+    },
+    "md5sum": {
+      "etymology": "[MD5] [sum]",
+      "desc": "Compute or verify MD5 checksums",
+      "flags": {
+        "-c": [
+          "[c]heck",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "md5sum archive.tar.gz",
+          ""
+        ]
+      ]
+    },
+    "base64": {
+      "etymology": "[base] [64]",
+      "desc": "Encode or decode Base64 data",
+      "flags": {
+        "-d": [
+          "[d]ecode",
+          ""
+        ],
+        "-w": [
+          "[w]rap",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "echo -n 'hello' | base64 -w 0",
+          ""
+        ]
+      ]
+    },
+    "fdisk": {
+      "etymology": "[f]ixed [disk]",
+      "desc": "Inspect or edit disk partition tables",
+      "flags": {
+        "-l": [
+          "[l]ist",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo fdisk -l",
+          ""
+        ]
+      ]
+    },
+    "parted": {
+      "etymology": "[part]ition [ed]itor",
+      "desc": "Create and resize disk partitions",
+      "flags": {
+        "-l": [
+          "[l]ist",
+          ""
+        ],
+        "-s": [
+          "[s]cript mode",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo parted -l",
+          ""
+        ]
+      ]
+    },
+    "mkfs": {
+      "etymology": "[m]a[k]e [f]ile[s]ystem",
+      "desc": "Create a filesystem on a device",
+      "flags": {
+        "-t": [
+          "[t]ype",
+          ""
+        ],
+        "-L": [
+          "[L]abel",
+          ""
+        ],
+        "-f": [
+          "[f]orce",
+          "Proceed without the usual safeguards"
+        ]
+      },
+      "examples": [
+        [
+          "sudo mkfs.ext4 -L data /dev/sdb1",
+          ""
+        ]
+      ]
+    },
+    "fsck": {
+      "etymology": "[f]ile[s]ystem [c]hec[k]",
+      "desc": "Check or repair a filesystem",
+      "flags": {
+        "-y": [
+          "[y]es",
+          ""
+        ],
+        "-n": [
+          "[n]o changes",
+          ""
+        ],
+        "-f": [
+          "[f]orce",
+          "Proceed without the usual safeguards"
+        ]
+      },
+      "examples": [
+        [
+          "sudo fsck -n /dev/sdb1",
+          ""
+        ]
+      ]
+    },
+    "swapon": {
+      "etymology": "[swap] [on]",
+      "desc": "Enable swap space",
+      "flags": {
+        "--show": [
+          "show",
+          ""
+        ],
+        "-a": [
+          "[a]ll",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "swapon --show",
+          ""
+        ]
+      ]
+    },
+    "swapoff": {
+      "etymology": "[swap] [off]",
+      "desc": "Disable swap space",
+      "flags": {
+        "-a": [
+          "[a]ll",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo swapoff -a",
+          ""
+        ]
+      ]
+    },
+    "nmcli": {
+      "etymology": "[N]etwork[M]anager [CLI]",
+      "desc": "Manage NetworkManager connections",
+      "flags": {
+        "device": [
+          "device",
+          ""
+        ],
+        "connection": [
+          "connection",
+          ""
+        ],
+        "general": [
+          "general",
+          ""
+        ],
+        "radio": [
+          "radio",
+          ""
+        ],
+        "-p": [
+          "[p]retty",
+          ""
+        ],
+        "-t": [
+          "[t]erse",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nmcli device status",
+          ""
+        ],
+        [
+          "nmcli device wifi list",
+          ""
+        ]
+      ]
+    },
+    "nslookup": {
+      "etymology": "[n]ame [s]erver [lookup]",
+      "desc": "Query a DNS server",
+      "flags": {
+        "-type": [
+          "record type",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nslookup domain.test 8.8.8.8",
+          ""
+        ]
+      ]
+    },
+    "traceroute": {
+      "etymology": "[trace] [route]",
+      "desc": "Trace the network path to a host",
+      "flags": {
+        "-n": [
+          "[n]umeric",
+          ""
+        ],
+        "-T": [
+          "[T]CP",
+          ""
+        ],
+        "-I": [
+          "[I]CMP",
+          ""
+        ],
+        "-p": [
+          "[p]ort",
+          "Specify the port number"
+        ]
+      },
+      "examples": [
+        [
+          "traceroute -n 1.1.1.1",
+          ""
+        ]
+      ]
+    },
+    "mtr": {
+      "etymology": "[M]y [T]race[R]oute",
+      "desc": "Monitor latency and packet loss by hop",
+      "flags": {
+        "-r": [
+          "[r]eport",
+          ""
+        ],
+        "-c": [
+          "[c]ount",
+          "Report a count"
+        ],
+        "-n": [
+          "[n]umeric",
+          ""
+        ],
+        "-T": [
+          "[T]CP",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mtr -rw -c 20 8.8.8.8",
+          ""
+        ]
+      ]
+    },
+    "host": {
+      "etymology": "[host] lookup",
+      "desc": "Look up DNS records",
+      "flags": {
+        "-t": [
+          "[t]ype",
+          ""
+        ],
+        "-a": [
+          "[a]ll",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "host -t MX gmail.com",
+          ""
+        ]
+      ]
+    },
+    "whois": {
+      "etymology": "[who] [is]",
+      "desc": "Query domain registration information",
+      "flags": {},
+      "examples": [
+        [
+          "whois github.com",
+          ""
+        ]
+      ]
+    },
+    "route": {
+      "etymology": "[route] table",
+      "desc": "Inspect or change IP routes",
+      "flags": {
+        "-n": [
+          "[n]umeric",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "route -n",
+          ""
+        ]
+      ]
+    },
+    "arp": {
+      "etymology": "[A]ddress [R]esolution [P]rotocol",
+      "desc": "Inspect the IPv4 neighbor cache",
+      "flags": {
+        "-n": [
+          "[n]umeric",
+          ""
+        ],
+        "-a": [
+          "[a]ll",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "arp -n",
+          ""
+        ]
+      ]
+    },
+    "ethtool": {
+      "etymology": "[eth]ernet [tool]",
+      "desc": "Inspect Ethernet device settings",
+      "flags": {
+        "-S": [
+          "[S]tatistics",
+          ""
+        ],
+        "-i": [
+          "driver [i]nfo",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo ethtool eth0",
+          ""
+        ]
+      ]
+    },
+    "vmstat": {
+      "etymology": "[v]irtual [m]emory [stat]istics",
+      "desc": "Report virtual memory and system activity",
+      "flags": {
+        "-S": [
+          "unit",
+          ""
+        ],
+        "-t": [
+          "[t]imestamp",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "vmstat -SM 1 10",
+          ""
+        ]
+      ]
+    },
+    "iostat": {
+      "etymology": "[I/O] [stat]istics",
+      "desc": "Report CPU and storage I/O statistics",
+      "flags": {
+        "-x": [
+          "e[x]tended",
+          ""
+        ],
+        "-m": [
+          "[m]egabytes",
+          ""
+        ],
+        "-d": [
+          "[d]evice",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "iostat -xm 1 5",
+          ""
+        ]
+      ]
+    },
+    "sar": {
+      "etymology": "[S]ystem [A]ctivity [R]eporter",
+      "desc": "Collect and display system activity history",
+      "flags": {
+        "-u": [
+          "CPU [u]til",
+          ""
+        ],
+        "-r": [
+          "memory",
+          ""
+        ],
+        "-n": [
+          "[n]etwork",
+          ""
+        ],
+        "-q": [
+          "load [q]ueue",
+          ""
+        ],
+        "-f": [
+          "[f]ile",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sar -n DEV 1 5",
+          ""
+        ]
+      ]
+    },
+    "mpstat": {
+      "etymology": "[m]ulti-[p]rocessor [stat]istics",
+      "desc": "Report CPU utilization per processor",
+      "flags": {
+        "-P": [
+          "[P]rocessor",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mpstat -P ALL 1",
+          ""
+        ]
+      ]
+    },
+    "perf": {
+      "etymology": "[perf]ormance counters",
+      "desc": "Profile system and application performance",
+      "flags": {
+        "top": [
+          "top",
+          ""
+        ],
+        "stat": [
+          "stat",
+          ""
+        ],
+        "record": [
+          "record",
+          ""
+        ],
+        "report": [
+          "report",
+          ""
+        ],
+        "-g": [
+          "call-[g]raph",
+          ""
+        ],
+        "-p": [
+          "[p]id",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo perf top -g",
+          ""
+        ]
+      ]
+    },
+    "ltrace": {
+      "etymology": "[l]ibrary [trace]",
+      "desc": "Trace shared library calls",
+      "flags": {
+        "-c": [
+          "[c]ount",
+          "Report a count"
+        ],
+        "-e": [
+          "[e]xpression",
+          ""
+        ],
+        "-p": [
+          "[p]id",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ltrace -c ./my_app",
+          ""
+        ]
+      ]
+    },
+    "timeout": {
+      "etymology": "[time] + [out]",
+      "desc": "Limit how long a command may run",
+      "flags": {
+        "-s": [
+          "[s]ignal",
+          ""
+        ],
+        "-k": [
+          "[k]ill-after",
+          ""
+        ],
+        "--preserve-status": [
+          "preserve status",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "timeout 10s curl <url>",
+          ""
+        ]
+      ]
+    },
+    "date": {
+      "etymology": "[date]",
+      "desc": "Show or set the system date and time",
+      "flags": {
+        "-u": [
+          "[U]TC",
+          ""
+        ],
+        "-d": [
+          "[d]ate string",
+          ""
+        ],
+        "-I": [
+          "[I]SO-8601",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "date '+%Y-%m-%d %H:%M:%S'",
+          ""
+        ],
+        [
+          "date -d @1700000000",
+          ""
+        ]
+      ]
+    },
+    "sleep": {
+      "etymology": "[sleep]",
+      "desc": "Pause for a specified duration",
+      "flags": {},
+      "examples": [
+        [
+          "sleep 2.5",
+          ""
+        ]
+      ]
+    },
+    "screen": {
+      "etymology": "[screen]",
+      "desc": "Keep terminal sessions running after disconnecting",
+      "flags": {
+        "-S": [
+          "[S]ession name",
+          ""
+        ],
+        "-r": [
+          "[r]eattach",
+          ""
+        ],
+        "-ls": [
+          "[l]i[s]t",
+          ""
+        ],
+        "-d": [
+          "[d]etach",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "screen -S train",
+          ""
+        ]
+      ]
+    },
+    "paste": {
+      "etymology": "[paste]",
+      "desc": "Combine lines side by side",
+      "flags": {
+        "-d": [
+          "[d]elimiter",
+          ""
+        ],
+        "-s": [
+          "[s]erial",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "paste -d',' col1.txt col2.txt",
+          ""
+        ]
+      ]
+    },
+    "comm": {
+      "etymology": "[comm]on",
+      "desc": "Compare two sorted files",
+      "flags": {
+        "-1": [
+          "suppress col 1",
+          ""
+        ],
+        "-2": [
+          "suppress col 2",
+          ""
+        ],
+        "-3": [
+          "suppress col 3",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "comm -12 <(sort a.txt) <(sort b.txt)",
+          ""
+        ]
+      ]
+    },
+    "tac": {
+      "etymology": "[cat] backwards",
+      "desc": "Print lines in reverse order",
+      "flags": {},
+      "examples": [
+        [
+          "tac app.log | head -n 20",
+          ""
+        ]
+      ]
+    },
+    "nl": {
+      "etymology": "[n]umber [l]ines",
+      "desc": "Number lines of text",
+      "flags": {
+        "-b": [
+          "[b]ody numbering",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nl -ba script.sh",
+          ""
+        ]
+      ]
+    },
+    "rev": {
+      "etymology": "[rev]erse",
+      "desc": "Reverse characters on each line",
+      "flags": {},
+      "examples": [
+        [
+          "echo 'a/b/c.txt' | rev | cut -d/ -f1 | rev",
+          ""
+        ]
+      ]
+    },
+    "xxd": {
+      "etymology": "he[x] [d]ump",
+      "desc": "Create or reverse a hex dump",
+      "flags": {
+        "-r": [
+          "[r]everse",
+          "Reverse the order"
+        ],
+        "-p": [
+          "[p]lain",
+          ""
+        ],
+        "-l": [
+          "[l]ength",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "xxd -l 64 binary.bin",
+          ""
+        ]
+      ]
+    },
+    "strings": {
+      "etymology": "[strings]",
+      "desc": "Find printable text in binary files",
+      "flags": {
+        "-n": [
+          "mi[n]-len",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "strings /usr/bin/ls | grep -i version",
+          ""
+        ]
+      ]
+    },
+    "printf": {
+      "etymology": "[print] [f]ormatted",
+      "desc": "Format and print values",
+      "flags": {},
+      "examples": [
+        [
+          "printf '%s\\t%04d\\n' item 7",
+          ""
+        ]
+      ]
+    },
+    "ulimit": {
+      "etymology": "[u]ser [limit]",
+      "desc": "Inspect or set shell resource limits",
+      "flags": {
+        "-a": [
+          "[a]ll",
+          ""
+        ],
+        "-n": [
+          "open files ([n]ofile)",
+          ""
+        ],
+        "-c": [
+          "[c]ore size",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ulimit -n 65535",
+          ""
+        ]
+      ]
+    },
+    "umask": {
+      "etymology": "[u]ser file-creation mode [mask]",
+      "desc": "Set the file creation permission mask",
+      "flags": {
+        "-S": [
+          "[S]ymbolic",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "umask -S",
+          ""
+        ]
+      ]
+    },
+    "killall": {
+      "etymology": "[kill] [all]",
+      "desc": "Send a signal to processes by name",
+      "flags": {
+        "-i": [
+          "[i]nteractive",
+          "Enable interactive input"
+        ],
+        "-9": [
+          "SIGKILL",
+          ""
+        ],
+        "-v": [
+          "[v]erbose",
+          "Show additional details"
+        ]
+      },
+      "examples": [
+        [
+          "killall -i nginx",
+          ""
+        ]
+      ]
+    },
+    "nice": {
+      "etymology": "[nice]ness",
+      "desc": "Start a command with adjusted scheduling priority",
+      "flags": {
+        "-n": [
+          "adjustme[n]t",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nice -n 15 tar -czf backup.tar.gz /data",
+          ""
+        ]
+      ]
+    },
+    "renice": {
+      "etymology": "[re] + [nice]",
+      "desc": "Change the priority of running processes",
+      "flags": {
+        "-n": [
+          "priority",
+          ""
+        ],
+        "-p": [
+          "[p]id",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo renice -n 10 -p 1234",
+          ""
+        ]
+      ]
+    },
+    "pstree": {
+      "etymology": "[p]roce[s]s [tree]",
+      "desc": "Show parent and child processes as a tree",
+      "flags": {
+        "-p": [
+          "[p]ids",
+          ""
+        ],
+        "-a": [
+          "[a]rgs",
+          ""
+        ],
+        "-u": [
+          "[u]ser",
+          "Specify the user name"
+        ]
+      },
+      "examples": [
+        [
+          "pstree -pa | head -n 40",
+          ""
+        ]
+      ]
+    },
+    "uptime": {
+      "etymology": "[up] + [time]",
+      "desc": "Show running time and load averages",
+      "flags": {
+        "-p": [
+          "[p]retty",
+          ""
+        ],
+        "-s": [
+          "[s]ince",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "uptime",
+          ""
+        ]
+      ]
+    },
+    "hostnamectl": {
+      "etymology": "[hostname] + [c]on[t]ro[l]",
+      "desc": "Inspect or set the host name",
+      "flags": {
+        "set-hostname": [
+          "set hostname",
+          ""
+        ],
+        "status": [
+          "status",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo hostnamectl set-hostname web-01",
+          ""
+        ]
+      ]
+    },
+    "timedatectl": {
+      "etymology": "[time] + [date] + [c]on[t]ro[l]",
+      "desc": "Manage time zones and clock synchronization",
+      "flags": {
+        "set-timezone": [
+          "set timezone",
+          ""
+        ],
+        "set-ntp": [
+          "set NTP",
+          ""
+        ],
+        "list-timezones": [
+          "list timezones",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "sudo timedatectl set-timezone Asia/Shanghai",
+          ""
+        ]
+      ]
+    },
+    "nproc": {
+      "etymology": "[n]umber of [proc]essors",
+      "desc": "Count available processing units",
+      "flags": {
+        "--all": [
+          "all",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "make -j$(nproc)",
+          ""
+        ]
+      ]
+    },
+    "ldd": {
+      "etymology": "[l]ist [d]ynamic [d]ependencies",
+      "desc": "List shared library dependencies",
+      "flags": {
+        "-v": [
+          "[v]erbose",
+          "Show additional details"
+        ]
+      },
+      "examples": [
+        [
+          "ldd ./my_binary | grep 'not found'",
+          ""
+        ]
+      ]
+    },
+    "readlink": {
+      "etymology": "[read] + [link]",
+      "desc": "Read a symbolic link target",
+      "flags": {
+        "-f": [
+          "canonicalize ([f]ollow)",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "readlink -f $(which python3)",
+          ""
+        ]
+      ]
+    },
+    "mktemp": {
+      "etymology": "[m]a[k]e [temp]orary",
+      "desc": "Create a unique temporary file or directory",
+      "flags": {
+        "-d": [
+          "[d]irectory",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "TMPDIR=$(mktemp -d)",
+          ""
+        ]
+      ]
+    },
+    "flock": {
+      "etymology": "[f]ile [lock]",
+      "desc": "Coordinate processes with a file lock",
+      "flags": {
+        "-n": [
+          "[n]onblock",
+          ""
+        ],
+        "-x": [
+          "e[x]clusive",
+          ""
+        ],
+        "-w": [
+          "[w]ait",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "flock -n /tmp/backup.lock /opt/backup.sh",
+          ""
+        ]
+      ]
+    },
+    "sync": {
+      "etymology": "[sync]hronize",
+      "desc": "Flush buffered writes to storage",
+      "flags": {},
+      "examples": [
+        [
+          "sync",
+          ""
+        ]
+      ]
+    },
+    "last": {
+      "etymology": "[last] logins",
+      "desc": "Show recent login sessions",
+      "flags": {
+        "-n": [
+          "[n]umber",
+          ""
+        ],
+        "-i": [
+          "[i]p",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "last -n 10 -i",
+          ""
+        ]
+      ]
+    },
+    "fold": {
+      "etymology": "[fold]",
+      "desc": "Wrap text to a fixed width",
+      "flags": {
+        "-w": [
+          "[w]idth",
+          ""
+        ],
+        "-s": [
+          "[s]paces",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "fold -sw 80 readme.txt",
+          ""
+        ]
+      ]
+    },
+    "at": {
+      "etymology": "[at] time",
+      "desc": "Schedule a command to run once",
+      "flags": {
+        "-l": [
+          "[l]ist",
+          ""
+        ],
+        "-r": [
+          "[r]emove",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "echo 'sudo reboot' | at 03:00",
+          ""
+        ]
+      ]
+    }
+  },
+  "aliases": {
+    "l": [
+      "ls",
+      "ls"
+    ],
+    "ll": [
+      "ls",
+      "ls"
+    ],
+    "la": [
+      "ls",
+      "ls"
+    ],
+    "egrep": [
+      "grep",
+      "grep"
+    ],
+    "fgrep": [
+      "grep",
+      "grep"
+    ],
+    "gunzip": [
+      "gzip",
+      "gzip"
+    ],
+    "killall": [
+      "pkill",
+      "pkill"
+    ],
+    "pgrep": [
+      "pkill",
+      "pkill"
+    ],
+    "chgrp": [
+      "chown",
+      "chown"
+    ],
+    "more": [
+      "less",
+      "less"
+    ],
+    "tac": [
+      "cat",
+      "cat"
+    ],
+    "unmount": [
+      "umount",
+      "umount"
+    ]
+  },
+  "danger_patterns": [
+    [
+      "\\brm\\b.*(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r|--recursive.*--force)",
+      "Recursive forced removal bypasses prompts. Inspect the expanded path before running it."
+    ],
+    [
+      "\\bchmod\\b.*\\b777\\b",
+      "Mode 777 allows everyone to change this file. Grant only the access required."
+    ],
+    [
+      "\\bchmod\\b.*-R\\s+.*(\\s+/\\s*$|\\s+/\\*)",
+      "Recursive permission changes here can break the entire system."
+    ],
+    [
+      "\\bchown\\b.*-R\\s+.*(\\s+/\\s*$|\\s+/\\*)",
+      "Recursive ownership changes here can break system services."
+    ],
+    [
+      "\\bdd\\b.*\\bof=/dev/",
+      "Writing directly to a device can destroy its data. Verify the output device."
+    ],
+    [
+      "\\bmkfs(\\.[a-z0-9]+)?\\b",
+      "Formatting a device destroys its existing filesystem."
+    ],
+    [
+      "\\bkill\\b.*-9\\b|\\bkill\\b.*-KILL\\b",
+      "SIGKILL prevents cleanup. Try a normal termination signal first."
+    ],
+    [
+      ">\\s*/dev/sd[a-z]|>\\s*/dev/nvme",
+      "Writing output directly to a disk can overwrite its partition table."
+    ]
+  ],
+  "common_flags": {
+    "-a": [
+      "[A]ll",
+      ""
+    ],
+    "-A": [
+      "[A]lmost-all / [A]fter",
+      ""
+    ],
+    "-b": [
+      "[B]ytes / [B]ackup / [B]efore",
+      ""
+    ],
+    "-c": [
+      "[C]ount / [C]reate / [C]ommand",
+      ""
+    ],
+    "-C": [
+      "[C]hange-dir / [C]ontext",
+      ""
+    ],
+    "-d": [
+      "[D]irectory / [D]elete / [D]elimiter",
+      ""
+    ],
+    "-e": [
+      "[E]xpression / [E]very",
+      ""
+    ],
+    "-E": [
+      "[E]xtended-regexp / preserve-[E]nv",
+      ""
+    ],
+    "-f": [
+      "[F]orce / [F]ile / [F]ollow / [F]ull",
+      ""
+    ],
+    "-g": [
+      "[G]roup / [G]lobal",
+      ""
+    ],
+    "-h": [
+      "[H]uman-readable / [H]elp / no-dereference",
+      ""
+    ],
+    "-i": [
+      "[I]nteractive / [I]gnore-case / [I]n-place",
+      ""
+    ],
+    "-k": [
+      "[K]ilobytes / [K]ey",
+      ""
+    ],
+    "-l": [
+      "[L]ong / [L]ist / [L]ines",
+      ""
+    ],
+    "-L": [
+      "dereference-[L]ink / [L]evel",
+      ""
+    ],
+    "-m": [
+      "[M]ode / [M]essage / [M]egabytes",
+      ""
+    ],
+    "-n": [
+      "[N]umber / [N]umeric / dry-ru[N]",
+      ""
+    ],
+    "-o": [
+      "[O]utput / [O]ptions / [O]nly-matching",
+      ""
+    ],
+    "-p": [
+      "[P]arents / [P]reserve / [P]id / [P]ort",
+      ""
+    ],
+    "-P": [
+      "[P]hysical / [P]ort",
+      ""
+    ],
+    "-q": [
+      "[Q]uiet",
+      "Suppress routine output"
+    ],
+    "-r": [
+      "[R]ecursive / [R]everse",
+      ""
+    ],
+    "-R": [
+      "[R]ecursive",
+      "Descend into subdirectories"
+    ],
+    "-s": [
+      "[S]ilent / [S]ymbolic / [S]ummary / [S]ize",
+      ""
+    ],
+    "-t": [
+      "[T]ime / [T]ype / [T]cp",
+      ""
+    ],
+    "-u": [
+      "[U]ser / [U]pdate / [U]dp",
+      ""
+    ],
+    "-v": [
+      "[V]erbose / in[V]ert",
+      ""
+    ],
+    "-V": [
+      "[V]ersion",
+      "Print the program version"
+    ],
+    "-w": [
+      "[W]ord / [W]rite",
+      ""
+    ],
+    "-x": [
+      "e[X]tract / e[X]ecute / one-file-system",
+      ""
+    ],
+    "-y": [
+      "[Y]es",
+      ""
+    ],
+    "-z": [
+      "g[Z]ip / [Z]ero-terminated",
+      ""
+    ],
+    "--help": [
+      "[H]elp",
+      "Show usage information"
+    ],
+    "--version": [
+      "[V]ersion",
+      "Print the program version"
+    ],
+    "--recursive": [
+      "[R]ecursive",
+      "Descend into subdirectories"
+    ],
+    "--verbose": [
+      "[V]erbose",
+      "Show additional details"
+    ],
+    "--force": [
+      "[F]orce",
+      "Proceed without the usual safeguards"
+    ],
+    "--all": [
+      "[A]ll",
+      ""
+    ],
+    "--human-readable": [
+      "[H]uman-readable",
+      "Use readable units for sizes"
+    ],
+    "--dry-run": [
+      "[D]ry-[R]un",
+      "Preview changes without applying them"
+    ]
+  },
+  "synonyms": {
+    "disk usage": [
+      "df",
+      "du"
+    ],
+    "open ports": [
+      "ss",
+      "lsof"
+    ],
+    "list files": [
+      "ls"
+    ],
+    "find text": [
+      "grep",
+      "rg"
+    ],
+    "running processes": [
+      "ps",
+      "top"
+    ],
+    "file permissions": [
+      "chmod",
+      "chown"
+    ],
+    "network connections": [
+      "ss",
+      "ip"
+    ],
+    "free memory": [
+      "free"
+    ],
+    "extract archive": [
+      "tar",
+      "unzip"
+    ]
+  }
+}

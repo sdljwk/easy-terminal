@@ -1,0 +1,162 @@
+{
+  "name": "shell",
+  "description": "Shell 内置命令",
+  "version": "2.2.0",
+  "commands": {
+    "source": {
+      "etymology": "[Source]",
+      "zh": "在当前 Shell 执行文件，变量和函数会保留。只加载可信文件",
+      "flags": {},
+      "examples": [
+        [
+          "source ~/.bashrc",
+          ""
+        ]
+      ]
+    },
+    "jobs": {
+      "etymology": "[Jobs]",
+      "zh": "列出当前 Shell 的后台和暂停任务",
+      "flags": {
+        "-l": [
+          "Long",
+          "同时显示进程号"
+        ]
+      },
+      "examples": [
+        [
+          "jobs -l",
+          ""
+        ]
+      ]
+    },
+    "fg": {
+      "etymology": "[F]ore[g]round",
+      "zh": "将任务移回前台，%1 指作业编号 1",
+      "flags": {},
+      "examples": [
+        [
+          "fg %1",
+          ""
+        ]
+      ]
+    },
+    "bg": {
+      "etymology": "[B]ack[g]round",
+      "zh": "让暂停的任务在后台继续执行",
+      "flags": {},
+      "examples": [
+        [
+          "bg %1",
+          ""
+        ]
+      ]
+    },
+    "trap": {
+      "etymology": "[Trap] signals",
+      "zh": "在收到信号或退出时运行指定操作",
+      "flags": {
+        "-l": [
+          "List",
+          "列出信号"
+        ]
+      },
+      "examples": [
+        [
+          "trap 'echo done' EXIT",
+          ""
+        ]
+      ]
+    },
+    "type": {
+      "etymology": "[Type]",
+      "zh": "判断名称对应别名、函数、内置命令还是可执行文件",
+      "flags": {
+        "-a": [
+          "All",
+          "列出所有匹配"
+        ]
+      },
+      "examples": [
+        [
+          "type -a ls",
+          ""
+        ]
+      ]
+    },
+    "wait": {
+      "etymology": "[Wait]",
+      "zh": "等待子进程结束并返回退出状态",
+      "flags": {
+        "-n": [
+          "Next",
+          "在 Bash 中等待任一子任务结束"
+        ]
+      },
+      "examples": [
+        [
+          "wait \"$!\"",
+          ""
+        ]
+      ]
+    },
+    "read": {
+      "etymology": "[Read]",
+      "zh": "从标准输入读取一行并保存到变量",
+      "flags": {
+        "-r": [
+          "Raw",
+          "保留反斜杠"
+        ]
+      },
+      "examples": [
+        [
+          "read -r name",
+          ""
+        ]
+      ]
+    },
+    "pushd": {
+      "etymology": "[Push] [D]irectory",
+      "zh": "切换目录并把位置压入目录栈",
+      "flags": {},
+      "examples": [
+        [
+          "pushd /tmp",
+          ""
+        ]
+      ]
+    },
+    "popd": {
+      "etymology": "[Pop] [D]irectory",
+      "zh": "弹出目录栈顶并返回上一位置",
+      "flags": {},
+      "examples": [
+        [
+          "popd",
+          ""
+        ]
+      ]
+    },
+    "test": {
+      "etymology": "[Test]",
+      "zh": "检查文件属性或比较数值、字符串，用退出码表示结果",
+      "flags": {
+        "-f": [
+          "File",
+          "是否为普通文件"
+        ],
+        "-d": [
+          "Directory",
+          "是否为目录"
+        ]
+      },
+      "examples": [
+        [
+          "test -f README.md",
+          ""
+        ]
+      ]
+    }
+  }
+}

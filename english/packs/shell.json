@@ -1,0 +1,162 @@
+{
+  "name": "shell",
+  "description": "Shell builtins",
+  "version": "2.2.0",
+  "commands": {
+    "source": {
+      "etymology": "[Source]",
+      "desc": "Run a trusted file in the current shell, keeping its variables and functions",
+      "flags": {},
+      "examples": [
+        [
+          "source ~/.bashrc",
+          ""
+        ]
+      ]
+    },
+    "jobs": {
+      "etymology": "[Jobs]",
+      "desc": "List running and stopped jobs in this shell",
+      "flags": {
+        "-l": [
+          "Long",
+          "Include process IDs"
+        ]
+      },
+      "examples": [
+        [
+          "jobs -l",
+          ""
+        ]
+      ]
+    },
+    "fg": {
+      "etymology": "[F]ore[g]round",
+      "desc": "Bring a job to the foreground. %1 selects job number 1",
+      "flags": {},
+      "examples": [
+        [
+          "fg %1",
+          ""
+        ]
+      ]
+    },
+    "bg": {
+      "etymology": "[B]ack[g]round",
+      "desc": "Resume a suspended job in the background",
+      "flags": {},
+      "examples": [
+        [
+          "bg %1",
+          ""
+        ]
+      ]
+    },
+    "trap": {
+      "etymology": "[Trap] signals",
+      "desc": "Run a handler on a signal or shell exit",
+      "flags": {
+        "-l": [
+          "List",
+          "List signal names"
+        ]
+      },
+      "examples": [
+        [
+          "trap 'echo done' EXIT",
+          ""
+        ]
+      ]
+    },
+    "type": {
+      "etymology": "[Type]",
+      "desc": "Show how the shell resolves a command name",
+      "flags": {
+        "-a": [
+          "All",
+          "Show all matches"
+        ]
+      },
+      "examples": [
+        [
+          "type -a ls",
+          ""
+        ]
+      ]
+    },
+    "wait": {
+      "etymology": "[Wait]",
+      "desc": "Wait for a child process and report its exit status",
+      "flags": {
+        "-n": [
+          "Next",
+          "Wait for the next child to finish in Bash"
+        ]
+      },
+      "examples": [
+        [
+          "wait \"$!\"",
+          ""
+        ]
+      ]
+    },
+    "read": {
+      "etymology": "[Read]",
+      "desc": "Read a line of input into shell variables",
+      "flags": {
+        "-r": [
+          "Raw",
+          "Keep backslashes literal"
+        ]
+      },
+      "examples": [
+        [
+          "read -r name",
+          ""
+        ]
+      ]
+    },
+    "pushd": {
+      "etymology": "[Push] [D]irectory",
+      "desc": "Change directories and push a directory onto the stack",
+      "flags": {},
+      "examples": [
+        [
+          "pushd /tmp",
+          ""
+        ]
+      ]
+    },
+    "popd": {
+      "etymology": "[Pop] [D]irectory",
+      "desc": "Pop the directory stack and return to the previous location",
+      "flags": {},
+      "examples": [
+        [
+          "popd",
+          ""
+        ]
+      ]
+    },
+    "test": {
+      "etymology": "[Test]",
+      "desc": "Check file properties or compare values using exit status",
+      "flags": {
+        "-f": [
+          "File",
+          "Check for a regular file"
+        ],
+        "-d": [
+          "Directory",
+          "Check for a directory"
+        ]
+      },
+      "examples": [
+        [
+          "test -f README.md",
+          ""
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "monitor",
+  "description": "Performance monitoring",
+  "version": "2.2.0",
+  "commands": {
+    "btop": {
+      "etymology": "[btop]",
+      "desc": "Monitor CPU, memory, disks and processes interactively",
+      "flags": {
+        "-v": [
+          "Version",
+          "Print the version"
+        ]
+      },
+      "examples": [
+        [
+          "btop",
+          ""
+        ]
+      ]
+    },
+    "iotop": {
+      "etymology": "[I/O] [Top]",
+      "desc": "Monitor disk I/O by process",
+      "flags": {
+        "-o": [
+          "Only",
+          "Show only tasks performing I/O"
+        ],
+        "-b": [
+          "Batch",
+          "Use batch output"
+        ]
+      },
+      "examples": [
+        [
+          "iotop -o",
+          ""
+        ]
+      ]
+    },
+    "ncdu": {
+      "etymology": "[NC]urses [D]isk [U]sage",
+      "desc": "Explore directory sizes interactively",
+      "flags": {
+        "-r": [
+          "Read-only",
+          "Disable deletion"
+        ],
+        "-x": [
+          "One filesystem",
+          "Stay on one filesystem"
+        ]
+      },
+      "examples": [
+        [
+          "ncdu -rx /home",
+          ""
+        ]
+      ]
+    },
+    "pv": {
+      "etymology": "[P]ipe [V]iewer",
+      "desc": "Show progress and throughput in a pipeline",
+      "flags": {
+        "-r": [
+          "Rate",
+          "Show transfer rate"
+        ],
+        "-p": [
+          "Progress",
+          "Show a progress bar"
+        ]
+      },
+      "examples": [
+        [
+          "pv archive.tar.gz > /dev/null",
+          ""
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "name": "diagnostics",
+  "description": "Linux 系统诊断",
+  "version": "2.2.0",
+  "commands": {
+    "systemd-analyze": {
+      "etymology": "systemd [Analyze]",
+      "zh": "分析系统启动耗时和服务依赖",
+      "flags": {
+        "blame": [
+          "Blame",
+          "按启动耗时排序，耗时长未必阻塞启动"
+        ],
+        "critical-chain": [
+          "Critical chain",
+          "显示启动关键路径"
+        ]
+      },
+      "examples": [
+        [
+          "systemd-analyze blame",
+          ""
+        ]
+      ]
+    },
+    "coredumpctl": {
+      "etymology": "[Core Dump] [C]on[t]ro[l]",
+      "zh": "查询崩溃记录与进程转储",
+      "flags": {
+        "list": [
+          "List",
+          "列出崩溃记录"
+        ],
+        "info": [
+          "Information",
+          "显示崩溃详情"
+        ]
+      },
+      "examples": [
+        [
+          "coredumpctl list",
+          ""
+        ]
+      ]
+    },
+    "resolvectl": {
+      "etymology": "[Resolve] [C]on[t]ro[l]",
+      "zh": "通过 systemd-resolved 查看 DNS 配置或解析域名",
+      "flags": {
+        "query": [
+          "Query",
+          "解析域名或地址"
+        ],
+        "status": [
+          "Status",
+          "按网络接口查看 DNS"
+        ]
+      },
+      "examples": [
+        [
+          "resolvectl query example.org",
+          ""
+        ]
+      ]
+    },
+    "loginctl": {
+      "etymology": "[Login] [C]on[t]ro[l]",
+      "zh": "查看登录用户和会话",
+      "flags": {
+        "list-sessions": [
+          "List sessions",
+          "列出会话"
+        ]
+      },
+      "examples": [
+        [
+          "loginctl list-sessions",
+          ""
+        ]
+      ]
+    },
+    "systemd-run": {
+      "etymology": "systemd [Run]",
+      "zh": "创建临时服务或作用域来运行程序",
+      "flags": {
+        "--user": [
+          "User",
+          "使用当前用户的服务管理器"
+        ],
+        "--wait": [
+          "Wait",
+          "等待服务退出"
+        ]
+      },
+      "examples": [
+        [
+          "systemd-run --user --wait /usr/bin/true",
+          ""
+        ]
+      ]
+    }
+  }
+}

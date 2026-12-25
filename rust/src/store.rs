@@ -16,6 +16,13 @@ const EMBEDDED_PACKS: &[(&str, &str)] = &[
     ("dev", include_str!("../../packs/dev.json")),
     ("data", include_str!("../../packs/data.json")),
     ("media", include_str!("../../packs/media.json")),
+    ("shell", include_str!("../../packs/shell.json")),
+    ("remote", include_str!("../../packs/remote.json")),
+    ("diagnostics", include_str!("../../packs/diagnostics.json")),
+    ("monitor", include_str!("../../packs/monitor.json")),
+    ("gaming", include_str!("../../packs/gaming.json")),
+    ("graphics", include_str!("../../packs/graphics.json")),
+    ("files", include_str!("../../packs/files.json")),
 ];
 
 pub fn home_dir() -> PathBuf {

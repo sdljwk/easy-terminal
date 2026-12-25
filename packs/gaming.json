@@ -1,0 +1,75 @@
+{
+  "name": "gaming",
+  "description": "Linux 游戏兼容工具",
+  "version": "2.2.0",
+  "commands": {
+    "wine": {
+      "etymology": "[Wine] Is Not an Emulator",
+      "zh": "通过兼容层运行 Windows 程序",
+      "flags": {
+        "--version": [
+          "Version",
+          "显示 Wine 版本"
+        ]
+      },
+      "examples": [
+        [
+          "wine --version",
+          ""
+        ]
+      ]
+    },
+    "winetricks": {
+      "etymology": "[Wine] [Tricks]",
+      "zh": "管理 Wine 前缀中的依赖和设置",
+      "flags": {
+        "list-installed": [
+          "List installed",
+          "列出已安装组件"
+        ]
+      },
+      "examples": [
+        [
+          "winetricks list-installed",
+          ""
+        ]
+      ]
+    },
+    "protontricks": {
+      "etymology": "[Proton] + [Winetricks]",
+      "zh": "按 Steam 应用编号选择 Proton 前缀并调用 Winetricks",
+      "flags": {
+        "-l": [
+          "List",
+          "列出可用游戏及编号"
+        ],
+        "--gui": [
+          "Graphical interface",
+          "图形化选择游戏"
+        ]
+      },
+      "examples": [
+        [
+          "protontricks -l",
+          ""
+        ]
+      ]
+    },
+    "mangohud": {
+      "etymology": "[Mango] [H]eads-[U]p [D]isplay",
+      "zh": "为游戏叠加帧率、帧时间和硬件信息",
+      "flags": {
+        "--dlsym": [
+          "dlsym",
+          "对部分 OpenGL 程序启用替代挂钩方式"
+        ]
+      },
+      "examples": [
+        [
+          "mangohud vkcube",
+          ""
+        ]
+      ]
+    }
+  }
+}

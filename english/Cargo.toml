@@ -1,0 +1,17 @@
+[package]
+name = "easy-terminal-en"
+version = "2.2.0"
+edition = "2021"
+authors = ["sdljwk <sdljwk@gmail.com>"]
+description = "Offline command and shell reference in English"
+license = "MIT"
+
+[[bin]]
+name = "lx-en"
+path = "rust/src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

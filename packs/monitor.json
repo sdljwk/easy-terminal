@@ -1,0 +1,83 @@
+{
+  "name": "monitor",
+  "description": "性能监控",
+  "version": "2.2.0",
+  "commands": {
+    "btop": {
+      "etymology": "[btop]",
+      "zh": "交互查看处理器、内存、磁盘和进程",
+      "flags": {
+        "-v": [
+          "Version",
+          "显示版本"
+        ]
+      },
+      "examples": [
+        [
+          "btop",
+          ""
+        ]
+      ]
+    },
+    "iotop": {
+      "etymology": "[I/O] [Top]",
+      "zh": "按进程观察磁盘读写活动",
+      "flags": {
+        "-o": [
+          "Only",
+          "仅显示有读写活动的任务"
+        ],
+        "-b": [
+          "Batch",
+          "批量输出"
+        ]
+      },
+      "examples": [
+        [
+          "iotop -o",
+          ""
+        ]
+      ]
+    },
+    "ncdu": {
+      "etymology": "[NC]urses [D]isk [U]sage",
+      "zh": "在终端交互分析目录占用",
+      "flags": {
+        "-r": [
+          "Read-only",
+          "禁用删除操作"
+        ],
+        "-x": [
+          "One filesystem",
+          "不跨文件系统"
+        ]
+      },
+      "examples": [
+        [
+          "ncdu -rx /home",
+          ""
+        ]
+      ]
+    },
+    "pv": {
+      "etymology": "[P]ipe [V]iewer",
+      "zh": "在管道中显示传输进度和速率",
+      "flags": {
+        "-r": [
+          "Rate",
+          "显示当前速率"
+        ],
+        "-p": [
+          "Progress",
+          "显示进度条"
+        ]
+      },
+      "examples": [
+        [
+          "pv archive.tar.gz > /dev/null",
+          ""
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+abbr	PID	Process ID	Identifies a process. Use ps -p 123 to inspect process 123
+abbr	PPID	Parent Process ID	Identifies the process that started this one
+abbr	TTY	Teletypewriter	Originally a teletypewriter, now a terminal device
+abbr	SSH	Secure Shell	Encrypted remote login and command execution
+abbr	TCP	Transmission Control Protocol	Carries a reliable ordered stream of bytes
+abbr	UDP	User Datagram Protocol	Sends datagrams without guaranteeing delivery or order
+abbr	UID	User ID	Numeric identifier for a user
+abbr	GID	Group ID	Numeric identifier for a group
+abbr	JSON	JavaScript Object Notation	A text format for data such as objects and arrays
+abbr	YAML	YAML Ain’t Markup Language	A data format often used for indented configuration files
+abbr	CLI	Command-Line Interface	An interface controlled by typed commands and arguments
+abbr	GUI	Graphical User Interface	An interface with windows, buttons and other controls
+abbr	DNS	Domain Name System	Maps names to records such as IP addresses
+abbr	IP	Internet Protocol	Provides addressing and packet delivery across networks
+abbr	GPU	Graphics Processing Unit	A processor for rendering and parallel computation
+abbr	CPU	Central Processing Unit	The processor that runs general program instructions
+abbr	RAM	Random Access Memory	Working memory for running programs
+abbr	FPS	Frames Per Second	Frames rendered each second. Check frame times for stutter
+dir	/	Root	Top of the filesystem tree, distinct from the home directory /root
+dir	/usr	User	Once held user directories. Now holds installed programs, libraries and shared data
+dir	/etc	Et cetera	Originally a place for miscellaneous files. Now mainly system configuration
+dir	/var	Variable data	Data that changes during operation, including logs and queues
+dir	/proc	Processes	A virtual filesystem exposing process and kernel state
+dir	/sys	System	The sysfs view of kernel objects, devices and drivers
+dir	/opt	Optional software	Installation tree for add-on software
+dir	/bin	Binaries	Traditional home of essential commands, often linked to /usr/bin
+dir	/sbin	System binaries	Traditional location for system administration programs
+dir	/home	Home directories	Usual parent of regular user home directories
+dir	/root	Root home	Home directory of the root account
+dir	/tmp	Temporary	Temporary storage whose contents may be cleaned automatically
+dir	/dev	Devices	Device nodes such as /dev/null and disk devices
+dir	/run	Runtime	Runtime state such as sockets and PID files for this boot
+dir	/mnt	Mount	A conventional location for temporary mounts
+dir	/media	Removable media	A common mount location for removable media
+dir	/usr/local	Local software	Software installed locally by the administrator
+dir	/var/log	Logs	Log files for the system and its services
+error	Permission denied	EACCES	Access denied. Check id and use namei -l PATH to inspect parent directory permissions
+error	Segmentation fault	SIGSEGV	Invalid memory access. Record the arguments and inspect coredumpctl info for a crash record
+error	Broken pipe	EPIPE	The reader closed the pipe. Check whether a downstream command failed or exited early, as head can do
+error	Connection refused	ECONNREFUSED	The connection was rejected. Check the address and port, then inspect listeners with ss -ltn on the server
+error	No such file or directory	ENOENT	A path or interpreter is missing. Check pwd, spelling and the first line of the script
+error	command not found	127	The shell cannot locate a command. Check command -v NAME and PATH
+error	No space left on device	ENOSPC	Storage or inodes may be exhausted. Check df -h and df -i
+error	Read-only file system	EROFS	The target is read-only. Check findmnt -T PATH and the kernel log
+error	Address already in use	EADDRINUSE	The address is occupied. Check ss -ltnp for a listener
+error	Connection timed out	ETIMEDOUT	Connection timed out. Check the target, route and service reachability
+error	Too many open files	EMFILE	The process may have exhausted its descriptors. Inspect ulimit -n and /proc/PID/fd
+error	Is a directory	EISDIR	A file was expected. Check ls -ld and specify a file

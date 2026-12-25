@@ -1,0 +1,63 @@
+{
+  "name": "files",
+  "description": "文件、压缩与备份",
+  "version": "2.2.0",
+  "commands": {
+    "lz4": {
+      "etymology": "[LZ4]",
+      "zh": "快速无损压缩和解压文件",
+      "flags": {
+        "-t": [
+          "Test",
+          "校验压缩文件"
+        ],
+        "-d": [
+          "Decompress",
+          "解压文件"
+        ]
+      },
+      "examples": [
+        [
+          "lz4 -t backup.lz4",
+          ""
+        ]
+      ]
+    },
+    "sshfs": {
+      "etymology": "[SSH] [F]ile [S]ystem",
+      "zh": "通过 SFTP 将远程目录挂载到本地",
+      "flags": {
+        "-o": [
+          "Options",
+          "传递挂载选项，ro 表示只读"
+        ]
+      },
+      "examples": [
+        [
+          "sshfs -o ro user@host:/data ~/mnt",
+          ""
+        ]
+      ]
+    },
+    "rsnapshot": {
+      "etymology": "[R]sync [Snapshot]",
+      "zh": "用 rsync 和硬链接维护多代备份",
+      "flags": {
+        "configtest": [
+          "Configuration test",
+          "检查配置语法"
+        ],
+        "-t": [
+          "Test",
+          "预览将要执行的操作"
+        ]
+      },
+      "examples": [
+        [
+          "rsnapshot configtest",
+          ""
+        ]
+      ]
+    }
+  }
+}

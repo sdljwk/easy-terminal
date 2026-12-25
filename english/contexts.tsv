@@ -1,0 +1,24 @@
+mkdir	-p	Parents	Create missing parents and accept existing directories
+ssh	-p	Port	Connect to the specified remote port
+cp	-p	Preserve	Preserve mode, ownership and timestamps where possible
+mysql	-p	Password	Prompt for a password rather than including it on the command line
+docker run	-p	Publish	Publish a container port on the host
+docker run	-v	Volume	Mount a volume or bind a host path
+docker run	-d	Detach	Run the container in the background
+docker run	-t	TTY	Allocate a pseudo-terminal
+docker build	-t	Tag	Name and tag the image
+docker build	-f	File	Select a Dockerfile
+docker logs	-f	Follow	Follow the container log stream
+docker rm	-f	Force	Force removal of a running container
+docker compose down	-v	Volumes	Warning, removes declared named volumes and attached anonymous volumes. Data can be lost
+docker compose down	--volumes	Volumes	Remove project volumes, risking data loss
+docker compose up	-d	Detach	Start services in the background
+docker compose up	up	Up	Create and start services
+docker compose down	down	Down	Stop and remove containers and networks
+kubectl logs	-f	Follow	Stream container logs
+kubectl apply	-f	Filename	Read manifests from a file or directory
+kubectl delete	-f	Filename	Delete resources described by a manifest
+git commit	-m	Message	Supply the commit message
+git branch	-m	Move	Rename a branch
+git checkout	-b	Branch	Create and switch to a branch
+git rebase	-i	Interactive	Interactively edit or reorder commits

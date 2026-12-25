@@ -1,0 +1,24 @@
+mkdir	-p	Parents	创建缺失的父目录，已有目录不报错
+ssh	-p	Port	指定远程 SSH 端口
+cp	-p	Preserve	尽量保留权限、所有者和时间戳
+mysql	-p	Password	提示输入密码，避免把密码写在命令行中
+docker run	-p	Publish	将主机端口映射到容器端口
+docker run	-v	Volume	挂载卷或绑定主机路径
+docker run	-d	Detach	在后台运行容器
+docker run	-t	TTY	分配伪终端
+docker build	-t	Tag	设置镜像名称和标签
+docker build	-f	File	指定 Dockerfile 路径
+docker logs	-f	Follow	持续跟踪容器日志
+docker rm	-f	Force	强制移除运行中的容器
+docker compose down	-v	Volumes	警告，删除项目声明的命名卷及所附匿名卷，可能丢失数据
+docker compose down	--volumes	Volumes	同时删除项目卷，可能丢失数据
+docker compose up	-d	Detach	后台启动各服务
+docker compose up	up	Up	创建并启动服务
+docker compose down	down	Down	停止并移除容器和网络
+kubectl logs	-f	Follow	持续跟踪容器日志
+kubectl apply	-f	Filename	从文件或目录读取资源清单
+kubectl delete	-f	Filename	按清单删除资源
+git commit	-m	Message	指定提交说明
+git branch	-m	Move	重命名分支
+git checkout	-b	Branch	新建并切换分支
+git rebase	-i	Interactive	交互式调整提交顺序或内容

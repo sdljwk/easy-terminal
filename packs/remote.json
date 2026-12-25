@@ -1,0 +1,87 @@
+{
+  "name": "remote",
+  "description": "SSH 与远程管理",
+  "version": "2.2.0",
+  "commands": {
+    "ssh-keygen": {
+      "etymology": "SSH [Key] [Gen]erator",
+      "zh": "创建或检查 SSH 密钥",
+      "flags": {
+        "-l": [
+          "List",
+          "显示密钥指纹"
+        ],
+        "-f": [
+          "File",
+          "指定密钥文件"
+        ],
+        "-t": [
+          "Type",
+          "指定密钥类型"
+        ]
+      },
+      "examples": [
+        [
+          "ssh-keygen -lf ~/.ssh/id_ed25519.pub",
+          ""
+        ]
+      ]
+    },
+    "ssh-copy-id": {
+      "etymology": "SSH [Copy] [ID]entity",
+      "zh": "将公钥加入远端账号的授权列表",
+      "flags": {
+        "-i": [
+          "Identity",
+          "选择公钥文件"
+        ],
+        "-p": [
+          "Port",
+          "指定远端端口"
+        ]
+      },
+      "examples": [
+        [
+          "ssh-copy-id -i ~/.ssh/id_ed25519.pub user@host",
+          ""
+        ]
+      ]
+    },
+    "ssh-agent": {
+      "etymology": "SSH authentication [Agent]",
+      "zh": "启动密钥代理，供 SSH 客户端请求签名",
+      "flags": {
+        "-s": [
+          "Shell",
+          "输出 Bourne Shell 环境设置"
+        ]
+      },
+      "examples": [
+        [
+          "ssh-agent -s",
+          ""
+        ]
+      ]
+    },
+    "ssh-add": {
+      "etymology": "SSH [Add]",
+      "zh": "管理当前 SSH 代理中的身份",
+      "flags": {
+        "-l": [
+          "List",
+          "列出指纹"
+        ],
+        "-L": [
+          "List public keys",
+          "列出公钥"
+        ]
+      },
+      "examples": [
+        [
+          "ssh-add -l",
+          ""
+        ]
+      ]
+    }
+  }
+}

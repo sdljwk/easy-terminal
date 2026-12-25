@@ -1,0 +1,55 @@
+{
+  "name": "graphics",
+  "description": "显卡与图形诊断",
+  "version": "2.2.0",
+  "commands": {
+    "vulkaninfo": {
+      "etymology": "[Vulkan] [Info]rmation",
+      "zh": "查看 Vulkan 设备、驱动和扩展",
+      "flags": {
+        "--summary": [
+          "Summary",
+          "简要列出设备与驱动"
+        ]
+      },
+      "examples": [
+        [
+          "vulkaninfo --summary",
+          ""
+        ]
+      ]
+    },
+    "glxinfo": {
+      "etymology": "[GLX] [Info]rmation",
+      "zh": "查看当前 X 显示的 OpenGL 渲染器和版本",
+      "flags": {
+        "-B": [
+          "Brief",
+          "简要显示渲染器信息"
+        ]
+      },
+      "examples": [
+        [
+          "glxinfo -B",
+          ""
+        ]
+      ]
+    },
+    "nvidia-settings": {
+      "etymology": "[NVIDIA] [Settings]",
+      "zh": "查询或调整 NVIDIA 图形驱动设置",
+      "flags": {
+        "-q": [
+          "Query",
+          "读取属性"
+        ]
+      },
+      "examples": [
+        [
+          "nvidia-settings -q all",
+          ""
+        ]
+      ]
+    }
+  }
+}

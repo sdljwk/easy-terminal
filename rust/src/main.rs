@@ -3,6 +3,7 @@
 mod hotkeys;
 mod json;
 mod parser;
+mod reference;
 mod renderer;
 mod shell_init;
 mod shell_syntax;
@@ -842,6 +843,7 @@ fn handle_prefix_match(prefix: &str, bundle: &RuntimeBundle) -> bool {
 
 fn explain_command_line(raw_line: &str, bundle: &mut RuntimeBundle, inline: bool, record_nb: bool) {
     let line = raw_line.trim();
+    if reference::show(line) { return; }
     if line.is_empty() {
         return;
     }
@@ -878,7 +880,7 @@ fn explain_command_line(raw_line: &str, bundle: &mut RuntimeBundle, inline: bool
         }
         let mut wrapper_notes = Vec::new();
         while let Some(first) = tokens.first() {
-            if matches!(first.as_str(), "sudo" | "command" | "env" | "nohup") {
+            if tokens.len() > 1 && !tokens[1].starts_with('-') && matches!(first.as_str(), "sudo" | "command" | "env" | "nohup") {
                 wrapper_notes.push(tokens.remove(0));
             } else {
                 break;
@@ -940,6 +942,8 @@ fn explain_command_line(raw_line: &str, bundle: &mut RuntimeBundle, inline: bool
             }
         };
 
+        let contextual = reference::contextual(&resolved_name, &rest, info_ref);
+        let info_ref = contextual.as_ref();
         let (flag_items, subcmds, _) =
             P::expand_tokens_to_flags(&resolved_name, &rest, info_ref, &bundle.common_flags);
         let alerts: &[String] = if !rendered_any { &danger_alerts } else { &[] };
@@ -981,6 +985,9 @@ fn print_help() {
 {} {} — Linux & 全栈命令英文词源助记终端助手（Rust 原生单二进制 · {} 命令）
 
 {}
+  lx --abbr PID / lx --dir /usr   查询缩写和目录来源
+  lx --error 'Permission denied'   查看报错原因和排查方法
+  lx docker compose down -v       按子命令解释参数
   lx tar -xzvf                    拆解命令与参数英文原词
   lx 'ps aux | grep nginx 2>&1'   同时拆解管道与 Shell 重定向符号
   lx '2>&1' / lx '&&' / lx '${{VAR:-x}}'   单独查询 Shell 符号含义
@@ -998,7 +1005,7 @@ fn print_help() {
   lx --del <cmd>                  删除自定义词条
   lx --custom                     查看自定义词库与当前项目 .lx.json
   lx --export <file> / --import <file>
-  lx --packs [enable|disable <name>]   管理内置/用户 JSON 词包（core/cloud/dev/data/media）
+  lx --packs [enable|disable <name>]   管理内置/用户 JSON 词包（共 12 个内置词包）
 
 {}
   lx -b / --book                  查看个人命令生词本排行

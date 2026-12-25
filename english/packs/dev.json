@@ -1,0 +1,1931 @@
+{
+  "name": "dev",
+  "description": "Development tools",
+  "version": "1.0.0",
+  "commands": {
+    "python3": {
+      "etymology": "[Python] 3",
+      "desc": "Run Python scripts or start an interpreter",
+      "flags": {
+        "-m": [
+          "[m]odule",
+          ""
+        ],
+        "-c": [
+          "[c]ommand",
+          ""
+        ],
+        "-u": [
+          "[u]nbuffered",
+          ""
+        ],
+        "-i": [
+          "[i]nteractive",
+          "Enable interactive input"
+        ],
+        "-V": [
+          "[V]ersion",
+          "Print the program version"
+        ],
+        "-O": [
+          "[O]ptimize",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "python3 -m http.server 8000",
+          ""
+        ],
+        [
+          "python3 -m venv .venv",
+          ""
+        ]
+      ]
+    },
+    "pip": {
+      "etymology": "[P]ip [I]nstalls [P]ackages",
+      "desc": "Install Python packages",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "uninstall": [
+          "uninstall",
+          ""
+        ],
+        "freeze": [
+          "freeze",
+          ""
+        ],
+        "list": [
+          "list",
+          ""
+        ],
+        "show": [
+          "show",
+          ""
+        ],
+        "-r": [
+          "[r]equirement",
+          ""
+        ],
+        "-e": [
+          "[e]ditable",
+          ""
+        ],
+        "-U": [
+          "[U]pgrade",
+          ""
+        ],
+        "-i": [
+          "[i]ndex-url",
+          ""
+        ],
+        "--no-cache-dir": [
+          "no cache",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "pip install -r requirements.txt --no-cache-dir",
+          ""
+        ]
+      ]
+    },
+    "uv": {
+      "etymology": "[uv] (ultra-fast Python)",
+      "desc": "Manage Python environments and dependencies",
+      "flags": {
+        "init": [
+          "init",
+          ""
+        ],
+        "add": [
+          "add",
+          ""
+        ],
+        "remove": [
+          "remove",
+          ""
+        ],
+        "sync": [
+          "sync",
+          ""
+        ],
+        "run": [
+          "run",
+          ""
+        ],
+        "venv": [
+          "venv",
+          ""
+        ],
+        "pip": [
+          "pip",
+          ""
+        ],
+        "tool": [
+          "tool",
+          ""
+        ],
+        "python": [
+          "python",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "uv run pytest",
+          ""
+        ]
+      ]
+    },
+    "poetry": {
+      "etymology": "[Poetry]",
+      "desc": "Package Python projects and lock dependencies",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "add": [
+          "add",
+          ""
+        ],
+        "run": [
+          "run",
+          ""
+        ],
+        "shell": [
+          "shell",
+          ""
+        ],
+        "build": [
+          "build",
+          ""
+        ],
+        "publish": [
+          "publish",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "poetry install --no-root",
+          ""
+        ]
+      ]
+    },
+    "conda": {
+      "etymology": "Ana[conda]",
+      "desc": "Manage packages and isolated environments",
+      "flags": {
+        "create": [
+          "create",
+          ""
+        ],
+        "activate": [
+          "activate",
+          ""
+        ],
+        "deactivate": [
+          "deactivate",
+          ""
+        ],
+        "env": [
+          "env",
+          ""
+        ],
+        "install": [
+          "install",
+          ""
+        ],
+        "-n": [
+          "[n]ame",
+          ""
+        ],
+        "-y": [
+          "[y]es",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "conda create -n ml python=3.11 -y",
+          ""
+        ]
+      ]
+    },
+    "pytest": {
+      "etymology": "[py] + [test]",
+      "desc": "Run Python tests",
+      "flags": {
+        "-v": [
+          "[v]erbose",
+          "Show additional details"
+        ],
+        "-s": [
+          "no capture",
+          ""
+        ],
+        "-k": [
+          "[k]eyword",
+          ""
+        ],
+        "-x": [
+          "e[x]itfirst",
+          ""
+        ],
+        "--tb": [
+          "traceback",
+          ""
+        ],
+        "--lf": [
+          "last-failed",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "pytest -vx -k login --tb=short",
+          ""
+        ]
+      ]
+    },
+    "ruff": {
+      "etymology": "[Ruff]",
+      "desc": "Lint and format Python code",
+      "flags": {
+        "check": [
+          "check",
+          ""
+        ],
+        "format": [
+          "format",
+          ""
+        ],
+        "--fix": [
+          "fix",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "ruff check --fix . && ruff format .",
+          ""
+        ]
+      ]
+    },
+    "black": {
+      "etymology": "[Black] formatter",
+      "desc": "Format Python source files",
+      "flags": {
+        "--check": [
+          "check",
+          ""
+        ],
+        "--diff": [
+          "diff",
+          ""
+        ],
+        "-l": [
+          "[l]ine length",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "black --check src/",
+          ""
+        ]
+      ]
+    },
+    "mypy": {
+      "etymology": "[my][py]",
+      "desc": "Check Python types",
+      "flags": {
+        "--strict": [
+          "strict",
+          ""
+        ],
+        "--ignore-missing-imports": [
+          "ignore missing",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mypy src/",
+          ""
+        ]
+      ]
+    },
+    "uvicorn": {
+      "etymology": "[u]vicorn (ASGI)",
+      "desc": "Serve an ASGI application",
+      "flags": {
+        "--reload": [
+          "reload",
+          ""
+        ],
+        "--host": [
+          "host",
+          "Choose the target host"
+        ],
+        "--port": [
+          "port",
+          "Specify the port number"
+        ],
+        "--workers": [
+          "workers",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "uvicorn main:app --reload --port 8000",
+          ""
+        ]
+      ]
+    },
+    "gunicorn": {
+      "etymology": "[G]reen [Unicorn]",
+      "desc": "Run a Python web application with worker processes",
+      "flags": {
+        "-w": [
+          "[w]orkers",
+          ""
+        ],
+        "-b": [
+          "[b]ind",
+          ""
+        ],
+        "-k": [
+          "worker [k]lass",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "gunicorn -w 4 -b 0.0.0.0:8000 app:app",
+          ""
+        ]
+      ]
+    },
+    "node": {
+      "etymology": "[Node].js",
+      "desc": "Run JavaScript with Node.js",
+      "flags": {
+        "-e": [
+          "[e]val",
+          ""
+        ],
+        "-v": [
+          "[v]ersion",
+          "Print the program version"
+        ],
+        "--watch": [
+          "watch",
+          ""
+        ],
+        "--inspect": [
+          "inspect",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "node --watch server.js",
+          ""
+        ]
+      ]
+    },
+    "npm": {
+      "etymology": "[N]ode [P]ackage [M]anager",
+      "desc": "Install JavaScript packages and run scripts",
+      "flags": {
+        "install": [
+          "install (i)",
+          ""
+        ],
+        "ci": [
+          "clean install",
+          ""
+        ],
+        "run": [
+          "run",
+          ""
+        ],
+        "test": [
+          "test",
+          ""
+        ],
+        "audit": [
+          "audit",
+          ""
+        ],
+        "-D": [
+          "save-[D]ev",
+          ""
+        ],
+        "-g": [
+          "[g]lobal",
+          ""
+        ],
+        "--legacy-peer-deps": [
+          "legacy peer",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "npm ci && npm run build",
+          ""
+        ]
+      ]
+    },
+    "npx": {
+      "etymology": "[n]pm e[x]ecute",
+      "desc": "Run a binary from an npm package",
+      "flags": {
+        "-y": [
+          "[y]es",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "npx create-vite@latest my-app",
+          ""
+        ]
+      ]
+    },
+    "pnpm": {
+      "etymology": "[p]erformant [npm]",
+      "desc": "Manage JavaScript packages with a shared store",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "add": [
+          "add",
+          ""
+        ],
+        "dev": [
+          "dev",
+          ""
+        ],
+        "build": [
+          "build",
+          ""
+        ],
+        "store": [
+          "store",
+          ""
+        ],
+        "-D": [
+          "dev dep",
+          ""
+        ],
+        "-r": [
+          "[r]ecursive",
+          "Descend into subdirectories"
+        ],
+        "--filter": [
+          "filter",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "pnpm --filter web dev",
+          ""
+        ]
+      ]
+    },
+    "yarn": {
+      "etymology": "[Yarn]",
+      "desc": "Manage JavaScript project dependencies",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "add": [
+          "add",
+          ""
+        ],
+        "dev": [
+          "dev",
+          ""
+        ],
+        "build": [
+          "build",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "yarn add -D typescript",
+          ""
+        ]
+      ]
+    },
+    "bun": {
+      "etymology": "[Bun]",
+      "desc": "Run JavaScript and TypeScript and install packages",
+      "flags": {
+        "run": [
+          "run",
+          ""
+        ],
+        "install": [
+          "install",
+          ""
+        ],
+        "test": [
+          "test",
+          ""
+        ],
+        "build": [
+          "build",
+          ""
+        ],
+        "x": [
+          "bunx",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "bun run index.ts",
+          ""
+        ]
+      ]
+    },
+    "deno": {
+      "etymology": "[Node] rearranged",
+      "desc": "Run JavaScript and TypeScript with explicit permissions",
+      "flags": {
+        "run": [
+          "run",
+          ""
+        ],
+        "test": [
+          "test",
+          ""
+        ],
+        "check": [
+          "check",
+          ""
+        ],
+        "--allow-net": [
+          "allow net",
+          ""
+        ],
+        "--allow-read": [
+          "allow read",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "deno run --allow-net server.ts",
+          ""
+        ]
+      ]
+    },
+    "tsc": {
+      "etymology": "[T]ype[S]cript [C]ompiler",
+      "desc": "Compile and type-check TypeScript",
+      "flags": {
+        "--noEmit": [
+          "no emit",
+          ""
+        ],
+        "--watch": [
+          "watch",
+          ""
+        ],
+        "--init": [
+          "init",
+          ""
+        ],
+        "-p": [
+          "[p]roject",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "npx tsc --noEmit",
+          ""
+        ]
+      ]
+    },
+    "vite": {
+      "etymology": "[Vite] (French for fast)",
+      "desc": "Start a development server or build web assets",
+      "flags": {
+        "build": [
+          "build",
+          ""
+        ],
+        "preview": [
+          "preview",
+          ""
+        ],
+        "--host": [
+          "host",
+          "Choose the target host"
+        ],
+        "--port": [
+          "port",
+          "Specify the port number"
+        ]
+      },
+      "examples": [
+        [
+          "vite --host 0.0.0.0",
+          ""
+        ]
+      ]
+    },
+    "eslint": {
+      "etymology": "[E]CMA[S]cript [Lint]",
+      "desc": "Lint JavaScript and TypeScript",
+      "flags": {
+        "--fix": [
+          "fix",
+          ""
+        ],
+        "--ext": [
+          "extensions",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "npx eslint . --fix",
+          ""
+        ]
+      ]
+    },
+    "prettier": {
+      "etymology": "[Prettier]",
+      "desc": "Format source files",
+      "flags": {
+        "--write": [
+          "write",
+          ""
+        ],
+        "--check": [
+          "check",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "npx prettier --write 'src/**/*.{ts,tsx,css}'",
+          ""
+        ]
+      ]
+    },
+    "vitest": {
+      "etymology": "[Vite] + [test]",
+      "desc": "Run tests in Vite projects",
+      "flags": {
+        "run": [
+          "run",
+          ""
+        ],
+        "--coverage": [
+          "coverage",
+          ""
+        ],
+        "--ui": [
+          "ui",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "npx vitest run --coverage",
+          ""
+        ]
+      ]
+    },
+    "playwright": {
+      "etymology": "[Playwright]",
+      "desc": "Automate browser tests",
+      "flags": {
+        "test": [
+          "test",
+          ""
+        ],
+        "install": [
+          "install",
+          ""
+        ],
+        "codegen": [
+          "codegen",
+          ""
+        ],
+        "--headed": [
+          "headed",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "npx playwright test --headed",
+          ""
+        ]
+      ]
+    },
+    "pm2": {
+      "etymology": "[P]rocess [M]anager [2]",
+      "desc": "Manage background application processes",
+      "flags": {
+        "start": [
+          "start",
+          ""
+        ],
+        "stop": [
+          "stop",
+          ""
+        ],
+        "restart": [
+          "restart",
+          ""
+        ],
+        "reload": [
+          "reload",
+          ""
+        ],
+        "logs": [
+          "logs",
+          ""
+        ],
+        "list": [
+          "list",
+          ""
+        ],
+        "save": [
+          "save",
+          ""
+        ],
+        "startup": [
+          "startup",
+          ""
+        ],
+        "-i": [
+          "[i]nstances",
+          ""
+        ],
+        "--name": [
+          "name",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "pm2 start app.js -i max --name api",
+          ""
+        ]
+      ]
+    },
+    "rustc": {
+      "etymology": "[Rust] [c]ompiler",
+      "desc": "Compile Rust source code",
+      "flags": {
+        "-O": [
+          "[O]ptimize",
+          ""
+        ],
+        "-o": [
+          "[o]utput",
+          "Choose an output destination"
+        ],
+        "--edition": [
+          "edition",
+          ""
+        ],
+        "--print": [
+          "print",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "rustc -O main.rs -o app",
+          ""
+        ]
+      ]
+    },
+    "cargo": {
+      "etymology": "[Cargo]",
+      "desc": "Build, test and manage Rust packages",
+      "flags": {
+        "new": [
+          "new",
+          ""
+        ],
+        "init": [
+          "init",
+          ""
+        ],
+        "build": [
+          "build",
+          ""
+        ],
+        "run": [
+          "run",
+          ""
+        ],
+        "check": [
+          "check",
+          ""
+        ],
+        "test": [
+          "test",
+          ""
+        ],
+        "clippy": [
+          "clippy",
+          ""
+        ],
+        "fmt": [
+          "format",
+          ""
+        ],
+        "add": [
+          "add",
+          ""
+        ],
+        "remove": [
+          "remove",
+          ""
+        ],
+        "update": [
+          "update",
+          ""
+        ],
+        "doc": [
+          "doc",
+          ""
+        ],
+        "clean": [
+          "clean",
+          ""
+        ],
+        "--release": [
+          "release",
+          ""
+        ],
+        "--offline": [
+          "offline",
+          ""
+        ],
+        "--locked": [
+          "locked",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "cargo build --release",
+          ""
+        ],
+        [
+          "cargo clippy --all-targets",
+          ""
+        ]
+      ]
+    },
+    "rustup": {
+      "etymology": "[Rust] [up]date",
+      "desc": "Manage Rust toolchains",
+      "flags": {
+        "update": [
+          "update",
+          ""
+        ],
+        "target": [
+          "target",
+          ""
+        ],
+        "component": [
+          "component",
+          ""
+        ],
+        "show": [
+          "show",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "rustup target add wasm32-unknown-unknown",
+          ""
+        ]
+      ]
+    },
+    "go": {
+      "etymology": "[Go]lang",
+      "desc": "Build, test and run Go programs",
+      "flags": {
+        "run": [
+          "run",
+          ""
+        ],
+        "build": [
+          "build",
+          ""
+        ],
+        "test": [
+          "test",
+          ""
+        ],
+        "mod": [
+          "mod",
+          ""
+        ],
+        "get": [
+          "get",
+          ""
+        ],
+        "fmt": [
+          "fmt",
+          ""
+        ],
+        "vet": [
+          "vet",
+          ""
+        ],
+        "install": [
+          "install",
+          ""
+        ],
+        "-v": [
+          "[v]erbose",
+          "Show additional details"
+        ],
+        "-o": [
+          "[o]utput",
+          "Choose an output destination"
+        ],
+        "-race": [
+          "race detector",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o app .",
+          ""
+        ]
+      ]
+    },
+    "gcc": {
+      "etymology": "[G]NU [C] [C]ompiler",
+      "desc": "Compile C and related languages",
+      "flags": {
+        "-o": [
+          "[o]utput",
+          "Choose an output destination"
+        ],
+        "-O2": [
+          "[O]ptimize 2",
+          ""
+        ],
+        "-O3": [
+          "[O]ptimize 3",
+          ""
+        ],
+        "-g": [
+          "debu[g] info",
+          ""
+        ],
+        "-Wall": [
+          "[W]arn [all]",
+          ""
+        ],
+        "-Wextra": [
+          "extra warnings",
+          ""
+        ],
+        "-I": [
+          "[I]nclude dir",
+          ""
+        ],
+        "-L": [
+          "[L]ibrary dir",
+          ""
+        ],
+        "-l": [
+          "[l]ink lib",
+          ""
+        ],
+        "-c": [
+          "[c]ompile only",
+          ""
+        ],
+        "-shared": [
+          "shared lib",
+          ""
+        ],
+        "-fPIC": [
+          "Position Independent",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "gcc -O2 -Wall -Wextra main.c -o app -lpthread",
+          ""
+        ]
+      ]
+    },
+    "g++": {
+      "etymology": "[G]NU C[++] Compiler",
+      "desc": "Compile C++ programs",
+      "flags": {
+        "-std=c++20": [
+          "standard C++20",
+          ""
+        ],
+        "-O2": [
+          "[O]ptimize 2",
+          ""
+        ],
+        "-g": [
+          "debu[g]",
+          ""
+        ],
+        "-Wall": [
+          "[W]arn all",
+          ""
+        ],
+        "-o": [
+          "[o]utput",
+          "Choose an output destination"
+        ]
+      },
+      "examples": [
+        [
+          "g++ -std=c++20 -O2 -Wall main.cpp -o app",
+          ""
+        ]
+      ]
+    },
+    "clang": {
+      "etymology": "[C] [lang]uage (LLVM)",
+      "desc": "Compile programs with LLVM",
+      "flags": {
+        "-O2": [
+          "optimize",
+          ""
+        ],
+        "-fsanitize=address": [
+          "ASan",
+          ""
+        ],
+        "-o": [
+          "output",
+          "Choose an output destination"
+        ]
+      },
+      "examples": [
+        [
+          "clang -g -fsanitize=address main.c -o app",
+          ""
+        ]
+      ]
+    },
+    "make": {
+      "etymology": "[make]",
+      "desc": "Run build rules from a Makefile",
+      "flags": {
+        "-j": [
+          "[j]obs",
+          ""
+        ],
+        "-f": [
+          "[f]ile",
+          ""
+        ],
+        "-n": [
+          "dry-run",
+          "Preview changes without applying them"
+        ],
+        "-C": [
+          "[C]hange dir",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "make -j$(nproc)",
+          ""
+        ]
+      ]
+    },
+    "cmake": {
+      "etymology": "[C]ross-platform [Make]",
+      "desc": "Generate and run native build systems",
+      "flags": {
+        "-S": [
+          "[S]ource dir",
+          ""
+        ],
+        "-B": [
+          "[B]uild dir",
+          ""
+        ],
+        "-G": [
+          "[G]enerator",
+          ""
+        ],
+        "-D": [
+          "[D]efine var",
+          ""
+        ],
+        "--build": [
+          "build",
+          ""
+        ],
+        "--install": [
+          "install",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build",
+          ""
+        ]
+      ]
+    },
+    "ninja": {
+      "etymology": "[Ninja]",
+      "desc": "Run incremental builds",
+      "flags": {
+        "-C": [
+          "[C]hange dir",
+          ""
+        ],
+        "-j": [
+          "[j]obs",
+          ""
+        ],
+        "-v": [
+          "[v]erbose",
+          "Show additional details"
+        ]
+      },
+      "examples": [
+        [
+          "ninja -C build",
+          ""
+        ]
+      ]
+    },
+    "gdb": {
+      "etymology": "[G]NU [D]e[b]ugger",
+      "desc": "Debug native programs",
+      "flags": {
+        "-ex": [
+          "[ex]ecute",
+          ""
+        ],
+        "--args": [
+          "args",
+          ""
+        ],
+        "-p": [
+          "[p]id",
+          ""
+        ],
+        "-batch": [
+          "batch",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "gdb -batch -ex 'bt full' ./app core",
+          ""
+        ]
+      ]
+    },
+    "valgrind": {
+      "etymology": "[Val]halla + [grind]",
+      "desc": "Diagnose memory errors and leaks",
+      "flags": {
+        "--leak-check=full": [
+          "leak check",
+          ""
+        ],
+        "--show-leak-kinds=all": [
+          "all leaks",
+          ""
+        ],
+        "--track-origins=yes": [
+          "track origins",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "valgrind --leak-check=full ./app",
+          ""
+        ]
+      ]
+    },
+    "objdump": {
+      "etymology": "[obj]ect [dump]",
+      "desc": "Disassemble and inspect object files",
+      "flags": {
+        "-d": [
+          "[d]isassemble",
+          ""
+        ],
+        "-S": [
+          "[S]ource",
+          ""
+        ],
+        "-h": [
+          "[h]eaders",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "objdump -dS ./app | head -n 50",
+          ""
+        ]
+      ]
+    },
+    "readelf": {
+      "etymology": "[read] [ELF]",
+      "desc": "Inspect ELF headers and sections",
+      "flags": {
+        "-h": [
+          "[h]eader",
+          "Set a header"
+        ],
+        "-d": [
+          "[d]ynamic",
+          ""
+        ],
+        "-s": [
+          "[s]ymbols",
+          ""
+        ],
+        "-S": [
+          "[S]ections",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "readelf -d ./app | grep NEEDED",
+          ""
+        ]
+      ]
+    },
+    "nm": {
+      "etymology": "[n]a[m]e list",
+      "desc": "List symbols in object files",
+      "flags": {
+        "-D": [
+          "[D]ynamic",
+          ""
+        ],
+        "-C": [
+          "[C]++ demangle",
+          ""
+        ],
+        "-u": [
+          "[u]ndefined",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nm -DC libfoo.so | grep ' T '",
+          ""
+        ]
+      ]
+    },
+    "java": {
+      "etymology": "[Java]",
+      "desc": "Run Java applications",
+      "flags": {
+        "-jar": [
+          "JAR",
+          ""
+        ],
+        "-cp": [
+          "classpath",
+          ""
+        ],
+        "-Xmx": [
+          "max heap",
+          ""
+        ],
+        "-Xms": [
+          "start heap",
+          ""
+        ],
+        "-D": [
+          "property",
+          ""
+        ],
+        "-version": [
+          "version",
+          "Print the program version"
+        ]
+      },
+      "examples": [
+        [
+          "java -Xms512m -Xmx2g -jar app.jar",
+          ""
+        ]
+      ]
+    },
+    "javac": {
+      "etymology": "[Java] [c]ompiler",
+      "desc": "Compile Java source code",
+      "flags": {
+        "-d": [
+          "[d]estination",
+          ""
+        ],
+        "-encoding": [
+          "encoding",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "javac -encoding UTF-8 -d out Main.java",
+          ""
+        ]
+      ]
+    },
+    "mvn": {
+      "etymology": "[M]a[v]e[n]",
+      "desc": "Build and manage Maven projects",
+      "flags": {
+        "clean": [
+          "clean",
+          ""
+        ],
+        "package": [
+          "package",
+          ""
+        ],
+        "install": [
+          "install",
+          ""
+        ],
+        "-DskipTests": [
+          "skip tests",
+          ""
+        ],
+        "-o": [
+          "[o]ffline",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mvn clean package -DskipTests",
+          ""
+        ]
+      ]
+    },
+    "gradle": {
+      "etymology": "[Gradle]",
+      "desc": "Automate project builds",
+      "flags": {
+        "build": [
+          "build",
+          ""
+        ],
+        "clean": [
+          "clean",
+          ""
+        ],
+        "--no-daemon": [
+          "no daemon",
+          ""
+        ],
+        "--offline": [
+          "offline",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "./gradlew assembleRelease",
+          ""
+        ]
+      ]
+    },
+    "adb": {
+      "etymology": "[A]ndroid [D]ebug [B]ridge",
+      "desc": "Communicate with Android devices",
+      "flags": {
+        "devices": [
+          "devices",
+          ""
+        ],
+        "shell": [
+          "shell",
+          ""
+        ],
+        "install": [
+          "install",
+          ""
+        ],
+        "uninstall": [
+          "uninstall",
+          ""
+        ],
+        "push": [
+          "push",
+          ""
+        ],
+        "pull": [
+          "pull",
+          ""
+        ],
+        "logcat": [
+          "logcat",
+          ""
+        ],
+        "connect": [
+          "connect",
+          ""
+        ],
+        "forward": [
+          "forward",
+          ""
+        ],
+        "-s": [
+          "[s]erial",
+          ""
+        ],
+        "-r": [
+          "[r]einstall",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "adb install -r app-release.apk",
+          ""
+        ],
+        [
+          "adb logcat -s Unity:V",
+          ""
+        ]
+      ]
+    },
+    "fastboot": {
+      "etymology": "[fast] + [boot]",
+      "desc": "Manage devices in bootloader mode",
+      "flags": {
+        "devices": [
+          "devices",
+          ""
+        ],
+        "flash": [
+          "flash",
+          ""
+        ],
+        "reboot": [
+          "reboot",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "fastboot devices",
+          ""
+        ]
+      ]
+    },
+    "scrcpy": {
+      "etymology": "[scr]een [c]o[py]",
+      "desc": "Mirror and control an Android screen",
+      "flags": {
+        "-m": [
+          "[m]ax size",
+          ""
+        ],
+        "-b": [
+          "[b]it-rate",
+          ""
+        ],
+        "-S": [
+          "turn [S]creen off",
+          ""
+        ],
+        "-w": [
+          "stay a[w]ake",
+          ""
+        ],
+        "--record": [
+          "record",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "scrcpy -Sw -m 1280",
+          ""
+        ]
+      ]
+    },
+    "flutter": {
+      "etymology": "[Flutter]",
+      "desc": "Build and run Flutter apps",
+      "flags": {
+        "doctor": [
+          "doctor",
+          ""
+        ],
+        "run": [
+          "run",
+          ""
+        ],
+        "build": [
+          "build",
+          ""
+        ],
+        "pub": [
+          "pub",
+          ""
+        ],
+        "clean": [
+          "clean",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "flutter doctor -v",
+          ""
+        ]
+      ]
+    },
+    "gh": {
+      "etymology": "[G]it[H]ub CLI",
+      "desc": "Manage GitHub repositories and pull requests",
+      "flags": {
+        "auth": [
+          "auth",
+          ""
+        ],
+        "repo": [
+          "repo",
+          ""
+        ],
+        "pr": [
+          "pull request",
+          ""
+        ],
+        "issue": [
+          "issue",
+          ""
+        ],
+        "run": [
+          "workflow run",
+          ""
+        ],
+        "release": [
+          "release",
+          ""
+        ],
+        "--public": [
+          "public",
+          ""
+        ],
+        "--private": [
+          "private",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "gh repo create easy-terminal --public --source=. --push",
+          ""
+        ]
+      ]
+    },
+    "glab": {
+      "etymology": "[G]it[Lab] CLI",
+      "desc": "Manage GitLab projects and merge requests",
+      "flags": {
+        "mr": [
+          "merge request",
+          ""
+        ],
+        "ci": [
+          "CI",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "glab mr list",
+          ""
+        ]
+      ]
+    },
+    "git-lfs": {
+      "etymology": "[Git] [L]arge [F]ile [S]torage",
+      "desc": "Store large files outside normal Git objects",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "track": [
+          "track",
+          ""
+        ],
+        "pull": [
+          "pull",
+          ""
+        ],
+        "ls-files": [
+          "ls-files",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "git lfs track '*.uasset' '*.pak'",
+          ""
+        ]
+      ]
+    },
+    "fd": {
+      "etymology": "[f]in[d] (fast rust)",
+      "desc": "Find files by name or pattern",
+      "flags": {
+        "-e": [
+          "[e]xtension",
+          ""
+        ],
+        "-t": [
+          "[t]ype",
+          ""
+        ],
+        "-H": [
+          "[H]idden",
+          ""
+        ],
+        "-I": [
+          "no-[I]gnore",
+          ""
+        ],
+        "-x": [
+          "e[x]ec",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "fd -e json -H",
+          ""
+        ]
+      ]
+    },
+    "bat": {
+      "etymology": "[bat] (cat with wings)",
+      "desc": "View files with syntax highlighting",
+      "flags": {
+        "-n": [
+          "[n]umber",
+          ""
+        ],
+        "-p": [
+          "[p]lain",
+          ""
+        ],
+        "--paging": [
+          "paging",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "bat --paging=never src/main.rs",
+          ""
+        ]
+      ]
+    },
+    "eza": {
+      "etymology": "[eza] (modern ls)",
+      "desc": "List files with additional metadata",
+      "flags": {
+        "-l": [
+          "[l]ong",
+          ""
+        ],
+        "-a": [
+          "[a]ll",
+          ""
+        ],
+        "--tree": [
+          "tree",
+          ""
+        ],
+        "--icons": [
+          "icons",
+          ""
+        ],
+        "--git": [
+          "git",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "eza -la --icons --git",
+          ""
+        ]
+      ]
+    },
+    "fzf": {
+      "etymology": "[f]u[z]zy [f]inder",
+      "desc": "Select items using fuzzy search",
+      "flags": {
+        "-m": [
+          "[m]ulti",
+          ""
+        ],
+        "--preview": [
+          "preview",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "history | fzf",
+          ""
+        ]
+      ]
+    },
+    "lazygit": {
+      "etymology": "[lazy] + [git]",
+      "desc": "Manage Git interactively",
+      "flags": {},
+      "examples": [
+        [
+          "lazygit",
+          ""
+        ]
+      ]
+    },
+    "hyperfine": {
+      "etymology": "[hyper] + [fine]",
+      "desc": "Benchmark command execution times",
+      "flags": {
+        "--warmup": [
+          "warmup",
+          ""
+        ],
+        "-r": [
+          "[r]uns",
+          ""
+        ],
+        "-i": [
+          "[i]gnore-failure",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "hyperfine --warmup 5 'lx-py tar -xzvf' 'lx tar -xzvf'",
+          ""
+        ]
+      ]
+    },
+    "just": {
+      "etymology": "[just] run it",
+      "desc": "Run recipes from a justfile",
+      "flags": {
+        "--list": [
+          "list",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "just --list",
+          ""
+        ]
+      ]
+    },
+    "direnv": {
+      "etymology": "[dir]ectory [env]",
+      "desc": "Load environment variables by directory",
+      "flags": {
+        "allow": [
+          "allow",
+          ""
+        ],
+        "deny": [
+          "deny",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "direnv allow",
+          ""
+        ]
+      ]
+    },
+    "nvm": {
+      "etymology": "[N]ode [V]ersion [M]anager",
+      "desc": "Manage Node.js versions",
+      "flags": {
+        "install": [
+          "install",
+          ""
+        ],
+        "use": [
+          "use",
+          ""
+        ],
+        "ls": [
+          "ls",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "nvm install --lts && nvm use --lts",
+          ""
+        ]
+      ]
+    },
+    "mise": {
+      "etymology": "[mise]-en-place",
+      "desc": "Manage development tools and tasks",
+      "flags": {
+        "use": [
+          "use",
+          ""
+        ],
+        "install": [
+          "install",
+          ""
+        ],
+        "ls": [
+          "list",
+          ""
+        ]
+      },
+      "examples": [
+        [
+          "mise use node@22 python@3.12",
+          ""
+        ]
+      ]
+    }
+  },
+  "aliases": {
+    "py": "python3",
+    "python": "python3",
+    "g": "git",
+    "lg": "lazygit",
+    "k": "kubectl"
+  },
+  "danger_patterns": [
+    [
+      "\\bgit\\b.*\\bpush\\b.*(-f\\b|--force\\b)",
+      "A forced push can overwrite remote commits. Consider --force-with-lease."
+    ],
+    [
+      "\\bgit\\b.*\\breset\\b.*--hard\\b",
+      "A hard reset discards tracked changes in your working tree and index."
+    ],
+    [
+      "\\bgit\\b.*\\bclean\\b.*-fd",
+      "This removes untracked files and directories. Preview with git clean -nd."
+    ]
+  ]
+}

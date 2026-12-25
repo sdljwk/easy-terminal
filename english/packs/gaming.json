@@ -1,0 +1,75 @@
+{
+  "name": "gaming",
+  "description": "Linux gaming and compatibility",
+  "version": "2.2.0",
+  "commands": {
+    "wine": {
+      "etymology": "[Wine] Is Not an Emulator",
+      "desc": "Run Windows programs through a compatibility layer",
+      "flags": {
+        "--version": [
+          "Version",
+          "Print the Wine version"
+        ]
+      },
+      "examples": [
+        [
+          "wine --version",
+          ""
+        ]
+      ]
+    },
+    "winetricks": {
+      "etymology": "[Wine] [Tricks]",
+      "desc": "Manage components and settings in a Wine prefix",
+      "flags": {
+        "list-installed": [
+          "List installed",
+          "List installed components"
+        ]
+      },
+      "examples": [
+        [
+          "winetricks list-installed",
+          ""
+        ]
+      ]
+    },
+    "protontricks": {
+      "etymology": "[Proton] + [Winetricks]",
+      "desc": "Run Winetricks in a Steam game’s Proton prefix",
+      "flags": {
+        "-l": [
+          "List",
+          "List games and app IDs"
+        ],
+        "--gui": [
+          "Graphical interface",
+          "Choose a game in a dialog"
+        ]
+      },
+      "examples": [
+        [
+          "protontricks -l",
+          ""
+        ]
+      ]
+    },
+    "mangohud": {
+      "etymology": "[Mango] [H]eads-[U]p [D]isplay",
+      "desc": "Overlay frame rate, frame time and hardware statistics",
+      "flags": {
+        "--dlsym": [
+          "dlsym",
+          "Use alternate hooking for some OpenGL programs"
+        ]
+      },
+      "examples": [
+        [
+          "mangohud vkcube",
+          ""
+        ]
+      ]
+    }
+  }
+}

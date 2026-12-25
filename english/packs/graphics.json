@@ -1,0 +1,55 @@
+{
+  "name": "graphics",
+  "description": "Graphics diagnostics",
+  "version": "2.2.0",
+  "commands": {
+    "vulkaninfo": {
+      "etymology": "[Vulkan] [Info]rmation",
+      "desc": "Inspect Vulkan devices, drivers and extensions",
+      "flags": {
+        "--summary": [
+          "Summary",
+          "Summarize devices and drivers"
+        ]
+      },
+      "examples": [
+        [
+          "vulkaninfo --summary",
+          ""
+        ]
+      ]
+    },
+    "glxinfo": {
+      "etymology": "[GLX] [Info]rmation",
+      "desc": "Inspect OpenGL rendering on the current X display",
+      "flags": {
+        "-B": [
+          "Brief",
+          "Show a brief renderer summary"
+        ]
+      },
+      "examples": [
+        [
+          "glxinfo -B",
+          ""
+        ]
+      ]
+    },
+    "nvidia-settings": {
+      "etymology": "[NVIDIA] [Settings]",
+      "desc": "Query or adjust NVIDIA display driver settings",
+      "flags": {
+        "-q": [
+          "Query",
+          "Read an attribute"
+        ]
+      },
+      "examples": [
+        [
+          "nvidia-settings -q all",
+          ""
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "files",
+  "description": "Files, compression and backups",
+  "version": "2.2.0",
+  "commands": {
+    "lz4": {
+      "etymology": "[LZ4]",
+      "desc": "Compress and decompress files losslessly",
+      "flags": {
+        "-t": [
+          "Test",
+          "Check archive integrity"
+        ],
+        "-d": [
+          "Decompress",
+          "Decompress input"
+        ]
+      },
+      "examples": [
+        [
+          "lz4 -t backup.lz4",
+          ""
+        ]
+      ]
+    },
+    "sshfs": {
+      "etymology": "[SSH] [F]ile [S]ystem",
+      "desc": "Mount a remote directory over SFTP",
+      "flags": {
+        "-o": [
+          "Options",
+          "Pass mount options such as ro for read-only access"
+        ]
+      },
+      "examples": [
+        [
+          "sshfs -o ro user@host:/data ~/mnt",
+          ""
+        ]
+      ]
+    },
+    "rsnapshot": {
+      "etymology": "[R]sync [Snapshot]",
+      "desc": "Keep rotating backups with rsync and hard links",
+      "flags": {
+        "configtest": [
+          "Configuration test",
+          "Check configuration syntax"
+        ],
+        "-t": [
+          "Test",
+          "Preview planned commands"
+        ]
+      },
+      "examples": [
+        [
+          "rsnapshot configtest",
+          ""
+        ]
+      ]
+    }
+  }
+}

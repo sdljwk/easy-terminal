@@ -1,0 +1,48 @@
+abbr	PID	Process ID	进程编号。用 ps -p 123 查看进程 123
+abbr	PPID	Parent Process ID	父进程编号，能帮助定位谁启动了当前进程
+abbr	TTY	Teletypewriter	早期电传打字机的简称，如今指终端设备
+abbr	SSH	Secure Shell	用于加密远程登录和命令执行
+abbr	TCP	Transmission Control Protocol	提供可靠、有序的字节流
+abbr	UDP	User Datagram Protocol	发送数据报，不保证送达或顺序
+abbr	UID	User ID	系统用于识别用户的数字编号
+abbr	GID	Group ID	系统用于识别用户组的数字编号
+abbr	JSON	JavaScript Object Notation	用对象、数组等结构表示数据的文本格式
+abbr	YAML	YAML Ain’t Markup Language	常用于配置文件，用缩进表达层次
+abbr	CLI	Command-Line Interface	通过命令和参数操作程序的界面
+abbr	GUI	Graphical User Interface	通过窗口、按钮等控件操作程序
+abbr	DNS	Domain Name System	根据域名查询地址等记录
+abbr	IP	Internet Protocol	负责网络寻址和数据包传递
+abbr	GPU	Graphics Processing Unit	执行图形渲染和并行计算的处理器
+abbr	CPU	Central Processing Unit	执行通用程序指令的处理器
+abbr	RAM	Random Access Memory	运行中程序使用的工作内存
+abbr	FPS	Frames Per Second	每秒画面帧数，配合帧时间判断流畅度
+dir	/	Root	文件系统的起点，区别于管理员主目录 /root
+dir	/usr	User	早期存放用户目录，如今主要存放系统提供的程序、库和共享数据
+dir	/etc	Et cetera	早期杂项文件的归处，如今主要存放系统配置
+dir	/var	Variable data	存放经常变化的数据，例如日志和队列
+dir	/proc	Processes	虚拟文件系统，展示进程和内核的运行状态
+dir	/sys	System	通过 sysfs 展示内核对象、设备和驱动信息
+dir	/opt	Optional software	附加软件包的安装位置
+dir	/bin	Binaries	传统的基础命令目录，现代发行版常链接到 /usr/bin
+dir	/sbin	System binaries	传统的系统管理程序目录
+dir	/home	Home directories	普通用户主目录的常见位置
+dir	/root	Root home	管理员账户的主目录
+dir	/tmp	Temporary	临时文件，不能依赖它长期保留数据
+dir	/dev	Devices	设备节点，如 /dev/null 和磁盘设备
+dir	/run	Runtime	本次启动的运行状态，如套接字和进程号文件
+dir	/mnt	Mount	临时挂载文件系统的传统位置
+dir	/media	Removable media	可移动介质的常见挂载位置
+dir	/usr/local	Local software	本机管理员安装的软件，通常独立于发行版软件包
+dir	/var/log	Logs	系统和服务的日志文件
+error	Permission denied	EACCES	权限不足。用 id 和 namei -l 路径 检查身份、文件权限及各级目录的访问权
+error	Segmentation fault	SIGSEGV	程序访问了无效内存。记录复现参数，用 coredumpctl info 查看崩溃信息
+error	Broken pipe	EPIPE	读端提前关闭。检查下游命令是否出错或已读够数据，如 head 提前退出
+error	Connection refused	ECONNREFUSED	连接被拒。确认目标地址、端口，再在服务端用 ss -ltn 检查监听
+error	No such file or directory	ENOENT	路径或脚本解释器不存在。检查 pwd、路径拼写及脚本首行
+error	command not found	127	Shell 找不到命令。用 command -v 名称 检查安装情况及 PATH
+error	No space left on device	ENOSPC	空间或索引节点可能耗尽。分别检查 df -h 和 df -i
+error	Read-only file system	EROFS	目标只读。用 findmnt -T 路径 查看挂载选项并检查内核日志
+error	Address already in use	EADDRINUSE	地址或端口被占用。用 ss -ltnp 查找监听者
+error	Connection timed out	ETIMEDOUT	连接超时。核对目标、路由与服务可达性
+error	Too many open files	EMFILE	进程打开的文件过多。检查 ulimit -n 和进程的 /proc/PID/fd
+error	Is a directory	EISDIR	目标是目录。用 ls -ld 核对路径并指定具体文件

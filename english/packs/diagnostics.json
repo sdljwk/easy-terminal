@@ -1,0 +1,103 @@
+{
+  "name": "diagnostics",
+  "description": "System diagnostics",
+  "version": "2.2.0",
+  "commands": {
+    "systemd-analyze": {
+      "etymology": "systemd [Analyze]",
+      "desc": "Inspect boot timing and service dependencies",
+      "flags": {
+        "blame": [
+          "Blame",
+          "Rank activation times, which may overlap"
+        ],
+        "critical-chain": [
+          "Critical chain",
+          "Show the time-critical dependency chain"
+        ]
+      },
+      "examples": [
+        [
+          "systemd-analyze blame",
+          ""
+        ]
+      ]
+    },
+    "coredumpctl": {
+      "etymology": "[Core Dump] [C]on[t]ro[l]",
+      "desc": "Inspect recorded crashes and core dumps",
+      "flags": {
+        "list": [
+          "List",
+          "List recorded crashes"
+        ],
+        "info": [
+          "Information",
+          "Inspect crash metadata"
+        ]
+      },
+      "examples": [
+        [
+          "coredumpctl list",
+          ""
+        ]
+      ]
+    },
+    "resolvectl": {
+      "etymology": "[Resolve] [C]on[t]ro[l]",
+      "desc": "Inspect DNS settings and resolve names with systemd-resolved",
+      "flags": {
+        "query": [
+          "Query",
+          "Resolve a name or address"
+        ],
+        "status": [
+          "Status",
+          "Show DNS settings by link"
+        ]
+      },
+      "examples": [
+        [
+          "resolvectl query example.org",
+          ""
+        ]
+      ]
+    },
+    "loginctl": {
+      "etymology": "[Login] [C]on[t]ro[l]",
+      "desc": "Inspect login sessions and users",
+      "flags": {
+        "list-sessions": [
+          "List sessions",
+          "List active sessions"
+        ]
+      },
+      "examples": [
+        [
+          "loginctl list-sessions",
+          ""
+        ]
+      ]
+    },
+    "systemd-run": {
+      "etymology": "systemd [Run]",
+      "desc": "Run a command in a transient unit",
+      "flags": {
+        "--user": [
+          "User",
+          "Use the user manager"
+        ],
+        "--wait": [
+          "Wait",
+          "Wait for service completion"
+        ]
+      },
+      "examples": [
+        [
+          "systemd-run --user --wait /usr/bin/true",
+          ""
+        ]
+      ]
+    }
+  }
+}
